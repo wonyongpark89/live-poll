@@ -276,6 +276,27 @@
     "textColor": "{colors.ink}"
     "rounded": "{rounded.control}"
     "padding": "14px 16px"
+  "chart-picker":
+    "backgroundColor": "{colors.soft}"
+    "textColor": "{colors.ink}"
+    "typography": "{typography.control}"
+    "rounded": "{rounded.pill}"
+    "padding": "0 0 0 14px"
+    "height": "44px"
+  "survey-horizontal-bar":
+    "backgroundColor": "{colors.chart-blue}"
+    "rounded": "4px"
+    "height": "44px"
+  "survey-legend-swatch":
+    "backgroundColor": "{colors.chart-blue}"
+    "rounded": "3px"
+    "size": "14px"
+  "session-settings-menu":
+    "backgroundColor": "{colors.surface}"
+    "textColor": "{colors.ink}"
+    "rounded": "{rounded.card}"
+    "padding": "8px"
+    "width": "236px"
 ---
 
 # Design System: Live Poll
@@ -414,6 +435,20 @@ The QR sits on white within a soft-grey rounded panel, followed by the joining d
 Survey results use square vertical pastel columns, values and percentages above, and wrapped option labels below a straight baseline. Their height scales against the largest count, with the largest bar using 82% of the value area. Live updates adjust heights and value positions in place without moving focus. Height and value-position transitions take 0.45 seconds with the easing recorded in the sidecar; reduced-motion preference removes them. Charts are keyboard-focusable horizontal scrolling regions when necessary.
 
 Text responses use the masonry card wall or the centred word cloud. The word cloud cycles the separate darker colour set and sizes terms by frequency; each term also exposes frequency in its title. It wraps long words within the available width.
+
+### Chart type and alternate survey results
+
+The presenter dock offers Vertical bars, Horizontal bars and Pie chart in an accessible Chart type select, shown for multiple-choice questions. Its soft-grey pill shares the presenter controls' colour and focus vocabulary, with an inline chart icon, a 44px select height and 14px type. At 560px the label becomes 12px and left padding becomes 12px. The browser remembers the selected presentation without changing answers.
+
+Horizontal results retain the option-order pastel colours and explicit counts and percentages. Labels sit left of 44px-high bars, with a separate value column; widths scale against the largest count. Rows are spaced by 24px. The bars use a component-specific 4px corner, with a 0.45-second width transition and the established result easing. At 560px the label column becomes at least 80px, the bar height becomes 36px, row-column gap becomes 12px and count/percentage type becomes 16px/12px. Reduced motion removes the width transition.
+
+Pie results pair an unlabelled SVG graphic with a textual legend containing every option, count and percentage. The same option-order pastel palette appears in 14px legend swatches, whose component-specific corner is 3px. The graphic is capped at 380px and 46% of the row; a 40px gap separates the legend. At 560px the pair stacks with a 24px gap, the graphic is capped at 280px and legend labels become 16px. With no votes, show a soft-grey circle with a fine border, the text “No votes yet”, and all legend values at 0 and 0%.
+
+### Session settings
+
+A 44px outlined gear trigger groups Edit questions, Rename, Duplicate session, Archive session / Restore session and Export CSV. Its native disclosure opens a white, fine-bordered dropdown below and right-aligned to the trigger, using the card corner, 8px internal padding and 236px width. The dropdown stays flat; open and hover states use pale violet and violet text. Actions have left-aligned 14px labels and 44px minimum targets. On phones (560px), the menu is 200px wide and remains capped to the viewport minus 32px.
+
+A fine divider separates Delete session from the routine actions; its text uses Error Red. Permanent deletion requires confirmation. Escape closes the dropdown and restores focus to the gear, and clicking outside closes it. Busy actions use the established disabled treatment.
 
 ### Feedback
 
