@@ -5,3 +5,5 @@ An audience joins a four-digit room without an account and answers the presenter
 Hosting: a dedicated GitHub Pages repository at live.wonyongpark.com. Firebase Authentication and Firestore relay live answers; Firestore must be created in europe-west2 (London). Preserve the single-HTML application and the supplied guide’s light interface. No student names or personal details are requested.
 
 The current implementation strengthens room creation, input validation, per-device response limits, and ownership rules. Device identities remain pseudonymous and are replaced with R1, R2, etc. in CSV exports. A second browser can obtain another device identity.
+
+The admin dashboard uses a session agenda selected by the user: searchable session rows with the chosen room’s results below. The same presenter account can name, create, reopen, duplicate, archive and restore its sessions, review live question results, and export CSV. Archived rooms close answering and show an ended-session state to the audience. List response totals use server counts and a Refresh action; the selected room uses a live response listener.

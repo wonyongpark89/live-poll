@@ -12,7 +12,7 @@ service cloud.firestore {
         return isPresenter() && resource.data.owner == request.auth.uid;
       }
       allow get: if true;
-      allow list: if false;
+      allow list: if isPresenter() && resource.data.owner == request.auth.uid;
       allow create: if isPresenter()
         && room.matches('^[0-9]{4}$')
         && request.resource.data.owner == request.auth.uid;

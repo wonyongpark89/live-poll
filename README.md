@@ -4,6 +4,18 @@ Audience: https://live.wonyongpark.com/
 
 Presenter: https://live.wonyongpark.com/?present
 
+Admin dashboard: https://live.wonyongpark.com/admin/
+
+## Admin dashboard
+
+Sign in with the same presenter Google account. The dashboard shows only your sessions. Search by name or room code, filter by answering status or archive state, and select **Review** to see question results. The selected session’s responses update live; use **Refresh** to reload totals in the session list.
+
+- **New session** gives the poll a name and previews the questions before creating its room.
+- **Open presenter** opens that room’s projector screen. **Edit questions** opens its question editor.
+- **Duplicate session** copies the questions into a new room with empty results.
+- **Archive session** closes answering and marks the room as ended. **Restore session** makes it available again with answering closed.
+- **Rename**, **Copy join link**, and **Export CSV** are available in the selected session’s results area.
+
 Sign in with the presenter Google account, enter questions and select **Create room**. The QR code sends students directly to that room. Students can also enter the four-digit code on the audience page.
 
 ## Writing questions
@@ -49,3 +61,5 @@ Do not request names, student numbers or other personal information. Answers rem
 ## Verification
 
 Verified local app interactions with a stand-in backend, compiled and deployed Firestore rules, exercised live anonymous authentication and response validation through Firebase, and submitted actual survey/text answers through a browser. Google presenter sign-in requires a one-time account sign-in in the browser.
+
+The admin update adds tested owner-scoped listing, search, counts, archive/restore, duplication, renaming and creation, plus desktop and phone layout checks. Synthetic data used for design QA is kept outside the deployed repository.

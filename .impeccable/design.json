@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T16:34:46.570Z",
+  "generatedAt": "2026-12-01T20:00:49.473Z",
   "title": "Design System: Live Poll",
   "extensions": {
     "colorMeta": {
@@ -185,6 +185,20 @@
           "oklch(83.6% 0.1427 146.89)",
           "oklch(95% 0.1427 146.89)"
         ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Deep Classroom Blue",
+        "tonalRamp": [
+          "oklch(15% 0.1748 268.08)",
+          "oklch(26.4% 0.1748 268.08)",
+          "oklch(37.9% 0.1748 268.08)",
+          "oklch(49.3% 0.1748 268.08)",
+          "oklch(60.7% 0.1748 268.08)",
+          "oklch(72.1% 0.1748 268.08)",
+          "oklch(83.6% 0.1748 268.08)",
+          "oklch(95% 0.1748 268.08)"
+        ]
       }
     },
     "typographyMeta": {
@@ -193,24 +207,24 @@
         "purpose": "The projected question; reduced to 28px at the 700px maximum-width breakpoint."
       },
       "headline": {
-        "displayName": "Join heading",
-        "purpose": "Fluid join-page title."
+        "displayName": "Page heading",
+        "purpose": "Join, sign-in, admin and editor page titles; admin titles reduce to 28px at 700px."
       },
       "title": {
-        "displayName": "Audience question",
-        "purpose": "Current question on the narrow audience screen."
+        "displayName": "Section heading",
+        "purpose": "Secondary headings, including the selected session name."
       },
       "body": {
         "displayName": "Interface body",
-        "purpose": "Standard browser-sized system sans-serif text and buttons."
+        "purpose": "Standard system sans-serif text with 1.5 leading."
       },
       "audience-answer": {
-        "displayName": "Audience answer",
-        "purpose": "Survey options and open-text input."
+        "displayName": "Audience text answer",
+        "purpose": "Open-text response input."
       },
       "result-label": {
-        "displayName": "Result label",
-        "purpose": "Survey option labels and numeric results."
+        "displayName": "Projected result label",
+        "purpose": "Survey labels; compact admin results use 16px labels and 14px counts."
       },
       "response-card": {
         "displayName": "Response card",
@@ -226,21 +240,67 @@
       },
       "editor": {
         "displayName": "Question editor",
-        "purpose": "Monospace editable question syntax."
+        "purpose": "Monospace editable question syntax with 1.6 leading."
+      },
+      "audience-question": {
+        "displayName": "Audience question",
+        "purpose": "The current question on the narrow participation screen."
+      },
+      "navigation": {
+        "displayName": "Admin navigation",
+        "purpose": "Rail links, transformed into a top strip at 800px."
+      },
+      "choice": {
+        "displayName": "Audience choice",
+        "purpose": "Survey-option text with tighter control leading."
+      },
+      "button": {
+        "displayName": "Button label",
+        "purpose": "Shared primary and secondary button text."
+      },
+      "status": {
+        "displayName": "Session status",
+        "purpose": "Compact textual open, closed and archived state."
       }
     },
     "shadows": [],
     "motion": [
       {
+        "name": "control-state",
+        "value": "background .16s ease, border-color .16s ease",
+        "purpose": "Button hover feedback; reduced-motion preference removes transitions."
+      },
+      {
         "name": "result-width",
-        "value": "width .4s ease",
+        "value": "width .35s ease",
         "purpose": "Survey bar width changes; disabled under prefers-reduced-motion: reduce."
+      },
+      {
+        "name": "button-press",
+        "value": "translateY(1px)",
+        "purpose": "Active button feedback; removed under prefers-reduced-motion: reduce."
       }
     ],
     "breakpoints": [
       {
+        "name": "admin-wide",
+        "value": "1600px"
+      },
+      {
+        "name": "admin-compact",
+        "value": "1100px"
+      },
+      {
+        "name": "admin-top-navigation",
+        "value": "800px"
+      },
+      {
         "name": "presenter-narrow",
         "value": "700px"
+      },
+      {
+        "name": "admin-phone",
+        "value": "560px"
       }
     ]
   },
@@ -248,89 +308,89 @@
     {
       "name": "Primary button",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Main form and progression action.",
-      "html": "<button class=\"ds-primary\">Join poll</button>",
-      "css": ".ds-primary{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:16px;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line,#e2e2e0);background:var(--card,#ffffff);color:var(--ink,#1d1d1f);padding:10px 16px;}.ds-primary:hover:not(:disabled){border-color:var(--accent,#3b5bdb);}.ds-primary:disabled{opacity:.45;cursor:default;}.ds-primary:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:4px;}.ds-primary{background:var(--accent,#3b5bdb);border-color:var(--accent,#3b5bdb);color:#fff;}"
+      "description": "Main form, creation and presenter action.",
+      "html": "<button class=\"ds-primary\">New session</button>",
+      "css": ".ds-primary{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid var(--line,#e2e2e0);border-radius:10px;background:var(--card,#ffffff);color:var(--ink,#1d1d1f);font-size:16px;font-weight:550;line-height:1.35;cursor:pointer;text-decoration:none;transition:background .16s ease,border-color .16s ease;}.ds-primary:hover:not(:disabled){background:var(--accent-soft,#e7ecff);border-color:var(--accent,#3b5bdb);}.ds-primary{background:var(--accent,#3b5bdb);border-color:var(--accent,#3b5bdb);color:var(--card,#ffffff);}.ds-primary:hover:not(:disabled){background:#304bb8;}.ds-primary:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:3px;}.ds-primary:active:not(:disabled){transform:translateY(1px);}.ds-primary:disabled{opacity:.45;cursor:default;}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none;}.ds-primary:active{transform:none;}}",
+      "refersTo": "button-primary"
     },
     {
       "name": "Secondary button",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Presenter utility or secondary action.",
-      "html": "<button class=\"ds-secondary\">Questions</button>",
-      "css": ".ds-secondary{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:16px;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line,#e2e2e0);background:var(--card,#ffffff);color:var(--ink,#1d1d1f);padding:10px 16px;}.ds-secondary:hover:not(:disabled){border-color:var(--accent,#3b5bdb);}.ds-secondary:disabled{opacity:.45;cursor:default;}.ds-secondary:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:4px;}"
+      "description": "Utility or secondary action.",
+      "html": "<button class=\"ds-secondary\">Export CSV</button>",
+      "css": ".ds-secondary{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid var(--line,#e2e2e0);border-radius:10px;background:var(--card,#ffffff);color:var(--ink,#1d1d1f);font-size:16px;font-weight:550;line-height:1.35;cursor:pointer;text-decoration:none;transition:background .16s ease,border-color .16s ease;}.ds-secondary:hover:not(:disabled){background:var(--accent-soft,#e7ecff);border-color:var(--accent,#3b5bdb);}.ds-secondary:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:3px;}.ds-secondary:active:not(:disabled){transform:translateY(1px);}.ds-secondary:disabled{opacity:.45;cursor:default;}@media(prefers-reduced-motion:reduce){.ds-secondary{transition:none;}.ds-secondary:active{transform:none;}}",
+      "refersTo": "button-secondary"
     },
     {
       "name": "Audience choice",
       "kind": "button",
-      "refersTo": "audience-choice",
-      "description": "A full-width survey option before selection.",
-      "html": "<button class=\"ds-choice\">Somewhat confident</button>",
-      "css": ".ds-choice{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:16px;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line,#e2e2e0);background:var(--card,#ffffff);color:var(--ink,#1d1d1f);padding:10px 16px;}.ds-choice:hover:not(:disabled){border-color:var(--accent,#3b5bdb);}.ds-choice:disabled{opacity:.45;cursor:default;}.ds-choice:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:4px;}.ds-choice{display:block;width:100%;text-align:left;margin:0 0 10px;padding:16px;font-size:18px;}"
+      "description": "Full-width answer with an inset key and selected state.",
+      "html": "<button class=\"ds-choice\" aria-pressed=\"true\"><span class=\"ds-key\">A</span>Very confident</button>",
+      "css": ".ds-choice{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid var(--line,#e2e2e0);border-radius:10px;background:var(--card,#ffffff);color:var(--ink,#1d1d1f);font-size:16px;font-weight:550;line-height:1.35;cursor:pointer;text-decoration:none;transition:background .16s ease,border-color .16s ease;}.ds-choice:hover:not(:disabled){background:var(--accent-soft,#e7ecff);border-color:var(--accent,#3b5bdb);}.ds-choice:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:3px;}.ds-choice:active:not(:disabled){transform:translateY(1px);}.ds-choice:disabled{opacity:.45;cursor:default;}@media(prefers-reduced-motion:reduce){.ds-choice{transition:none;}.ds-choice:active{transform:none;}}.ds-choice{width:100%;justify-content:flex-start;text-align:left;margin-bottom:12px;padding:16px;font-size:18px;font-weight:450;overflow-wrap:anywhere;}.ds-key{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--bg,#f7f7f5);color:var(--muted,#6b6b70);font-size:14px;flex:none;}.ds-choice[aria-pressed=true]{border-color:var(--accent,#3b5bdb);background:var(--accent-soft,#e7ecff);font-weight:600;}.ds-choice[aria-pressed=true] .ds-key{color:var(--accent,#3b5bdb);background:var(--card,#ffffff);}",
+      "refersTo": "audience-choice"
     },
     {
-      "name": "Selected audience choice",
-      "kind": "button",
-      "refersTo": "audience-choice-picked",
-      "description": "Selected survey option with stronger outline and fill.",
-      "html": "<button class=\"ds-picked\" aria-pressed=\"true\">Very confident</button>",
-      "css": ".ds-picked{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:16px;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line,#e2e2e0);background:var(--card,#ffffff);color:var(--ink,#1d1d1f);padding:10px 16px;}.ds-picked:hover:not(:disabled){border-color:var(--accent,#3b5bdb);}.ds-picked:disabled{opacity:.45;cursor:default;}.ds-picked:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:4px;}.ds-picked{display:block;width:100%;text-align:left;margin:0 0 10px;padding:16px;font-size:18px;border:2px solid var(--accent,#3b5bdb);background:var(--accent-soft,#e7ecff);font-weight:600;}"
-    },
-    {
-      "name": "Open-text field",
+      "name": "Session field",
       "kind": "input",
-      "refersTo": "audience-text",
-      "description": "Audience response input with visible keyboard focus.",
-      "html": "<textarea class=\"ds-text\" aria-label=\"Your answer\" maxlength=\"200\" placeholder=\"Type your answer…\"></textarea>",
-      "css": ".ds-text{width:100%;min-height:110px;font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:18px;padding:12px;border-radius:10px;border:1px solid var(--line,#e2e2e0);caret-color:var(--accent,#3b5bdb);}.ds-text:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:4px;}"
+      "description": "The shared white field style, used for session names and search.",
+      "html": "<label class=\"ds-field-label\" for=\"ds-session-name\">Session name</label><input class=\"ds-field\" id=\"ds-session-name\" placeholder=\"For example, Week 3 · Disaster education\">",
+      "css": ".ds-field-label{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;display:block;font-size:14px;font-weight:650;line-height:1.5;color:var(--ink,#1d1d1f);margin-bottom:8px;}.ds-field{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:16px;line-height:1.5;width:100%;max-width:100%;padding:11px 13px;border:1px solid var(--line,#e2e2e0);border-radius:10px;background:var(--card,#ffffff);color:var(--ink,#1d1d1f);caret-color:var(--accent,#3b5bdb);}.ds-field::placeholder{color:var(--muted,#6b6b70);opacity:1;}.ds-field:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:3px;}",
+      "refersTo": "field"
     },
     {
-      "name": "Room-code field",
-      "kind": "input",
-      "refersTo": "code-entry",
-      "description": "Four-digit room entry on the join page.",
-      "html": "<input class=\"ds-code\" inputmode=\"numeric\" pattern=\"[0-9]{4}\" maxlength=\"4\" aria-label=\"Four-digit poll code\" value=\"4821\">",
-      "css": ".ds-code{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:32px;letter-spacing:8px;text-align:center;width:200px;padding:10px;border-radius:10px;border:1px solid var(--line,#e2e2e0);margin:16px 0;caret-color:var(--accent,#3b5bdb);}.ds-code:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:4px;}"
+      "name": "Admin navigation",
+      "kind": "nav",
+      "description": "Muted links become blue on pale blue for the current page.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Admin navigation\"><a class=\"ds-nav-item\" href=\"#sessions\" aria-current=\"page\"><svg class=\"ds-nav-icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v14H4zM8 5v14M4 10h16\"></path></svg>Sessions</a><a class=\"ds-nav-item\" href=\"#new\"><svg class=\"ds-nav-icon\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"></path></svg>New session</a></nav>",
+      "css": ".ds-nav{display:flex;flex-direction:column;gap:6px;}.ds-nav-item{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid transparent;border-radius:10px;font-size:15px;font-weight:550;line-height:1.5;text-decoration:none;color:var(--muted,#6b6b70);background:transparent;}.ds-nav-icon{flex:none;}.ds-nav-item:hover{background:var(--bg,#f7f7f5);color:var(--ink,#1d1d1f);}.ds-nav-item[aria-current=page]{color:var(--accent,#3b5bdb);background:var(--accent-soft,#e7ecff);}.ds-nav-item:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:3px;}@media(max-width:800px){.ds-nav{flex-direction:row;gap:4px;}.ds-nav-item{padding:9px 10px;}.ds-nav-icon{display:none;}}@media(max-width:560px){.ds-nav{gap:0;}.ds-nav-item{font-size:14px;padding:9px 8px;}}",
+      "refersTo": "navigation-active"
+    },
+    {
+      "name": "Session status",
+      "kind": "chip",
+      "description": "Textual open, closed and archived session state.",
+      "html": "<span class=\"ds-status ds-open\">Answering open</span> <span class=\"ds-status\">Answering closed</span> <span class=\"ds-status ds-archived\">Archived</span>",
+      "css": ".ds-status{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;display:inline-flex;align-items:center;border-radius:6px;padding:3px 8px;font-size:14px;font-weight:550;line-height:1.5;white-space:nowrap;background:#ececea;color:var(--muted,#6b6b70);}.ds-status.ds-open{color:var(--accent,#3b5bdb);background:var(--accent-soft,#e7ecff);}.ds-status.ds-archived{background:transparent;border:1px solid var(--line,#e2e2e0);color:var(--muted,#6b6b70);}",
+      "refersTo": "status-open"
     },
     {
       "name": "Response card",
       "kind": "card",
-      "refersTo": "response-card",
-      "description": "White text-response surface with presenter removal control.",
-      "html": "<div class=\"ds-card\">A thoughtful response from the audience.<button class=\"ds-remove\" title=\"Remove this answer\" aria-label=\"Remove this answer\">×</button></div>",
-      "css": ".ds-card{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;color:var(--ink,#1d1d1f);background:var(--card,#ffffff);border:1px solid var(--line,#e2e2e0);border-radius:12px;padding:16px 40px 16px 16px;font-size:20px;position:relative;overflow-wrap:anywhere;word-wrap:break-word;}.ds-remove{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:16px;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line,#e2e2e0);background:var(--card,#ffffff);color:var(--ink,#1d1d1f);padding:10px 16px;}.ds-remove:hover:not(:disabled){border-color:var(--accent,#3b5bdb);}.ds-remove:disabled{opacity:.45;cursor:default;}.ds-remove:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:4px;}.ds-remove{position:absolute;top:6px;right:6px;padding:2px 9px;border:none;color:var(--muted,#6b6b70);background:transparent;font-size:18px;}"
+      "description": "Text response with a quiet removal action; admin variants use smaller body type.",
+      "html": "<div class=\"ds-card\">A thoughtful response from the audience.<button class=\"ds-remove\" aria-label=\"Remove this answer\">×</button></div>",
+      "css": ".ds-remove{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid var(--line,#e2e2e0);border-radius:10px;background:var(--card,#ffffff);color:var(--ink,#1d1d1f);font-size:16px;font-weight:550;line-height:1.35;cursor:pointer;text-decoration:none;transition:background .16s ease,border-color .16s ease;}.ds-remove:hover:not(:disabled){background:var(--accent-soft,#e7ecff);border-color:var(--accent,#3b5bdb);}.ds-remove:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:3px;}.ds-remove:active:not(:disabled){transform:translateY(1px);}.ds-remove:disabled{opacity:.45;cursor:default;}@media(prefers-reduced-motion:reduce){.ds-remove{transition:none;}.ds-remove:active{transform:none;}}.ds-card{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink,#1d1d1f);background:var(--card,#ffffff);border:1px solid var(--line,#e2e2e0);border-radius:12px;padding:20px 52px 20px 20px;font-size:20px;line-height:1.5;position:relative;overflow-wrap:anywhere;word-break:break-word;}.ds-remove{position:absolute;top:4px;right:4px;padding:10px;border:0;background:transparent;color:var(--muted,#6b6b70);}",
+      "refersTo": "response-card"
     },
     {
-      "name": "Notice",
+      "name": "Session row",
       "kind": "custom",
-      "refersTo": "notice",
-      "description": "In-context waiting, closed-question or confirmation message.",
-      "html": "<p class=\"ds-notice\">Waiting for the presenter…</p>",
-      "css": ".ds-notice{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:16px;color:var(--ink,#1d1d1f);background:var(--accent-soft,#e7ecff);border-radius:10px;padding:12px 14px;margin:12px 0;}"
+      "description": "Divided agenda row with a selected fill and compact phone arrangement.",
+      "html": "<div class=\"ds-session-row\"><div class=\"ds-session-name\"><strong>Week 3 · Disaster education</strong><span>Room 4821 · 5 questions</span></div><span class=\"ds-row-status\">Answering open</span><span class=\"ds-row-count\">24<span class=\"ds-mobile-label\">responses</span></span><span class=\"ds-row-date\">1 Dec 2026</span><button class=\"ds-review\">Review</button></div>",
+      "css": ".ds-review{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid var(--line,#e2e2e0);border-radius:10px;background:var(--card,#ffffff);color:var(--ink,#1d1d1f);font-size:16px;font-weight:550;line-height:1.35;cursor:pointer;text-decoration:none;transition:background .16s ease,border-color .16s ease;}.ds-review:hover:not(:disabled){background:var(--accent-soft,#e7ecff);border-color:var(--accent,#3b5bdb);}.ds-review:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:3px;}.ds-review:active:not(:disabled){transform:translateY(1px);}.ds-review:disabled{opacity:.45;cursor:default;}@media(prefers-reduced-motion:reduce){.ds-review{transition:none;}.ds-review:active{transform:none;}}.ds-session-row{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;display:grid;grid-template-columns:minmax(0,2fr) auto 96px auto auto;align-items:center;gap:20px;padding:20px 16px;border-bottom:1px solid var(--line,#e2e2e0);background:var(--accent-soft,#e7ecff);color:var(--ink,#1d1d1f);font-size:14px;line-height:1.5;}.ds-session-name{min-width:0;overflow-wrap:anywhere;}.ds-session-name strong{display:block;font-size:16px;font-weight:650;margin-bottom:5px;}.ds-session-name>span,.ds-row-date{color:var(--muted,#6b6b70);}.ds-row-status{display:inline-flex;justify-self:start;color:var(--accent,#3b5bdb);background:var(--accent-soft,#e7ecff);border-radius:6px;padding:3px 8px;font-weight:550;white-space:nowrap;}.ds-row-count{font-variant-numeric:tabular-nums;}.ds-mobile-label{display:none;}.ds-review{font-size:14px;padding:8px 12px;}@media(max-width:1100px){.ds-session-row{grid-template-columns:minmax(0,2fr) auto 96px auto;}.ds-row-date{display:none;}}@media(max-width:560px){.ds-session-row{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;padding:20px 12px;}.ds-session-name{grid-column:1;grid-row:1;}.ds-row-status{grid-column:1;grid-row:2;}.ds-row-count{grid-column:2;grid-row:1;text-align:right;font-size:18px;}.ds-mobile-label{display:block;font-size:14px;color:var(--muted,#6b6b70);}.ds-review{grid-column:2;grid-row:2;}}"
     },
     {
       "name": "Survey result",
       "kind": "custom",
-      "description": "Projected label, animated bar and count; stacks on narrow screens.",
+      "description": "Projected label, bar and count; the label moves above the bar on narrow screens.",
       "html": "<div class=\"ds-result\"><span>Very confident</span><div class=\"ds-track\"><div class=\"ds-bar\" style=\"width:60%\"></div></div><span class=\"ds-num\">6 (60%)</span></div>",
-      "css": ".ds-result{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;color:var(--ink,#1d1d1f);display:grid;grid-template-columns:minmax(160px,30%) 1fr 120px;align-items:center;gap:16px;margin:14px 0;font-size:22px;overflow-wrap:anywhere;}.ds-track{background:#ececea;border-radius:8px;height:44px;overflow:hidden;}.ds-bar{height:100%;background:var(--accent,#3b5bdb);border-radius:8px;transition:width .4s ease;}.ds-num{font-variant-numeric:tabular-nums;}@media(max-width:700px){.ds-result{grid-template-columns:1fr;gap:6px;font-size:18px;}}@media(prefers-reduced-motion:reduce){.ds-bar{transition:none;}}"
+      "css": ".ds-result{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;color:var(--ink,#1d1d1f);display:grid;grid-template-columns:minmax(160px,30%) minmax(0,1fr) 128px;align-items:center;gap:20px;margin:20px 0;font-size:20px;line-height:1.5;overflow-wrap:anywhere;}.ds-track{background:#ececea;border-radius:8px;height:40px;overflow:hidden;}.ds-bar{height:100%;min-width:0;background:var(--accent,#3b5bdb);border-radius:8px;transition:width .35s ease;}.ds-num{font-size:16px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;}@media(max-width:700px){.ds-result{grid-template-columns:1fr 96px;gap:10px;font-size:18px;}.ds-result>span:first-child{grid-column:1/-1;}.ds-track{height:32px;}.ds-num{font-size:14px;}}@media(prefers-reduced-motion:reduce){.ds-bar{transition:none;}}"
     },
     {
       "name": "Word cloud",
       "kind": "custom",
-      "description": "Frequency-sized colored words with long-content wrapping.",
+      "description": "Frequency-sized colored words preserve long-content wrapping.",
       "html": "<div class=\"ds-cloud\"><span class=\"ds-cloud-large\" title=\"4×\">Community</span><span class=\"ds-cloud-medium\" title=\"2×\">Preparedness</span><span class=\"ds-cloud-small\" title=\"1×\">Response</span></div>",
-      "css": ".ds-cloud{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:16px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 22px;padding:24px;line-height:1.1;}.ds-cloud span{font-weight:700;max-width:100%;min-width:0;overflow-wrap:anywhere;}.ds-cloud-large{font-size:4.50em;color:var(--c0,#3b5bdb);}.ds-cloud-medium{font-size:2.80em;color:var(--c1,#0c8599);}.ds-cloud-small{font-size:1.95em;color:var(--c2,#e8590c);}"
+      "css": ".ds-cloud{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:16px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 24px;padding:24px;line-height:1.15;}.ds-cloud span{font-weight:700;max-width:100%;min-width:0;overflow-wrap:anywhere;}.ds-cloud-large{font-size:4.50em;color:var(--c0,#3b5bdb);}.ds-cloud-medium{font-size:2.80em;color:var(--c1,#0c8599);}.ds-cloud-small{font-size:1.95em;color:var(--c2,#e8590c);}"
     }
   ],
   "narrative": {
     "northStar": "A Clear Classroom Screen",
-    "overview": "This descriptive name records the supplied guide's incumbent visual direction: a pale canvas, white surfaces, blue actions and system sans-serif text. The label describes the implemented interface. Phone participation uses a narrow, direct reading path; the presenter view gives questions and results enough space to read across a room.\n\nThe system is restrained and functional. Borders define controls and response cards; generous type makes results prominent. It uses no decorative raster assets, display fonts or ornamental elevation. The source of truth for this scan is the embedded CSS and component construction in `index.html`.",
+    "overview": "This descriptive name records the supplied guide's incumbent visual direction: a pale canvas, white surfaces, blue actions and system sans-serif text. Phone participation uses a narrow, direct reading path; the presenter view gives questions and results enough space to read across a room. The admin workspace carries the same identity into readable session lists, compact supporting information and question results.\n\nThe system is restrained and functional. Borders define controls, entry panels and response cards; generous type makes questions and results prominent. It uses no decorative raster assets, display fonts or ornamental elevation. The source of truth for this scan is the embedded CSS and component construction in `index.html`.",
     "keyCharacteristics": [
       "Pale neutral canvas with white, lightly bordered controls and cards.",
       "Blue actions, selection and visible keyboard focus.",
       "Compact phone forms and spacious projected questions and results.",
+      "Readable session rows and restrained navigation that transform for phones.",
       "Wrapping text and controls that accommodate narrow screens and long answers."
     ],
     "rules": [
@@ -350,7 +410,8 @@
       "Do keep projected questions and results larger than phone metadata and supporting copy.",
       "Do preserve visible keyboard focus, reduced-motion support and the minimum button target height.",
       "Do wrap long questions, answers, join instructions and toolbar controls within their containers.",
-      "Do use the existing response wall, result bars and word-cloud patterns when extending results."
+      "Do use the existing response wall, result bars and word-cloud patterns when extending results.",
+      "Do preserve readable session names, textual status and tabular counts as admin rows transform for phones."
     ],
     "donts": [
       "Don't turn word-cloud colors into unrelated action or status colors.",
