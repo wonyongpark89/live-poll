@@ -418,6 +418,10 @@
         "displayName": "Join Code",
         "purpose": "QR rail code; 32px at 1200px and 24px at 800px."
       },
+      "presenter-join": {
+        "displayName": "Presenter Join",
+        "purpose": "Centred top instruction at 22.5px with semibold domain and dynamic room code; hidden at 800px."
+      },
       "editor": {
         "displayName": "Editor",
         "purpose": "Monospace question syntax with 1.6 leading."
@@ -630,6 +634,14 @@
       "description": "The separate control window adds a 14px active-question select capped at 330px to the existing presenter dock.",
       "html": "<select class=\"ds-lecture-question\" aria-label=\"Active lecture question\"><option>1. How confident are you?</option><option>2. What would you like to explore?</option></select>",
       "css": ".ds-lecture-question{max-width:330px;width:100%;font:14px/1.5 \"DM Sans\",sans-serif;border:1px solid var(--line,#e7e7eb);border-radius:10px;padding:11px 36px 11px 13px;background:var(--card,#fff);color:var(--ink,#202124);caret-color:var(--accent,#5850d9);}.ds-lecture-question:focus-visible{outline:3px solid var(--accent,#5850d9);outline-offset:3px;}"
+    },
+    {
+      "name": "Presenter join instruction",
+      "kind": "custom",
+      "refersTo": "presenter-join",
+      "description": "Content-width soft-grey rounded top instruction with 22.5px text, a slash-free display address and a dynamic room code in the app; hidden at 800px as the QR rail becomes a joining strip.",
+      "html": "<div class=\"ds-presenter-join\">Join at <b>live.wonyongpark.com</b> with code <b class=\"ds-presenter-code\">4821</b></div>",
+      "css": ".ds-presenter-join{font-family:\"DM Sans\",sans-serif;justify-self:center;max-width:100%;padding:10px 20px;border-radius:16px;background:var(--soft,#f4f4f6);color:var(--ink,#202124);text-align:center;font-size:22.5px;font-weight:400;line-height:1.5;overflow-wrap:anywhere;}.ds-presenter-join b{font-weight:650;}.ds-presenter-code{margin-left:6px;font-variant-numeric:tabular-nums;white-space:nowrap;}@media(max-width:800px){.ds-presenter-join{display:none;}}"
     }
   ],
   "narrative": {

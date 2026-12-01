@@ -144,6 +144,11 @@
     "fontWeight": 650
     "lineHeight": 1.25
     "letterSpacing": "2px"
+  "presenter-join":
+    "fontFamily": "\"DM Sans\", sans-serif"
+    "fontSize": "22.5px"
+    "fontWeight": 400
+    "lineHeight": 1.5
   "editor":
     "fontFamily": "ui-monospace, Consolas, monospace"
     "fontSize": "16px"
@@ -281,6 +286,12 @@
     "textColor": "{colors.ink}"
     "rounded": "{rounded.panel}"
     "padding": "20px"
+  "presenter-join":
+    "backgroundColor": "{colors.soft}"
+    "textColor": "{colors.ink}"
+    "typography": "{typography.presenter-join}"
+    "rounded": "{rounded.panel}"
+    "padding": "10px 20px"
   "response-summary":
     "backgroundColor": "{colors.soft}"
     "textColor": "{colors.ink}"
@@ -387,6 +398,7 @@ The font is self-hosted, unmodified, at assets/fonts/dm-sans-variable.ttf. Its s
 - **Label / Small label:** supporting copy, with the smaller size used for narrow joining details, response metadata and presenter control labels.
 - **Navigation / Button / Control / Status:** compact functional labels; presenter control labels step down to 12px on phones.
 - **Code entry / Join code:** spaced, tabular four-digit numerals. The QR rail code becomes 32px at 1200px and 24px at 800px; tracking reduces to 1px at 560px.
+- **Presenter join:** centred top instruction with semibold domain and dynamic room code; hidden at 800px.
 - **Editor:** editable question syntax with generous leading. Preview syntax uses 14px at the same leading.
 
 Session names and field labels use weight 650; the brand uses 700. Word-cloud terms use weight 700 and a frequency-driven size between 1.1em and 4.5em; this is result encoding rather than an additional heading scale.
@@ -397,7 +409,7 @@ Session names and field labels use weight 650; the brand uses 700. Word-cloud te
 
 Use the observed spacing steps in the frontmatter. The public header is capped at 1440px with 24px by 32px padding and carries the Live Poll wordmark without a personal byline. The join panel is capped at 480px, uses 40px padding and sits within a white page; the sign-in panel is capped at 540px with the same padding. At 700px these panels use 28px by 24px padding. The audience view is capped at 600px with 32px by 24px padding and 64px below, reducing to 24px by 20px with 48px below at 560px. The standalone question editor is capped at 1000px, with 40px by 24px padding and 64px below; explanatory copy is capped at 72ch.
 
-The presenter occupies a full-height white canvas. Its top line uses a compact menu, centred join instruction and Live Poll wordmark. The main area is a flexible stage plus a 256px QR rail, separated by 40px; padding is 44px above, 32px right, 40px below and 56px left. Questions are capped at 38ch. At 1200px the rail becomes 220px, the gap 28px and padding 32px. Text cards move from three columns to two. At 800px the joining rail becomes a compact horizontal strip above the question, the top join instruction hides and the stage uses 24px side padding. At 560px side padding becomes 20px, QR size becomes 44px and text cards become one column.
+The presenter occupies a full-height white canvas. Its top line uses a compact menu, centred join instruction in a soft-grey rounded box and Live Poll wordmark. The instruction sizes to its content within the available width, with centred wrapping text, panel corners and the presenter-join typography and padding. The main area is a flexible stage plus a 256px QR rail, separated by 40px; padding is 44px above, 32px right, 40px below and 56px left. Questions are capped at 38ch. At 1200px the rail becomes 220px, the gap 28px and padding 32px. Text cards move from three columns to two. At 800px the joining rail becomes a compact horizontal strip above the question, the top join instruction hides and the stage uses 24px side padding. At 560px side padding becomes 20px, QR size becomes 44px and text cards become one column.
 
 On desktop viewports at least 801px wide and no more than 760px high, the join rail compacts to keep answering status clear of the bottom dock: stage padding becomes 28px above and 24px below, rail top padding becomes 8px, QR width is capped at 176px, joining and response panels use 16px padding, and their vertical gaps become 12px. The joining domain uses 16px and the room code 32px.
 
@@ -451,7 +463,7 @@ Agenda rows use fine horizontal dividers, semibold session names, muted room/que
 
 ### QR joining and response summary
 
-The QR sits on white within a soft-grey rounded panel, followed by the joining domain and a large tabular code. The adjacent response summary uses the same soft-grey treatment, a small people icon and a prominent actual count. On narrow screens these become the compact joining strip above the question. QR enlargement centres its contents, allows scrolling and sizes the QR to the smaller of 60vh and 80vw.
+The QR sits on white within a soft-grey rounded panel, followed by the joining domain and a large tabular code. Displayed joining addresses omit their trailing slash; the top instruction reads “Join at [domain] with code [room]”, with the current room supplied dynamically. The adjacent response summary uses the same soft-grey treatment, a small people icon and a prominent actual count. On narrow screens these become the compact joining strip above the question. QR enlargement centres its contents, allows scrolling and sizes the QR to the smaller of 60vh and 80vw.
 
 ### Results
 
