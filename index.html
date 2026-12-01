@@ -49,7 +49,6 @@ p + p { margin-top:12px; }
 .brand { display:inline-flex; gap:10px; align-items:center; color:var(--ink); text-decoration:none; font-size:18px; font-weight:700; letter-spacing:-.02em; }
 .brand .icon { width:30px; height:30px; color:var(--accent); }
 .public-top { max-width:1440px; margin:auto; padding:24px 32px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
-.public-top .byline { margin-left:14px; font-size:14px; color:var(--muted); font-weight:400; letter-spacing:normal; }
 .center { max-width:560px; margin:0 auto; padding:64px 24px; text-align:center; }
 .join-form { max-width:480px; margin:64px auto 72px; padding:40px; background:var(--soft); border:0; border-radius:16px; text-align:left; }
 .join-form h1 { font-size:32px; margin-bottom:12px; }
@@ -97,7 +96,7 @@ p + p { margin-top:12px; }
 .join-panel .code { display:block; margin-top:4px; font-size:36px; letter-spacing:2px; font-weight:650; line-height:1.25; font-variant-numeric:tabular-nums; }
 .response-summary { margin-top:16px; padding:24px 20px; border-radius:16px; background:var(--soft); display:flex; align-items:center; gap:12px; }
 .response-summary .icon { width:26px; height:26px; color:var(--muted); }
-.response-summary strong { font-size:28px; font-weight:600; font-variant-numeric:tabular-nums; line-height:1.2; }
+.response-summary strong { font-size:20px; font-weight:500; font-variant-numeric:tabular-nums; line-height:1.2; }
 .response-summary span { display:block; font-size:14px; color:var(--muted); }
 .join-rail .answering-state { margin-top:20px; font-size:14px; color:var(--muted); text-align:center; }
 .tools,.btns,.detail-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
@@ -109,28 +108,33 @@ p + p { margin-top:12px; }
 .bar-row { flex:1; min-width:0; max-width:220px; text-align:center; font-size:20px; }
 .bar-track { position:relative; height:320px; margin:0; }
 .bar { position:absolute; bottom:0; left:18%; width:64%; height:var(--bar-height); min-width:0; background:var(--bar-color); transition:height .45s cubic-bezier(.16,1,.3,1); }
-.bar-num { position:absolute; width:100%; bottom:calc(var(--bar-height) + 10px); font-size:24px; line-height:1; font-variant-numeric:tabular-nums; transition:bottom .45s cubic-bezier(.16,1,.3,1); }
-.bar-percent { display:block; margin-top:5px; font-size:14px; color:var(--muted); }
+.bar-num { position:absolute; width:100%; bottom:calc(var(--bar-height) + 10px); line-height:1.1; font-variant-numeric:tabular-nums; transition:bottom .45s cubic-bezier(.16,1,.3,1); }
+.bar-percent { display:block; margin:0; font-size:28px; font-weight:650; color:var(--ink); }
+.vote-count { display:block; margin-top:5px; font-size:14px; font-weight:400; color:var(--muted); }
 .bar-label { border-top:2px solid var(--ink); padding:14px 8px 0; line-height:1.3; overflow-wrap:anywhere; }
-.chart-picker { display:flex; align-items:center; gap:8px; border-radius:24px; background:var(--soft); padding-left:14px; }
-.chart-picker select { min-height:44px; border:0; border-radius:24px; background-color:transparent; padding-left:0; font-size:14px; font-weight:550; cursor:pointer; }
+.chart-picker { display:flex; align-items:center; gap:8px; padding-left:8px; }
+.chart-picker select { min-height:44px; border:0; border-radius:0; background-color:transparent; padding-left:0; font-size:14px; font-weight:550; cursor:pointer; outline:none; }
+.chart-picker select:focus-visible { outline:none; box-shadow:inset 0 -2px var(--accent); }
 .bar-chart.horizontal { flex-direction:column; align-items:stretch; gap:24px; min-width:0; padding:16px 0; }
 .horizontal .bar-row { display:grid; grid-template-columns:minmax(100px,28%) minmax(0,1fr); align-items:center; gap:20px; max-width:none; text-align:left; }
 .horizontal .bar-label { grid-column:1; grid-row:1; border:0; padding:0; }
-.horizontal .bar-track { grid-column:2; grid-row:1; height:44px; margin-right:92px; }
+.horizontal .bar-track { grid-column:2; grid-row:1; height:52px; margin-right:108px; }
 .horizontal .bar { left:0; width:var(--bar-width); height:100%; border-radius:4px; transition:width .45s cubic-bezier(.16,1,.3,1); }
-.horizontal .bar-num { left:calc(100% + 12px); bottom:0; width:80px; height:100%; display:flex; align-items:center; gap:6px; font-size:20px; transition:none; }
-.horizontal .bar-percent { display:inline; margin:0; font-size:14px; }
-.pie-layout { display:flex; align-items:center; justify-content:center; gap:40px; padding:16px 0; }
-.pie-graphic { width:min(380px,46%); flex:none; position:relative; }
-.pie-graphic svg { display:block; width:100%; height:auto; }
+.horizontal .bar-num { left:calc(100% + 12px); bottom:0; width:96px; height:100%; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; transition:none; }
+.horizontal .bar-percent { display:block; margin:0; font-size:24px; }
+.horizontal .vote-count { margin-top:4px; font-size:12px; }
+.pie-layout { width:100%; padding:8px 0; }
+.pie-graphic { width:100%; position:relative; }
+.pie-graphic svg { display:block; width:100%; height:100%; }
 .pie-empty { position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-size:18px; }
-.pie-legend { list-style:none; margin:0; padding:0; flex:1; max-width:440px; min-width:0; }
-.pie-legend li { display:grid; grid-template-columns:14px minmax(0,1fr) auto; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid var(--line); font-size:18px; }
-.chart-swatch { width:14px; height:14px; background:var(--bar-color); border-radius:3px; }
-.pie-option { overflow-wrap:anywhere; }
-.pie-value { font-variant-numeric:tabular-nums; text-align:right; }
-.pie-value small { display:block; color:var(--muted); font-size:14px; }
+.pie-callouts { position:absolute; inset:0; list-style:none; margin:0; padding:0; }
+.pie-callout { position:absolute; transform:translateY(-50%); line-height:1.25; }
+.pie-callout.left { text-align:right; }
+.pie-option { display:block; overflow-wrap:anywhere; font-size:18px; font-weight:500; margin-bottom:6px; }
+.pie-value { display:block; font-size:30px; font-weight:650; font-variant-numeric:tabular-nums; }
+.pie-callout .vote-count { font-size:14px; }
+.pie-zeros { list-style:none; display:flex; justify-content:center; flex-wrap:wrap; gap:12px 24px; margin:20px 0 0; padding:0; font-size:14px; color:var(--muted); }
+.pie-zeros strong { color:var(--ink); font-weight:600; margin-right:6px; }
 .wall { columns:3; column-gap:20px; }
 .card { position:relative; display:inline-block; width:100%; break-inside:avoid; margin:0 0 20px; background:var(--soft); border:1px solid var(--outline0); border-radius:12px; padding:24px 44px 24px 24px; font-size:22px; line-height:1.45; overflow-wrap:anywhere; }
 .card:nth-child(5n+2) { border-color:var(--outline1); }
@@ -148,6 +152,23 @@ p + p { margin-top:12px; }
 .control-group button[aria-pressed=true] { color:var(--accent); background:var(--accent-soft); }
 .control-group .nav-button { width:48px; height:48px; padding:12px; border-radius:50%; }
 .question-position { margin-left:12px; color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; }
+.control-group select[aria-label="Active lecture question"] { max-width:330px; font-size:14px; }
+.embed-view .p-top { display:flex; justify-content:flex-end; padding:16px 24px; }
+.embed-view .presenter-body { padding:24px 32px 32px; gap:32px; }
+.embed-view .stage h1 { margin-bottom:32px; }
+.embed-status { margin:0 0 20px; font-size:14px; color:var(--muted); }
+.embed-setup { margin:24px 0 32px; padding:24px; border:1px solid var(--line); border-radius:12px; }
+.embed-setup h3 { margin-bottom:8px; }
+.embed-setup>p { color:var(--muted); font-size:14px; margin-bottom:24px; max-width:70ch; }
+.embed-fields { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:24px 0; }
+.embed-fields label:not(.check-label) { display:block; font-size:14px; font-weight:600; margin-bottom:8px; }
+.embed-fields input,.embed-fields select { width:100%; }
+.embed-fields .check-label { display:flex; gap:10px; align-items:center; font-size:14px; }
+.embed-fields .check-label input { width:18px; height:18px; accent-color:var(--accent); }
+.embed-code { width:100%; min-height:150px; margin-top:12px; font:13px/1.6 ui-monospace,Consolas,monospace; resize:vertical; }
+.embed-setup details { margin-top:24px; font-size:14px; }
+.embed-setup summary { cursor:pointer; }
+@media(max-width:700px) { .embed-fields { grid-template-columns:1fr; } .embed-setup { padding:20px; } .embed-view .presenter-body { padding:12px 20px 24px; } }
 .results-hidden { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; min-height:320px; color:var(--muted); }
 .results-hidden .icon { width:40px; height:40px; }
 .overlay { position:fixed; inset:0; z-index:50; padding:32px; overflow:auto; background:rgba(255,255,255,.98); display:flex; flex-direction:column; gap:24px; align-items:center; justify-content:center; font-size:24px; text-align:center; }
@@ -246,13 +267,23 @@ p + p { margin-top:12px; }
 @media(max-width:560px) { .sidebar { padding:16px; gap:12px; } .sidebar .brand { font-size:16px; } .sidebar .brand .icon { width:24px; height:24px; } .sidebar nav { gap:0; } .sidebar .nav-item { font-size:14px; padding:9px 8px; } .sidebar .audience-nav { display:none; } .admin-main { padding:28px 16px 56px; } .page-head p { font-size:14px; } .page-head .primary .icon { display:none; } .list-toolbar { flex-wrap:wrap; gap:12px; } .search-field { flex-basis:100%; } .filter-field { flex:1; } .filter-field select { width:100%; } .session-table thead { display:none; } .session-table tbody tr { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px 16px; padding:20px 0; border-bottom:1px solid var(--line); } .session-table td,.session-table tbody tr.selected td:first-child { display:block; padding:0; border:0; } .session-table tbody tr.selected { padding:20px 12px; } .session-table .name-cell { grid-column:1; grid-row:1; } .session-table .status-cell { grid-column:1; grid-row:2; } .session-table .response-cell { grid-column:2; grid-row:1; text-align:right; font-size:18px; } .response-cell .mobile-label { display:block; font-size:14px; color:var(--muted); } .session-table .created-cell { display:none; } .session-table .action-cell { grid-column:2; grid-row:2; } .session-meta { font-size:14px; } .detail { margin-top:36px; padding-top:28px; } .detail-head { gap:20px; } .detail-actions { gap:8px; } .detail-actions button,.detail-actions .button { font-size:14px; padding:8px 12px; } .detail-stats { gap:10px 20px; } .rename-form { flex-wrap:wrap; } .rename-form .field { flex-basis:100%; } .aud { padding:24px 20px 48px; } .aud h1 { font-size:28px; } .aud-top { margin-bottom:28px; } .opt { padding:14px; } .row { font-size:14px; } }
 
 @media(max-width:1200px) { .presenter-body { padding:32px; grid-template-columns:minmax(0,1fr) 220px; gap:28px; } .wall { columns:2; } .join-panel { padding:16px; } .join-panel .join-domain { font-size:16px; } .join-panel .code { font-size:32px; } }
+@media(min-width:801px) and (max-height:760px) {
+  .presenter-body { padding-top:28px; padding-bottom:24px; }
+  .join-rail { padding-top:8px; }
+  .join-panel { padding:16px; }
+  .join-panel .qr { max-width:176px; margin-inline:auto; }
+  .join-panel .join-domain { margin-top:12px; font-size:16px; }
+  .join-panel .code { font-size:32px; }
+  .response-summary { margin-top:12px; padding:16px; }
+  .join-rail .answering-state { margin-top:12px; }
+}
 @media(max-width:800px) {
   .p-top { grid-template-columns:44px 1fr; padding:16px 24px; } .p-top .join { display:none; } .p-top .brand { justify-self:end; }
   .presenter-body { display:flex; flex-direction:column; padding:12px 24px 32px; gap:0; }
   .join-rail { order:-1; padding:0; display:flex; justify-content:space-between; align-items:center; gap:16px; margin:0 0 32px; }
   .join-panel { display:flex; align-items:center; gap:16px; padding:12px 16px; text-align:left; flex:1; }
   .join-panel .qr { width:64px; flex:none; padding:2px; } .join-panel .join-domain { margin:0; font-size:14px; } .join-panel .code { font-size:24px; }
-  .response-summary { margin:0; padding:0; background:transparent; gap:8px; } .response-summary strong { font-size:24px; } .response-summary .icon { display:none; }
+  .response-summary { margin:0; padding:0; background:transparent; gap:8px; } .response-summary strong { font-size:20px; } .response-summary .icon { display:none; }
   .join-rail .answering-state { display:none; } .stage h1 { font-size:36px; margin-bottom:36px; }
   .bar-track { height:280px; } .bar-row { font-size:18px; } .bar-chart { min-width:calc(var(--options) * 100px); padding:0 8px; }
   .controls { padding:12px 24px; gap:12px; border-top:1px solid var(--line); } .control-group button { padding:10px 12px; }
@@ -261,15 +292,16 @@ p + p { margin-top:12px; }
   .p-top { padding:16px 20px; } .presenter-body { padding:8px 20px 28px; }
   .join-rail { gap:12px; margin-bottom:28px; } .join-panel { padding:10px 12px; gap:10px; } .join-panel .qr { width:44px; }
   .join-panel .join-domain { max-width:160px; font-size:12px; } .join-panel .code { font-size:24px; letter-spacing:1px; }
-  .response-summary strong { font-size:24px; } .response-summary span { font-size:12px; }
+  .response-summary strong { font-size:20px; } .response-summary span { font-size:12px; }
   .stage h1 { font-size:32px; line-height:1.2; margin-bottom:32px; } .wall { columns:1; } .card { font-size:20px; padding:20px 44px 20px 20px; }
   .bar-chart { min-width:calc(var(--options) * 92px); padding:0; } .bar-track { height:240px; } .bar-label { font-size:14px; padding:12px 6px 0; } .bar-num { font-size:20px; }
   .controls { padding:12px 16px; } .controls>.control-group:last-child { width:100%; } .control-group button { font-size:12px; padding:10px 12px; } .control-group button .icon { width:16px; height:16px; }
   .control-group .nav-button { width:44px; height:44px; } .question-position { margin-left:8px; }
-  .chart-picker { padding-left:12px; } .chart-picker select { font-size:12px; }
+  .chart-picker { padding-left:0; } .chart-picker select { font-size:12px; }
   .horizontal .bar-row { grid-template-columns:minmax(80px,30%) minmax(0,1fr); gap:12px; }
-  .horizontal .bar-track { height:36px; margin-right:68px; } .horizontal .bar-num { left:calc(100% + 8px); width:60px; font-size:16px; gap:4px; } .horizontal .bar-percent { font-size:12px; }
-  .pie-layout { flex-direction:column; gap:24px; } .pie-graphic { width:min(280px,100%); } .pie-legend { width:100%; max-width:none; flex:auto; } .pie-legend li { font-size:16px; }
+  .bar-percent { font-size:22px; } .vote-count { font-size:12px; }
+  .horizontal .bar-track { height:42px; margin-right:76px; } .horizontal .bar-num { left:calc(100% + 8px); width:68px; } .horizontal .bar-percent { font-size:20px; }
+  .pie-option { font-size:13px; } .pie-value { font-size:22px; } .pie-callout .vote-count { font-size:12px; }
   .detail-actions>.button { order:-2; } .detail-actions>.session-settings { order:-1; }
   .session-menu { width:200px; }
   .sidebar { display:grid; grid-template-columns:1fr auto; gap:14px; }
@@ -292,7 +324,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithPopup, GoogleAuthProvider, signOut }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, collection, query, where,
-  onSnapshot, getDocs, serverTimestamp, runTransaction, getCountFromServer, limit, writeBatch }
+  onSnapshot, getDocs, serverTimestamp, runTransaction, getCountFromServer, limit, writeBatch, arrayUnion }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* =====================================================================
@@ -328,6 +360,8 @@ const root = document.getElementById("app");
 const params = new URLSearchParams(location.search);
 const IS_PRESENTER = params.has("present");
 const IS_ADMIN = params.has("admin");
+const IS_EMBED = params.has("embed");
+const pieObservers = new WeakMap();
 
 /* ---------- small helpers ---------- */
 function el(tag, attrs, ...kids) {
@@ -344,7 +378,8 @@ function el(tag, attrs, ...kids) {
   }
   return n;
 }
-function show(...nodes) { root.replaceChildren(...nodes); }
+function releasePieCharts(container) { for(const graphic of container.querySelectorAll('.pie-graphic')){pieObservers.get(graphic)?.disconnect();pieObservers.delete(graphic);} }
+function show(...nodes) { releasePieCharts(root);root.replaceChildren(...nodes); }
 const store = {
   get(k, d = null) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
@@ -388,7 +423,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-if (IS_ADMIN) startAdmin(); else if (IS_PRESENTER) startPresenter(); else startAudience();
+queueMicrotask(()=>{if (IS_EMBED) startEmbed(); else if (IS_ADMIN) startAdmin(); else if (IS_PRESENTER) startPresenter(); else startAudience();});
 
 /* =====================================================================
    AUDIENCE VIEW (students' phones)
@@ -532,6 +567,8 @@ function openRoom(room, editOnLoad=false) {
     if (!snap.exists()) { store.del("lp:presenterRoom"); P.room = null; P.poll = null; return showEditor(); }
     P.poll = snap.data();
     if (P.poll.owner !== P.user.uid) { store.del("lp:presenterRoom"); P.room=null; P.poll=null; return showEditor(); }
+    const view=P.poll.questionViews?.[String(P.poll.current??0)];
+    if(view){const saved=questionView(P.poll,P.poll.current??0);P.showResults=saved.resultsVisible;P.chartMode=saved.chartMode;P.textMode=saved.textMode;}
     subscribeResponses();
     if(editOnLoad){editOnLoad=false;return showEditor();}
     if (!P.editing) renderPresenter();
@@ -553,6 +590,17 @@ function go(i) {
   const n = (P.poll.questions || []).length;
   if (i < 0 || i >= n || i === P.poll.current) return;
   updateDoc(pollRef(), { current: i, open: !P.poll.archived }).catch(handleFsError);
+}
+function questionView(poll,qi) {
+  const view=poll.questionViews?.[String(qi)]||{};
+  return {chartMode:['vertical','horizontal','pie'].includes(view.chartMode)?view.chartMode:'vertical',textMode:view.textMode==='cloud'?'cloud':'wall',resultsVisible:view.resultsVisible!==false};
+}
+async function setPresenterView(patch) {
+  const qi=P.poll.current??0,keys={chartMode:'chartMode',textMode:'textMode',resultsVisible:'showResults'};
+  for(const [key,value] of Object.entries(patch))P[keys[key]]=value;
+  if(Object.keys(patch).length===1&&'chartMode'in patch)renderStage();else renderPresenter();
+  try{await updateDoc(pollRef(),Object.fromEntries(Object.entries(patch).map(([key,value])=>[`questionViews.${qi}.${key}`,value])));}
+  catch(error){toast('Could not save the display setting. Check your connection and try again.',true);}
 }
 
 function qrFor(room, size) {
@@ -586,7 +634,7 @@ function renderPresenter() {
       el('button',{onclick:()=>exportCsv()},icon('export'),'Export CSV'),
       el('button',{onclick:()=>signOut(auth)},icon('signout'),'Sign out')));
   const header=el('header',{class:'p-top'},menu,
-    el('div',{class:'join'},'Join at ',el('b',{},shortUrl()),' with code ',el('b',{class:'code'},P.room)),brand());
+    el('div',{class:'join'},params.has('control')?'Lecturer controls · ': 'Join at ',params.has('control')?roomTitle(poll):el('b',{},shortUrl()),params.has('control')?' · Room ':' with code ',el('b',{class:'code'},P.room)),brand());
   const rail=el('aside',{class:'join-rail','aria-label':'Join and response count'},
     el('div',{class:'join-panel'},P.qrNode,el('div',{class:'join-details'},el('p',{class:'join-domain'},shortUrl()),el('b',{class:'code'},P.room))),
     el('div',{class:'response-summary'},icon('people'),el('div',{},el('strong',{id:'presenter-response-count'},'0'),el('span',{id:'presenter-response-label'},'responses'))),
@@ -595,12 +643,12 @@ function renderPresenter() {
     el('div',{class:'control-group'},
       el('button',{class:'nav-button','data-action':'previous','aria-label':'Previous',title:'Previous question',disabled:qi<=0,onclick:()=>go(qi-1)},icon('left')),
       el('button',{class:'nav-button','data-action':'next','aria-label':'Next',title:'Next question',disabled:qi>=qs.length-1,onclick:()=>go(qi+1)},icon('right')),
-      el('span',{class:'question-position'},`Question ${qi+1} of ${qs.length}`)),
+      params.has('control')?el('select',{'aria-label':'Active lecture question','data-action':'question',onchange:e=>updateDoc(pollRef(),{current:Number(e.currentTarget.value),open:false}).catch(handleFsError)},qs.map((question,i)=>el('option',{value:i,selected:i===qi},`${i+1}. ${question.title}`))):el('span',{class:'question-position'},`Question ${qi+1} of ${qs.length}`)),
     el('div',{class:'control-group'},
       el('button',{'data-action':'answering',disabled:poll.archived,onclick:()=>updateDoc(pollRef(),{open:!poll.open}).catch(handleFsError)},icon(poll.open?'lock':'unlock'),poll.open?'Close answering':'Open answering'),
-      el('button',{'data-action':'results','aria-pressed':String(!P.showResults),onclick:()=>{P.showResults=!P.showResults;renderPresenter();}},icon(P.showResults?'eyeoff':'eye'),P.showResults?'Hide results':'Show results'),
-      q&&q.type==='text'?el('button',{'data-action':'text-mode',onclick:()=>{P.textMode=P.textMode==='wall'?'cloud':'wall';renderPresenter();}},icon(P.textMode==='wall'?'cloud':'sessions'),P.textMode==='wall'?'Word cloud':'Card wall'):null,
-      q&&q.type==='choice'?el('label',{class:'chart-picker'},icon('chart'),el('select',{'aria-label':'Chart type','data-action':'chart-type',onchange:e=>{P.chartMode=e.currentTarget.value;store.set('lp:chartMode',P.chartMode);renderStage();}},
+      el('button',{'data-action':'results','aria-pressed':String(!P.showResults),onclick:()=>setPresenterView({resultsVisible:!P.showResults})},icon(P.showResults?'eyeoff':'eye'),P.showResults?'Hide results':'Show results'),
+      q&&q.type==='text'?el('button',{'data-action':'text-mode',onclick:()=>setPresenterView({textMode:P.textMode==='wall'?'cloud':'wall'})},icon(P.textMode==='wall'?'cloud':'sessions'),P.textMode==='wall'?'Word cloud':'Card wall'):null,
+      q&&q.type==='choice'?el('label',{class:'chart-picker'},icon('chart'),el('select',{'aria-label':'Chart type','data-action':'chart-type',onchange:e=>{const mode=e.currentTarget.value;store.set('lp:chartMode',mode);setPresenterView({chartMode:mode});}},
         ['vertical','horizontal','pie'].map((value,i)=>el('option',{value,selected:P.chartMode===value},['Vertical bars','Horizontal bars','Pie chart'][i])))):null,
       el('button',{'data-action':'fullscreen',onclick:()=>(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.())?.catch(e=>toast(e.message,true))},icon('fullscreen'),'Fullscreen')));
   show(el('div',{class:'p-wrap'},header,el('div',{class:'presenter-body'},el('main',{class:'stage',id:'stage'}),rail),controls));
@@ -623,7 +671,7 @@ function renderStage() {
   const parts=[el('h1',{},q.title)];
   if(!P.showResults) parts.push(el('div',{class:'results-hidden'},icon('eyeoff'),el('p',{},'Results hidden'),el('p',{},'Responses will appear when you choose Show results.')));
   else parts.push(...resultNodes(q,rs,P.room,P.textMode,undefined,P.chartMode));
-  stage.replaceChildren(...parts); stage.dataset.question=String(qi);
+  releasePieCharts(stage);stage.replaceChildren(...parts); stage.dataset.question=String(qi);
 }
 
 const STOP = new Set(("a an the and or but of to in on at for with is are was were be been being it its this that these those " +
@@ -730,9 +778,91 @@ async function exportCsv(room=P.room,poll=P.poll) {
   } catch (e) { handleFsError(e); }
 }
 /* Admin workspace. All data access remains protected by Firestore rules. */
+/* ---------- Authenticated, read-only slide display ---------- */
+const E={user:null,room:params.get('room'),qi:Number(params.get('q'))-1,poll:null,responses:[],active:false,pending:false,parentOrigin:null,activation:null,helloSeen:false,unsubPoll:null,unsubResponses:null,responseQi:null,connectionError:false};
+function deckOriginAllowed(poll,origin) {
+  return Array.isArray(poll.deckOrigins)&&poll.deckOrigins.includes(origin);
+}
+function sendToDeck(type,extra={}) {
+  if(window.parent===window)return;
+  window.parent.postMessage({type,...extra},E.parentOrigin&&E.parentOrigin!=='null'?E.parentOrigin:'*');
+}
+function startEmbed() {
+  if(!/^\d{4}$/.test(E.room||'')||!Number.isInteger(E.qi)||E.qi<0||E.qi>=50)return show(el('main',{class:'center'},el('h1',{},'Invalid poll embed'),el('p',{},'Copy this question’s slide embed from the dashboard.')));
+  window.addEventListener('message',event=>{
+    if(event.source!==window.parent||window.parent===window||!event.data||typeof event.data!=='object')return;
+    if(!['live-poll:hello','live-poll:visibility'].includes(event.data.type))return;
+    if(E.parentOrigin&&event.origin!==E.parentOrigin)return;
+    E.parentOrigin=event.origin;
+    if(event.data.type==='live-poll:hello') {
+      if(!E.helloSeen){E.helloSeen=true;sendToDeck('live-poll:ready');}
+      return;
+    }
+    if(typeof event.data.active!=='boolean'||!Number.isSafeInteger(event.data.activation)||event.data.activation<1)return;
+    E.active=event.data.active;
+    if(!E.active){E.pending=false;return;}
+    if(E.activation!==event.data.activation){E.activation=event.data.activation;E.pending=true;activateEmbeddedQuestion();}
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.ctrlKey||event.metaKey||event.altKey||/INPUT|TEXTAREA|SELECT|BUTTON/.test(event.target.tagName)||event.target.isContentEditable)return;
+    if(!['ArrowLeft','ArrowRight','PageUp','PageDown',' '].includes(event.key)||window.parent===window)return;
+    event.preventDefault();sendToDeck('live-poll:key',{key:event.key});
+  });
+  onAuthStateChanged(auth,user=>{
+    E.unsubPoll?.();E.unsubResponses?.();E.unsubPoll=E.unsubResponses=null;E.responseQi=null;E.user=user;E.poll=null;E.responses=[];
+    if(!user||user.isAnonymous)return show(publicHeader(),el('main',{class:'login-panel'},el('h1',{},'Sign in for your lecture'),
+      el('p',{},'Use your presenter Google account before the lecture. This keeps your session results private.'),
+      el('button',{class:'primary',onclick:()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(error=>toast(error.message,true))},'Sign in with Google'),
+      el('a',{href:'/?present&control&room='+E.room,target:'_blank',rel:'noopener'},'Open lecturer controls')));
+    E.unsubPoll=onSnapshot(doc(db,'polls',E.room),snapshot=>{
+      if(!snapshot.exists())return show(el('main',{class:'center'},el('h1',{},'Session unavailable'),el('p',{},'This session may have been deleted.')));
+      E.poll=snapshot.data();
+      if(E.poll.owner!==E.user.uid)return show(el('main',{class:'center'},el('h1',{},'Presenter access required'),el('p',{},'Use the Google account that owns this session.')));
+      if(!E.poll.questions?.[E.qi])return show(el('main',{class:'center'},el('h1',{},'Question unavailable'),el('p',{},'Update the slide embed from your dashboard.')));
+      if(E.responseQi!==E.qi) {
+        E.unsubResponses?.();E.responseQi=E.qi;
+        E.unsubResponses=onSnapshot(query(collection(db,'polls',E.room,'responses'),where('q','==',E.qi)),responses=>{
+          E.responses=responses.docs.map(d=>({id:d.id,...d.data()})).filter(r=>!r.removed);renderEmbedStage();
+        },()=>toast('Could not load live results. Check your connection.',true));
+      }
+      renderEmbedded();activateEmbeddedQuestion();
+    },handleFsError);
+  });
+  sendToDeck('live-poll:ready');
+}
+async function activateEmbeddedQuestion() {
+  if(!E.pending||!E.active||!E.poll||!E.user||E.user.isAnonymous||E.poll.owner!==E.user.uid)return;
+  if(!deckOriginAllowed(E.poll,E.parentOrigin)){E.connectionError=true;renderEmbedded();return;}
+  E.connectionError=false;E.pending=false;
+  if(E.poll.archived||E.poll.current===E.qi)return;
+  try{await updateDoc(doc(db,'polls',E.room),{current:E.qi,open:false});}
+  catch(error){toast('Could not activate this question. Use the lecturer controls or try returning to this slide.',true);}
+}
+function renderEmbedded() {
+  const state=E.poll.archived?'Session archived':E.poll.current!==E.qi?'This question is not active':E.poll.open?'Answering is open':'Answering is closed';
+  const qr=qrFor(E.room,216);qr.className='qr';
+  const rail=el('aside',{class:'join-rail','aria-label':'Join this lecture'},
+    el('div',{class:'join-panel'},qr,el('div',{class:'join-details'},el('p',{class:'join-domain'},shortUrl()),el('b',{class:'code'},E.room))),
+    el('div',{class:'response-summary'},icon('people'),el('div',{},el('strong',{id:'embed-response-count'},E.responses.length),el('span',{},'responses'))),
+    el('p',{class:'answering-state'},state));
+  show(el('div',{class:'p-wrap embed-view'},el('header',{class:'p-top'},el('span',{class:'brand'},icon('logo'),'Live Poll')),
+    el('div',{class:'presenter-body'},el('main',{class:'stage',id:'embed-stage'}),rail)));
+  renderEmbedStage();
+}
+function renderEmbedStage() {
+  const stage=document.getElementById('embed-stage'),q=E.poll?.questions?.[E.qi];if(!stage||!q)return;
+  const view=questionView(E.poll,E.qi),results=stage.querySelector('.choice-results');
+  const count=document.getElementById('embed-response-count');if(count)count.textContent=String(E.responses.length);
+  if(view.resultsVisible&&q.type==='choice'&&results?.dataset.chartMode===view.chartMode){updateChoiceResults(results,q,E.responses);return;}
+  releasePieCharts(stage);
+  stage.replaceChildren(E.connectionError?el('p',{class:'embed-status',role:'alert'},'Connect this deck’s address in the dashboard’s Embed in slides settings.'):document.createDocumentFragment(),el('h1',{},q.title),...(view.resultsVisible?resultNodes(q,E.responses,E.room,view.textMode,undefined,view.chartMode,true):
+    [el('div',{class:'results-hidden'},icon('eyeoff'),el('p',{},'Results hidden'))]));
+}
+
+
 const D = { user:null, rooms:[], counts:new Map(), loading:true, error:null, view:'sessions',
   selected:null, responses:[], responsesLoaded:false, responseError:null, qi:0, textMode:'wall',
-  search:'', filter:'all', visible:15, unsubRooms:null, unsubResponses:null, busy:false, deleting:null,
+  search:'', filter:'all', visible:15, unsubRooms:null, unsubResponses:null, busy:false, deleting:null,embedOpen:false,embedDrafts:{},embedSaving:false,
   draft:store.get('lp:adminDraft',SAMPLE_QUESTIONS), draftTitle:'', renaming:false, renameDraft:'' };
 
 function icon(name) {
@@ -759,7 +889,7 @@ function icon(name) {
 }
 function brand() { return el('a',{href:'/',class:'brand'},icon('logo'),'Live Poll'); }
 function publicHeader() {
-  return el('header',{class:'public-top'},el('div',{},brand(),el('span',{class:'byline'},'Wonyong Park')),
+  return el('header',{class:'public-top'},brand(),
     el('a',{href:'/?admin',class:'button quiet small'},'Admin dashboard'));
 }
 function roomTitle(room) { return room.title || room.questions?.[0]?.title || 'Untitled session'; }
@@ -785,9 +915,9 @@ async function createRoom(questions,source,title,user=P.user) {
 function updateChoiceChart(chart,q,rs) {
   const counts=q.options.map((_,i)=>rs.filter(r=>r.choice===i).length),total=counts.reduce((a,b)=>a+b,0),max=Math.max(1,...counts);
   chart.querySelectorAll('.bar-row').forEach((column,i)=>{
-    column.style.setProperty('--bar-height',`${counts[i]/max*82}%`);
+    column.style.setProperty('--bar-height',`${counts[i]/max*76}%`);
     column.style.setProperty('--bar-width',`${counts[i]/max*100}%`);
-    column.querySelector('.bar-num').replaceChildren(String(counts[i]),el('span',{class:'bar-percent'},`${total?Math.round(counts[i]/total*100):0}%`));
+    column.querySelector('.bar-num').replaceChildren(el('strong',{class:'bar-percent'},`${total?Math.round(counts[i]/total*100):0}%`),el('span',{class:'vote-count'},`${counts[i]} vote${counts[i]===1?'':'s'}`));
   });
 }
 function svgElement(tag,attrs) {
@@ -795,33 +925,77 @@ function svgElement(tag,attrs) {
   for(const [key,value] of Object.entries(attrs))node.setAttribute(key,String(value));
   return node;
 }
+function renderPieCallouts(graphic,q,counts,total) {
+  const svg=graphic.querySelector('svg'),list=graphic.querySelector('.pie-callouts');
+  let start=-Math.PI/2;
+  const entries=q.options.map((option,i)=>{
+    const fraction=total?counts[i]/total:1/q.options.length,end=start+fraction*Math.PI*2;
+    const entry={option,i,count:counts[i],fraction,start,end,mid:(start+end)/2};start=end;return entry;
+  }).filter(e=>!total||e.count>0);
+  list.replaceChildren(...entries.map(e=>{
+    e.node=el('li',{class:'pie-callout'},el('span',{class:'pie-option'},e.option),
+      el('strong',{class:'pie-value'},`${total?Math.round(e.count/total*100):0}%`),
+      el('span',{class:'vote-count'},`${e.count} vote${e.count===1?'':'s'}`));return e.node;
+  }));
+  function layout() {
+    const width=graphic.clientWidth||1000,narrow=width<600,labelWidth=narrow?Math.max(88,width*.27):Math.min(250,width*.26);
+    const radius=Math.max(55,Math.min(180,(width-2*labelWidth-64)/2)),groups=[[],[]];
+    for(const e of entries) {
+      e.side=Math.cos(e.mid)>=0?1:0;e.node.className='pie-callout '+(e.side?'right':'left');e.node.style.width=labelWidth+'px';
+      e.node.style.left=e.side?(width-labelWidth-8)+'px':'8px';
+      e.height=e.node.offsetHeight||Math.ceil(e.option.length/(narrow?12:25))*(narrow?17:23)+(narrow?54:64);
+      groups[e.side].push(e);
+    }
+    const height=Math.max(narrow?340:390,...groups.map(g=>g.reduce((sum,e)=>sum+e.height+18,48))),cx=width/2,cy=height/2;
+    graphic.style.height=height+'px';svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+    const shapes=[];
+    if(!total)shapes.push(svgElement('circle',{cx,cy,r:radius,fill:'var(--soft)',stroke:'var(--line)'}));
+    for(const e of entries) {
+      if(!total)continue;
+      const fill=`var(--chart${e.i%5})`;
+      if(e.count===total)shapes.push(svgElement('circle',{cx,cy,r:radius,fill}));
+      else shapes.push(svgElement('path',{d:`M${cx} ${cy} L${cx+radius*Math.cos(e.start)} ${cy+radius*Math.sin(e.start)} A${radius} ${radius} 0 ${e.end-e.start>Math.PI?1:0} 1 ${cx+radius*Math.cos(e.end)} ${cy+radius*Math.sin(e.end)} Z`,fill,stroke:'var(--card)','stroke-width':2}));
+    }
+    for(const group of groups) {
+      group.sort((a,b)=>Math.sin(a.mid)-Math.sin(b.mid));
+      let bottom=20;
+      for(const e of group){e.y=Math.max(cy+(radius+18)*Math.sin(e.mid),bottom+e.height/2);bottom=e.y+e.height/2+18;}
+      let top=height-20;
+      for(const e of [...group].reverse()){e.y=Math.min(e.y,top-e.height/2);top=e.y-e.height/2-18;}
+      for(const e of group) {
+        e.node.style.top=e.y+'px';
+        const sign=e.side?1:-1,sx=cx+radius*Math.cos(e.mid),sy=cy+radius*Math.sin(e.mid),endX=e.side?width-labelWidth-16:labelWidth+16;
+        if(total)shapes.push(svgElement('path',{d:`M${sx} ${sy} L${cx+sign*(radius+15)} ${sy} L${endX} ${e.y}`,fill:'none',stroke:'var(--muted)','stroke-width':1.2}));
+      }
+    }
+    svg.replaceChildren(...shapes);graphic.querySelector('.pie-empty').textContent=total?'':'No votes yet';
+  }
+  layout();
+  graphic._layoutPie=layout;
+  queueMicrotask(()=>{
+    if(!graphic.isConnected)return;layout();
+    if(typeof ResizeObserver!=='undefined'&&!pieObservers.has(graphic)) {
+      let lastWidth=graphic.clientWidth;
+      const observer=new ResizeObserver(()=>{if(graphic.clientWidth!==lastWidth){lastWidth=graphic.clientWidth;graphic._layoutPie?.();}});
+      observer.observe(graphic);pieObservers.set(graphic,observer);
+    }
+  });
+}
 function updateChoiceResults(host,q,rs) {
   const counts=q.options.map((_,i)=>rs.filter(r=>r.choice===i).length),total=counts.reduce((a,b)=>a+b,0);
   if(host.dataset.chartMode==='pie') {
-    const svg=host.querySelector('svg'),slices=[];
-    let start=-Math.PI/2;
-    if(!total)slices.push(svgElement('circle',{cx:200,cy:200,r:180,fill:'var(--soft)',stroke:'var(--line)'}));
-    for(let i=0;i<counts.length;i++) {
-      if(!counts[i])continue;
-      const end=start+counts[i]/total*Math.PI*2,fill=`var(--chart${i%5})`;
-      if(counts[i]===total)slices.push(svgElement('circle',{cx:200,cy:200,r:180,fill}));
-      else slices.push(svgElement('path',{d:`M200 200 L${200+180*Math.cos(start)} ${200+180*Math.sin(start)} A180 180 0 ${end-start>Math.PI?1:0} 1 ${200+180*Math.cos(end)} ${200+180*Math.sin(end)} Z`,fill}));
-      start=end;
-    }
-    svg.replaceChildren(...slices);
-    host.querySelector('.pie-empty').textContent=total?'':'No votes yet';
-    host.querySelector('.pie-legend').replaceChildren(...q.options.map((option,i)=>el('li',{style:`--bar-color:var(--chart${i%5})`},
-      el('span',{class:'chart-swatch','aria-hidden':'true'}),el('span',{class:'pie-option'},option),
-      el('span',{class:'pie-value'},String(counts[i]),el('small',{},`${total?Math.round(counts[i]/total*100):0}%`)))));
+    renderPieCallouts(host.querySelector('.pie-graphic'),q,counts,total);
+    host.querySelector('.pie-zeros').replaceChildren(...q.options.flatMap((option,i)=>total&&counts[i]===0?
+      [el('li',{},el('strong',{},'0%'),option,el('span',{class:'vote-count'},'0 votes'))]:[]));
   } else updateChoiceChart(host.querySelector('.bar-chart'),q,rs);
   const caption=host.nextElementSibling;
   if(caption?.classList.contains('count'))caption.textContent=`${total} vote${total===1?'':'s'}`;
 }
-function resultNodes(q,rs,room,textMode='wall',onRemove,choiceMode='vertical') {
+function resultNodes(q,rs,room,textMode='wall',onRemove,choiceMode='vertical',readOnly=false) {
   if(q.type==='choice') {
     const mode=['vertical','horizontal','pie'].includes(choiceMode)?choiceMode:'vertical';
     const chart=mode==='pie'?el('div',{class:'pie-layout'},
-      el('div',{class:'pie-graphic'},svgElement('svg',{viewBox:'0 0 400 400','aria-hidden':'true'}),el('span',{class:'pie-empty'})),el('ul',{class:'pie-legend'})):
+      el('div',{class:'pie-graphic'},svgElement('svg',{'aria-hidden':'true'}),el('span',{class:'pie-empty'}),el('ul',{class:'pie-callouts'})),el('ul',{class:'pie-zeros'})):
       el('div',{class:'bar-chart'+(mode==='horizontal'?' horizontal':''),style:`--options:${q.options.length}`},q.options.map((option,i)=>
       el('div',{class:'bar-row',style:`--bar-color:var(--chart${i%5})`},
         el('div',{class:'bar-track'},el('div',{class:'bar','aria-hidden':'true'}),el('div',{class:'bar-num'})),
@@ -835,7 +1009,7 @@ function resultNodes(q,rs,room,textMode='wall',onRemove,choiceMode='vertical') {
   const sorted=[...rs].sort((a,b)=>(b.t?.toMillis?.()||0)-(a.t?.toMillis?.()||0));
   return [textMode==='cloud'?wordCloud(sorted.map(r=>r.text||'')):
     sorted.length?el('div',{class:'wall'},sorted.map(r=>el('div',{class:'card'},r.text,
-      el('button',{class:'rm',title:'Remove this answer','aria-label':'Remove this answer',onclick:async e=>{
+      readOnly?null:el('button',{class:'rm',title:'Remove this answer','aria-label':'Remove this answer',onclick:async e=>{
         if(!confirm('Remove this answer for good?')) return;
         const button=e.currentTarget; button.disabled=true;
         try { await updateDoc(doc(db,'polls',room,'responses',r.id),{text:'',removed:true}); onRemove?.(); }
@@ -938,7 +1112,7 @@ async function loadRoomCount(room) {
 function selectAdminRoom(room,scroll=true) {
   if(!D.rooms.some(r=>r.id===room)) return;
   D.unsubResponses?.(); D.responses=[]; D.responsesLoaded=false; D.responseError=null;
-  if(D.selected!==room) {D.qi=0;D.renaming=false;}
+  if(D.selected!==room) {D.qi=0;D.renaming=false;D.embedOpen=false;}
   D.selected=room;
   history.replaceState(null,'','/?admin&room='+room);
   renderSessionRows(); renderAdminDetails();
@@ -958,7 +1132,7 @@ function renderAdminDetails() {
   const host=document.getElementById('session-detail'),room=D.rooms.find(r=>r.id===D.selected);
   if(!host||!room) return; host.hidden=false;
   D.qi=Math.max(0,Math.min(D.qi,(room.questions?.length||1)-1));
-  const picker=el('select',{id:'review-question',onchange:()=>{D.qi=Number(picker.value);renderAdminResults();}},
+  const picker=el('select',{id:'review-question',onchange:()=>{D.qi=Number(picker.value);renderAdminResults();renderEmbedPanel();}},
     (room.questions||[]).map((q,i)=>el('option',{value:String(i),selected:i===D.qi},`${i+1}. ${q.title}`)));
   const rename=el('input',{id:'rename-session',maxlength:'100',required:true,value:D.renaming?D.renameDraft:roomTitle(room),oninput:()=>D.renameDraft=rename.value});
   host.replaceChildren(
@@ -973,9 +1147,10 @@ function renderAdminDetails() {
       el('button',{type:'button',onclick:()=>{D.renaming=false;renderAdminDetails();}},'Cancel')):document.createDocumentFragment(),
     el('div',{class:'detail-stats',id:'detail-stats'}),
     el('div',{class:'result-toolbar'},el('div',{class:'question-picker'},el('label',{for:'review-question'},'Review a question'),picker),
-      el('div',{class:'btns',id:'result-view-controls'})),el('div',{class:'result-panel',id:'admin-results'})
+      el('div',{class:'btns'},el('div',{class:'btns',id:'result-view-controls'}),el('button',{class:'small',id:'embed-toggle','aria-expanded':String(D.embedOpen),onclick:()=>{D.embedOpen=!D.embedOpen;delete D.embedDrafts[room.id+':'+D.qi];renderEmbedPanel();}},'Embed in slides'))),
+    el('div',{id:'slide-embed-panel',hidden:!D.embedOpen}),el('div',{class:'result-panel',id:'admin-results'})
   );
-  renderAdminResults();
+  renderAdminResults();renderEmbedPanel();
 }
 function sessionSettingsMenu(room) {
   const settings=el('details',{class:'session-settings'}),summary=el('summary',{'aria-label':'Session settings',title:'Session settings'},icon('settings'));
@@ -1007,8 +1182,87 @@ function renderAdminResults() {
   if(D.responseError) return host.replaceChildren(el('p',{role:'alert'},'Could not load results. Check your connection.'),el('button',{onclick:()=>selectAdminRoom(room.id,false)},'Try again'));
   if(!D.responsesLoaded) return host.replaceChildren(el('p',{class:'muted',role:'status'},'Loading responses…'));
   if(!q) return host.replaceChildren(el('p',{class:'muted'},'This session has no questions.'));
-  host.replaceChildren(el('h3',{},q.title),...resultNodes(q,visible.filter(r=>r.q===D.qi),room.id,D.textMode));
+  releasePieCharts(host);host.replaceChildren(el('h3',{},q.title),...resultNodes(q,visible.filter(r=>r.q===D.qi),room.id,D.textMode,undefined,questionView(room,D.qi).chartMode));
 }
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function slideEmbedCode(room,qi) {
+  const url=location.origin+'/?embed&room='+room.id+'&q='+(qi+1);
+  return `<iframe data-live-poll title="${escapeHtml(room.questions[qi].title)}"
+  src="${escapeHtml(url)}" allow="fullscreen" loading="lazy"
+  style="width:100%;height:100%;min-height:480px;border:0"></iframe>
+<script data-live-poll-adapter src="${location.origin}/embed.js" defer><\/script>`;
+}
+function renderEmbedPanel() {
+  const host=document.getElementById('slide-embed-panel'),room=D.rooms.find(r=>r.id===D.selected),q=room?.questions?.[D.qi];
+  if(!host||!room||!q)return;
+  host.hidden=!D.embedOpen;document.getElementById('embed-toggle')?.setAttribute('aria-expanded',String(D.embedOpen));
+  if(!D.embedOpen){host.replaceChildren();return;}
+  const qi=D.qi,key=room.id+':'+qi,view=questionView(room,qi);
+  const draft=D.embedDrafts[key]||=( {location:store.get('lp:deckLocation','hosted'),address:store.get('lp:deckAddress','https://wonyongpark.com'),chartMode:view.chartMode,textMode:view.textMode,hide:room.questionViews?.[String(qi)]?!view.resultsVisible:true} );
+  const place=el('select',{id:'embed-location',onchange:()=>{draft.location=place.value;renderEmbedPanel();}},el('option',{value:'hosted',selected:draft.location==='hosted'},'Hosted HTML deck'),el('option',{value:'local',selected:draft.location==='local'},'Local HTML file'));
+  const address=el('input',{id:'embed-address',type:'text',value:draft.address,placeholder:'https://wonyongpark.com',oninput:()=>draft.address=address.value});
+  const mode=el('select',{id:'embed-display',onchange:()=>{if(q.type==='choice')draft.chartMode=mode.value;else draft.textMode=mode.value;}},
+    (q.type==='choice'?['vertical','horizontal','pie']:['wall','cloud']).map((value,i)=>el('option',{value,selected:value===(q.type==='choice'?draft.chartMode:draft.textMode)},q.type==='choice'?['Vertical bars','Horizontal bars','Pie chart'][i]:['Card wall','Word cloud'][i])));
+  const hide=el('input',{id:'embed-hide',type:'checkbox',checked:draft.hide,onchange:()=>draft.hide=hide.checked});
+  const code=el('textarea',{id:'slide-embed-code',class:'embed-code',readonly:true,'aria-label':'Slide embed HTML'});code.value=slideEmbedCode(room,qi);
+  host.replaceChildren(el('section',{class:'embed-setup'},el('h3',{},`Embed question ${qi+1}`),
+    el('p',{},'Paste this question into a full-size slide. Students keep the same room code, and the question becomes active when its slide is visible. Sign in inside the deck before your lecture.'),
+    el('div',{class:'embed-fields'},el('div',{},el('label',{for:'embed-location'},'Where will the deck run?'),place),
+      draft.location==='hosted'?el('div',{},el('label',{for:'embed-address'},'Deck website'),address):el('p',{class:'field-help'},'For a file opened directly in your browser. Your presenter sign-in is still required.'),
+      el('div',{},el('label',{for:'embed-display'},'Question display'),mode),el('label',{class:'check-label'},hide,'Start with results hidden')),
+    el('div',{class:'btns'},el('button',{class:'primary',disabled:D.embedSaving,onclick:()=>saveAndCopyEmbed(room,qi,draft)},icon('copy'),D.embedSaving?'Saving…':'Save and copy embed'),
+      el('a',{class:'button',href:'/?present&control&room='+room.id,target:'_blank',rel:'noopener'},icon('present'),'Open lecturer controls'),
+      el('button',{disabled:D.embedSaving,onclick:()=>downloadLectureExample(room)},'Download local example')),
+    el('p',{class:'field-help'},'Changing slides selects the question. Use lecturer controls to open or close answering and reveal results. The helper script can be included once per deck; duplicate copies are harmless.'),
+    el('details',{'data-embed-code':true},el('summary',{},'View embed HTML'),code)));
+}
+async function saveAndCopyEmbed(room,qi,draft) {
+  if(D.embedSaving)return;
+  let origin='null';
+  try {
+    if(draft.location!=='local') {
+      const address=draft.address.trim(),url=new URL(address.includes('://')?address:'https://'+address);
+      if(!['http:','https:'].includes(url.protocol)||url.username||url.password)throw new Error('Invalid deck address');
+      origin=url.origin;
+    }
+  } catch {toast('Enter your deck’s website address, such as https://wonyongpark.com.',true);return;}
+  D.embedSaving=true;renderEmbedPanel();
+  let manualCopy=false;
+  try {
+    await updateDoc(doc(db,'polls',room.id),{deckOrigins:arrayUnion(origin),
+      [`questionViews.${qi}.resultsVisible`]:!draft.hide,
+      [`questionViews.${qi}.${room.questions[qi].type==='choice'?'chartMode':'textMode'}`]:room.questions[qi].type==='choice'?draft.chartMode:draft.textMode});
+    store.set('lp:deckLocation',draft.location);store.set('lp:deckAddress',draft.address);
+    try{await navigator.clipboard.writeText(slideEmbedCode(room,qi));toast('Embed HTML copied. Paste it into your lecture slide.');}
+    catch {
+      manualCopy=true;
+      toast('Embed settings saved. Copy the selected HTML.');
+    }
+  } catch(error){toast('Could not save embed settings. Check your connection and try again.',true);}
+  finally{D.embedSaving=false;renderEmbedPanel();if(manualCopy){document.querySelector('details[data-embed-code]')?.setAttribute('open','');const code=document.getElementById('slide-embed-code');code?.focus();code?.select();}}
+}
+function lectureExampleHtml(room) {
+  const origin=location.origin,end='</scr'+'ipt>';
+  const frames=room.questions.map((q,i)=>`<section class="slide" hidden><iframe data-live-poll title="${escapeHtml(q.title)}" src="${origin}/?embed&amp;room=${room.id}&amp;q=${i+1}" allow="fullscreen"></iframe></section>`).join('\n');
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(roomTitle(room))}</title><style>
+@font-face{font-family:'DM Sans';src:url('${origin}/assets/fonts/dm-sans-variable.ttf')}*{box-sizing:border-box}body{margin:0;background:white;color:#202124;font:18px/1.5 'DM Sans',sans-serif}.slide{position:absolute;inset:0 0 52px}.slide[hidden]{display:none}.intro{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:8vw}.intro h1{font-size:48px;line-height:1.15;max-width:24ch;margin:0 0 28px}.intro p{margin:8px 0}.intro a{color:#5850d9}iframe{width:100%;height:100%;border:0}.nav{position:fixed;inset:auto 0 0;height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 20px;background:white;border-top:1px solid #e7e7eb}.nav button{min-height:36px;border:0;border-radius:8px;background:#f4f4f6;padding:6px 16px;color:inherit;font:inherit;cursor:pointer}.nav span{font-size:14px;color:#64656b}:focus-visible{outline:2px solid #5850d9;outline-offset:3px}
+</style></head><body><section class="slide intro"><h1>${escapeHtml(roomTitle(room))}</h1><p>Join at <strong>${escapeHtml(new URL(origin).host)}</strong> with code <strong>${room.id}</strong>.</p><p><a href="${origin}/?present&amp;control&amp;room=${room.id}" target="_blank" rel="noopener">Open lecturer controls</a></p><p>Use the arrow keys or buttons to move through this example deck.</p></section>
+${frames}<nav class="nav" aria-label="Slides"><button id="previous">Previous slide</button><span id="position"></span><button id="next">Next slide</button></nav>
+<script data-live-poll-adapter src="${origin}/embed.js" defer>${end}
+<script>const slides=[...document.querySelectorAll('.slide')];let index=0;function showSlide(next){index=Math.max(0,Math.min(slides.length-1,next));slides.forEach((slide,i)=>{slide.hidden=i!==index;slide.setAttribute('aria-hidden',String(i!==index));});document.getElementById('position').textContent=(index+1)+' / '+slides.length;document.getElementById('previous').disabled=index===0;document.getElementById('next').disabled=index===slides.length-1;window.LivePoll?.refresh();}document.getElementById('previous').onclick=()=>showSlide(index-1);document.getElementById('next').onclick=()=>showSlide(index+1);document.addEventListener('keydown',event=>{if(event.ctrlKey||event.metaKey||event.altKey||/INPUT|TEXTAREA|SELECT/.test(event.target.tagName))return;if(['ArrowRight','PageDown',' '].includes(event.key)){event.preventDefault();showSlide(index+1);}if(['ArrowLeft','PageUp'].includes(event.key)){event.preventDefault();showSlide(index-1);}});showSlide(0);${end}</body></html>`;
+}
+async function downloadLectureExample(room) {
+  if(D.embedSaving)return;D.embedSaving=true;renderEmbedPanel();
+  try {
+    await updateDoc(doc(db,'polls',room.id),{deckOrigins:arrayUnion('null')});
+    const url=URL.createObjectURL(new Blob([lectureExampleHtml(room)],{type:'text/html;charset=utf-8'}));
+    const link=el('a',{href:url,download:`live-poll-${room.id}-lecture.html`});document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    toast('Example deck downloaded. Open it and sign in inside the first poll if asked.');
+  } catch(error){toast('Could not prepare the example deck. Check your connection and try again.',true);}
+  finally{D.embedSaving=false;renderEmbedPanel();}
+}
+
+
 function showAdminCreate(push=true) {
   D.view='new'; D.renaming=false;
   if(push) history.pushState(null,'','/?admin&view=new');

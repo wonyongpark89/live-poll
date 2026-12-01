@@ -94,9 +94,24 @@
     "lineHeight": 1.3
   "result-value":
     "fontFamily": "\"DM Sans\", sans-serif"
-    "fontSize": "24px"
+    "fontSize": "14px"
     "fontWeight": 400
-    "lineHeight": 1
+    "lineHeight": 1.1
+  "result-percentage":
+    "fontFamily": "\"DM Sans\", sans-serif"
+    "fontSize": "28px"
+    "fontWeight": 650
+    "lineHeight": 1.1
+  "pie-percentage":
+    "fontFamily": "\"DM Sans\", sans-serif"
+    "fontSize": "30px"
+    "fontWeight": 650
+    "lineHeight": 1.25
+  "pie-label":
+    "fontFamily": "\"DM Sans\", sans-serif"
+    "fontSize": "18px"
+    "fontWeight": 500
+    "lineHeight": 1.25
   "response-card":
     "fontFamily": "\"DM Sans\", sans-serif"
     "fontSize": "22px"
@@ -277,20 +292,23 @@
     "rounded": "{rounded.control}"
     "padding": "14px 16px"
   "chart-picker":
-    "backgroundColor": "{colors.soft}"
     "textColor": "{colors.ink}"
     "typography": "{typography.control}"
-    "rounded": "{rounded.pill}"
-    "padding": "0 0 0 14px"
+    "rounded": "{rounded.square}"
+    "padding": "0 0 0 8px"
     "height": "44px"
   "survey-horizontal-bar":
     "backgroundColor": "{colors.chart-blue}"
     "rounded": "4px"
-    "height": "44px"
-  "survey-legend-swatch":
-    "backgroundColor": "{colors.chart-blue}"
-    "rounded": "3px"
-    "size": "14px"
+    "height": "52px"
+  "pie-callout":
+    "textColor": "{colors.ink}"
+    "typography": "{typography.pie-label}"
+  "embed-setup":
+    "backgroundColor": "{colors.surface}"
+    "textColor": "{colors.ink}"
+    "rounded": "{rounded.card}"
+    "padding": "24px"
   "session-settings-menu":
     "backgroundColor": "{colors.surface}"
     "textColor": "{colors.ink}"
@@ -339,7 +357,7 @@ The white and cool-grey foundation leaves the question and results clear. The fr
 - **White Canvas / Surface** (canvas, surface): the main page, presenter stage, fields and standard buttons. Both roles intentionally share white.
 - **Soft Grey** (soft): joining and sign-in panels, QR rail, response summary, response cards, navigation rail, option keys, closed-status tags and presenter controls.
 - **Near Black** (ink): questions, body text, chart baselines and standard toast fill.
-- **Muted Grey** (muted): instructions, metadata, percentages, counts and quiet supporting icons.
+- **Muted Grey** (muted): instructions, metadata, vote counts and quiet supporting icons.
 - **Fine Grey Border** (border): fields, controls, agenda dividers and structural separators.
 
 ### Semantic
@@ -363,7 +381,8 @@ The font is self-hosted, unmodified, at assets/fonts/dm-sans-variable.ttf. Its s
 - **Audience question:** the current participation question, with a direct phone reading path.
 - **Body / Audience answer:** general interface text and larger open-text entry.
 - **Choice:** left-aligned answer options; selected answers increase to weight 600.
-- **Result label / Result value:** projected option labels and counts. Percentages use the label size; counts have tabular numerals. Admin result labels use 16px and values 20px. Phone labels use 14px and values 20px.
+- **Result label / Result percentage / Result value:** wrapped option labels, prominent percentages and secondary vote counts. Vertical percentages use the result-percentage token and become 22px on phones; horizontal percentages use 24px and become 20px. Vote counts use the result-value token, reducing to 12px in horizontal charts and on phones. Values have tabular numerals. Admin option labels use 16px; phone labels use 14px.
+- **Pie label / Pie percentage:** slice callouts pair medium-weight option text with the larger pie-percentage token and secondary vote counts. Phone callouts use 13px labels, 22px percentages and 12px counts.
 - **Response card:** projected audience text. Admin cards use 18px; phone cards use 20px.
 - **Label / Small label:** supporting copy, with the smaller size used for narrow joining details, response metadata and presenter control labels.
 - **Navigation / Button / Control / Status:** compact functional labels; presenter control labels step down to 12px on phones.
@@ -376,11 +395,15 @@ Session names and field labels use weight 650; the brand uses 700. Word-cloud te
 
 ## Layout
 
-Use the observed spacing steps in the frontmatter. The public header is capped at 1440px with 24px by 32px padding. The join panel is capped at 480px, uses 40px padding and sits within a white page; the sign-in panel is capped at 540px with the same padding. At 700px these panels use 28px by 24px padding. The audience view is capped at 600px with 32px by 24px padding and 64px below, reducing to 24px by 20px with 48px below at 560px. The standalone question editor is capped at 1000px, with 40px by 24px padding and 64px below; explanatory copy is capped at 72ch.
+Use the observed spacing steps in the frontmatter. The public header is capped at 1440px with 24px by 32px padding and carries the Live Poll wordmark without a personal byline. The join panel is capped at 480px, uses 40px padding and sits within a white page; the sign-in panel is capped at 540px with the same padding. At 700px these panels use 28px by 24px padding. The audience view is capped at 600px with 32px by 24px padding and 64px below, reducing to 24px by 20px with 48px below at 560px. The standalone question editor is capped at 1000px, with 40px by 24px padding and 64px below; explanatory copy is capped at 72ch.
 
 The presenter occupies a full-height white canvas. Its top line uses a compact menu, centred join instruction and Live Poll wordmark. The main area is a flexible stage plus a 256px QR rail, separated by 40px; padding is 44px above, 32px right, 40px below and 56px left. Questions are capped at 38ch. At 1200px the rail becomes 220px, the gap 28px and padding 32px. Text cards move from three columns to two. At 800px the joining rail becomes a compact horizontal strip above the question, the top join instruction hides and the stage uses 24px side padding. At 560px side padding becomes 20px, QR size becomes 44px and text cards become one column.
 
-Survey columns share a baseline. The chart scrolls within its own focusable region when options need more space; its minimum width is option-count times 112px, then 100px at 800px and 92px at 560px. Columns are capped at 220px each. The value area is 320px high, then 280px at 800px and 240px at 560px; admin charts use 240px. A bar occupies 64% of its column width and its maximum data height is 82%, leaving space for counts above. The response wall uses three masonry columns with 20px gaps; the word cloud uses a centred wrapping flex layout with 10px row gaps, 24px column gaps and 24px padding.
+On desktop viewports at least 801px wide and no more than 760px high, the join rail compacts to keep answering status clear of the bottom dock: stage padding becomes 28px above and 24px below, rail top padding becomes 8px, QR width is capped at 176px, joining and response panels use 16px padding, and their vertical gaps become 12px. The joining domain uses 16px and the room code 32px.
+
+The clean embedded display keeps the question, results and joining rail on the same white canvas, with only the right-aligned Live Poll wordmark above. Its header uses 16px by 24px padding; its stage uses 24px by 32px by 32px padding, a 32px rail gap and 32px below the question. At 700px its stage padding becomes 12px by 20px by 24px. It has no presenter menu or bottom dock.
+
+Survey columns share a baseline. The chart scrolls within its own focusable region when options need more space; its minimum width is option-count times 112px, then 100px at 800px and 92px at 560px. Columns are capped at 220px each. The value area is 320px high, then 280px at 800px and 240px at 560px; admin charts use 240px. A bar occupies 64% of its column width and its maximum data height is 76%, leaving space for counts above. The response wall uses three masonry columns with 20px gaps; the word cloud uses a centred wrapping flex layout with 10px row gaps, 24px column gaps and 24px padding.
 
 The admin shell preserves the session agenda: a sticky full-height 224px rail, a main area capped at 1440px and 44px main padding with 80px below. Above 1600px, horizontal padding increases to 64px. At 1100px the rail becomes 200px, padding reduces and creation dates hide. At 800px the rail becomes a top strip and creation forms stack. At 560px the rail uses a two-row arrangement, content uses 16px side padding, search occupies its own row and sessions become two-column rows: name and status left, response count and Review action right. Session detail remains below the list. The surface-specific composition and previously selected agenda seed remain in the surface brief.
 
@@ -432,17 +455,23 @@ The QR sits on white within a soft-grey rounded panel, followed by the joining d
 
 ### Results
 
-Survey results use square vertical pastel columns, values and percentages above, and wrapped option labels below a straight baseline. Their height scales against the largest count, with the largest bar using 82% of the value area. Live updates adjust heights and value positions in place without moving focus. Height and value-position transitions take 0.45 seconds with the easing recorded in the sidecar; reduced-motion preference removes them. Charts are keyboard-focusable horizontal scrolling regions when necessary.
+Survey results use square vertical pastel columns, large percentages and secondary vote counts above, and wrapped option labels below a straight baseline. Their height scales against the largest count, with the largest bar using 76% of the value area. Live updates adjust heights and value positions in place without moving focus. Height and value-position transitions take 0.45 seconds with the easing recorded in the sidecar; reduced-motion preference removes them. Charts are keyboard-focusable horizontal scrolling regions when necessary.
 
 Text responses use the masonry card wall or the centred word cloud. The word cloud cycles the separate darker colour set and sizes terms by frequency; each term also exposes frequency in its title. It wraps long words within the available width.
 
 ### Chart type and alternate survey results
 
-The presenter dock offers Vertical bars, Horizontal bars and Pie chart in an accessible Chart type select, shown for multiple-choice questions. Its soft-grey pill shares the presenter controls' colour and focus vocabulary, with an inline chart icon, a 44px select height and 14px type. At 560px the label becomes 12px and left padding becomes 12px. The browser remembers the selected presentation without changing answers.
+The presenter dock offers Vertical bars, Horizontal bars and Pie chart in an accessible Chart type select, shown for multiple-choice questions. The picker is flat and transparent, with no pill, border or resting outline. An inline chart icon precedes the 44px-high select with 14px type; keyboard focus draws a two-pixel inset violet underline. At 560px type becomes 12px and the wrapper's left padding disappears. The selected style is shared with the question's embedded display.
 
-Horizontal results retain the option-order pastel colours and explicit counts and percentages. Labels sit left of 44px-high bars, with a separate value column; widths scale against the largest count. Rows are spaced by 24px. The bars use a component-specific 4px corner, with a 0.45-second width transition and the established result easing. At 560px the label column becomes at least 80px, the bar height becomes 36px, row-column gap becomes 12px and count/percentage type becomes 16px/12px. Reduced motion removes the width transition.
+Horizontal results retain the option-order pastel colours. Wrapped labels sit left of 52px-high bars, with a separate value column led by a 24px percentage over a 12px vote count; widths scale against the largest count. Rows are spaced by 24px. The bars retain their component-specific 4px corner, with a 0.45-second width transition and the established result easing. At 560px the label column becomes at least 80px, the bar height becomes 42px, row-column gap becomes 12px and percentage/count type becomes 20px/12px. Reduced motion removes the width transition.
 
-Pie results pair an unlabelled SVG graphic with a textual legend containing every option, count and percentage. The same option-order pastel palette appears in 14px legend swatches, whose component-specific corner is 3px. The graphic is capped at 380px and 46% of the row; a 40px gap separates the legend. At 560px the pair stacks with a 24px gap, the graphic is capped at 280px and legend labels become 16px. With no votes, show a soft-grey circle with a fine border, the text “No votes yet”, and all legend values at 0 and 0%.
+Pie results place wrapped option labels, large percentages and secondary vote counts around both sides of the SVG circle, joined to their slices by fine muted leader lines. Left-side callouts align right and right-side callouts align left. The same option-order pastel palette fills the slices, separated by thin white strokes. Callouts retain room for long labels; their vertical positions and the graphic height adapt to the available width and content. Desktop percentages use the pie-percentage token; phone labels, percentages and counts use the responsive sizes in Typography. Zero-vote options form a centred wrapping list below the graphic, with explicit 0% and 0 votes. With no votes, show a soft-grey circle with a fine border, the text “No votes yet”, and all options as 0% / 0 votes callouts without leader lines.
+
+### Lecture embedding and controls
+
+The dashboard's Embed in slides action opens a flat, fine-bordered panel using the card corner and 24px padding. Its fields form two equal columns with 20px gaps and 24px vertical margins; labels use 14px semibold text. At 700px the fields stack and panel padding becomes 20px. The checkbox uses the action violet. Primary copy/save and secondary control-window/example actions wrap using the existing button primitives. An expandable View embed HTML row reveals a full-width, resizable monospace field at 13px with 1.6 leading and at least 150px height.
+
+The embedded display reuses the result and QR components without presenter controls; hidden results use the established centred icon and muted message. The separate lecturer window retains the presenter dock and its established control states. Its first group adds a question selector capped at 330px with 14px type, while the header identifies Lecturer controls and the room. Public sign-in states use the existing soft-grey login panel and Live Poll header.
 
 ### Session settings
 
