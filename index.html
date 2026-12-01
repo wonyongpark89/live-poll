@@ -77,7 +77,7 @@
     background: transparent; font-size: 18px; }
   .cloud { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 22px;
     padding: 24px; line-height: 1.1; }
-  .cloud span { font-weight: 700; }
+  .cloud span { font-weight: 700; max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
   .count { color: var(--muted); font-size: 18px; margin-top: 20px; }
   .controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; padding: 14px 24px;
     background: var(--card); border-top: 1px solid var(--line); position: sticky; bottom: 0; }
@@ -111,7 +111,7 @@ import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, collec
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* =====================================================================
-   STEP 3: PASTE YOUR FIREBASE CONFIG BELOW (replace this whole block)
+   Public Firebase web configuration. Access is enforced in firestore.rules.
    ===================================================================== */
 const firebaseConfig = {
   "projectId": "live-poll-25ad0",
@@ -337,12 +337,10 @@ function showSignIn() {
 function handleFsError(err) {
   if (err.code === "permission-denied") {
     show(el("div", { class: "center" },
-      el("h1", {}, "Firebase said no"),
-      el("p", {}, "Your Google account is not yet allowed to run polls. Put this presenter ID into the security rules (guide, Step 5) and press Publish:"),
-      el("p", {}, el("code", { class: "id" }, P.user.uid)),
-      el("button", { onclick: () => navigator.clipboard.writeText(P.user.uid).then(() => toast("Copied")) }, "Copy ID"),
-      " ",
-      el("button", { onclick: () => location.reload() }, "Try again")));
+      el("h1", {}, "Presenter access required"),
+      el("p", {}, "Sign in with the Google account used to set up this poll site. If you are already using that account, try again."),
+      el("button", { onclick: () => signOut(auth).catch(e => toast(e.message, true)) }, "Switch Google account"),
+      " ", el("button", { onclick: () => location.reload() }, "Try again")));
   } else toast(err.message, true);
 }
 
@@ -365,7 +363,7 @@ function subscribeResponses() {
   P.unsubResp?.(); P.responses = []; P.respQ = qi;
   P.unsubResp = onSnapshot(
     query(collection(db, "polls", P.room, "responses"), where("q", "==", qi)),
-    snap => { P.responses = snap.docs.map(d => ({ id: d.id, ...d.data() })); if (!P.editing) renderStage(); },
+    snap => { P.responses = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => !r.removed); if (!P.editing) renderStage(); },
     handleFsError);
 }
 
@@ -442,7 +440,7 @@ function renderStage() {
     if (P.textMode === "cloud") parts.push(wordCloud(sorted.map(r => r.text || "")));
     else parts.push(sorted.length ? el("div", { class: "wall" }, sorted.map(r => el("div", { class: "card" }, r.text,
       el("button", { class: "rm", title: "Remove this answer", "aria-label": "Remove this answer", onclick: () => {
-        if (confirm("Remove this answer for good?")) deleteDoc(doc(db, "polls", P.room, "responses", r.id)).catch(handleFsError);
+        if (confirm("Remove this answer for good?")) updateDoc(doc(db, "polls", P.room, "responses", r.id), { text: "", removed: true }).catch(handleFsError);
       } }, "×")))) : el("p", { class: "muted" }, "Answers will appear here."));
     parts.push(el("p", { class: "count" }, `${rs.length} answer${rs.length === 1 ? "" : "s"}`));
   }
@@ -531,8 +529,8 @@ function showEditor() {
       el("button", { class: hasRoom ? "" : "primary", onclick: newRoom }, hasRoom ? "Start a new room" : "Create room"),
       hasRoom ? el("button", { onclick: close }, "Cancel") : null),
     hasRoom ? el("p", { class: "muted" }, "Tip: answers are matched to questions by position. Change questions before the session, or start a new room.") : null,
-    el("p", { class: "muted" }, "Your presenter ID (for the security rules): ", el("code", { class: "id" }, P.user.uid), " ",
-      el("button", { onclick: () => navigator.clipboard.writeText(P.user.uid).then(() => toast("Copied")) }, "Copy"))));
+    el("p", { class: "muted" }, "Signed in as ", P.user.email || "presenter", ". ",
+      el("button", { onclick: () => signOut(auth).catch(e => toast(e.message, true)) }, "Sign out"))));
 }
 
 async function exportCsv() {
@@ -541,7 +539,7 @@ async function exportCsv() {
     const qs = P.poll.questions || [];
     const ids = new Map();   // replaces device IDs with R1, R2, ...
     const ms = r => r.t?.toMillis?.() ?? 0;
-    const docs = snap.docs.map(d => d.data()).sort((a, b) => (a.q - b.q) || (ms(a) - ms(b)));
+    const docs = snap.docs.map(d => d.data()).filter(r => !r.removed).sort((a, b) => (a.q - b.q) || (ms(a) - ms(b)));
     const rows = [["room", "question_no", "question", "type", "answer", "respondent", "time"]];
     for (const r of docs) {
       const q = qs[r.q];

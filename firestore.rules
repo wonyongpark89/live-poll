@@ -56,6 +56,13 @@ service cloud.firestore {
                        string(incoming().q) + '_' + request.auth.uid + '_t1',
                        string(incoming().q) + '_' + request.auth.uid + '_t2'];
         }
+        function validRemoval() {
+          return owner()
+            && resource.data.text is string
+            && incoming().diff(resource.data).affectedKeys().hasOnly(['text', 'removed'])
+            && incoming().text == ''
+            && incoming().removed == true;
+        }
         // Participants can restore only their own known response IDs; they cannot list results.
         allow get: if owner() || (request.auth != null &&
           (rid == string(poll().current) + '_' + request.auth.uid ||
@@ -64,8 +71,9 @@ service cloud.firestore {
                    string(poll().current) + '_' + request.auth.uid + '_t2']));
         allow list, delete: if owner();
         allow create: if validBase() && (validChoice() || validText());
-        allow update: if validBase() && validChoice()
-          && resource.data.uid == request.auth.uid;
+        // Erase moderated text while retaining its consumed slot.
+        allow update: if validRemoval() || (validBase() && validChoice()
+          && resource.data.uid == request.auth.uid);
       }
     }
   }

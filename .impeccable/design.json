@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T16:34:46.570Z",
+  "title": "Design System: Live Poll",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Pale Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.0026 106.45)",
+          "oklch(26.4% 0.0026 106.45)",
+          "oklch(37.9% 0.0026 106.45)",
+          "oklch(49.3% 0.0026 106.45)",
+          "oklch(60.7% 0.0026 106.45)",
+          "oklch(72.1% 0.0026 106.45)",
+          "oklch(83.6% 0.0026 106.45)",
+          "oklch(95% 0.0026 106.45)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.00)",
+          "oklch(26.4% 0.0000 0.00)",
+          "oklch(37.9% 0.0000 0.00)",
+          "oklch(49.3% 0.0000 0.00)",
+          "oklch(60.7% 0.0000 0.00)",
+          "oklch(72.1% 0.0000 0.00)",
+          "oklch(83.6% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Near Black",
+        "tonalRamp": [
+          "oklch(15% 0.0038 286.10)",
+          "oklch(26.4% 0.0038 286.10)",
+          "oklch(37.9% 0.0038 286.10)",
+          "oklch(49.3% 0.0038 286.10)",
+          "oklch(60.7% 0.0038 286.10)",
+          "oklch(72.1% 0.0038 286.10)",
+          "oklch(83.6% 0.0038 286.10)",
+          "oklch(95% 0.0038 286.10)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Grey",
+        "tonalRamp": [
+          "oklch(15% 0.0077 286.13)",
+          "oklch(26.4% 0.0077 286.13)",
+          "oklch(37.9% 0.0077 286.13)",
+          "oklch(49.3% 0.0077 286.13)",
+          "oklch(60.7% 0.0077 286.13)",
+          "oklch(72.1% 0.0077 286.13)",
+          "oklch(83.6% 0.0077 286.13)",
+          "oklch(95% 0.0077 286.13)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Soft Border",
+        "tonalRamp": [
+          "oklch(15% 0.0027 106.45)",
+          "oklch(26.4% 0.0027 106.45)",
+          "oklch(37.9% 0.0027 106.45)",
+          "oklch(49.3% 0.0027 106.45)",
+          "oklch(60.7% 0.0027 106.45)",
+          "oklch(72.1% 0.0027 106.45)",
+          "oklch(83.6% 0.0027 106.45)",
+          "oklch(95% 0.0027 106.45)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Classroom Blue",
+        "tonalRamp": [
+          "oklch(15% 0.1988 268.04)",
+          "oklch(26.4% 0.1988 268.04)",
+          "oklch(37.9% 0.1988 268.04)",
+          "oklch(49.3% 0.1988 268.04)",
+          "oklch(60.7% 0.1988 268.04)",
+          "oklch(72.1% 0.1988 268.04)",
+          "oklch(83.6% 0.1988 268.04)",
+          "oklch(95% 0.1988 268.04)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Pale Blue",
+        "tonalRamp": [
+          "oklch(15% 0.0262 274.11)",
+          "oklch(26.4% 0.0262 274.11)",
+          "oklch(37.9% 0.0262 274.11)",
+          "oklch(49.3% 0.0262 274.11)",
+          "oklch(60.7% 0.0262 274.11)",
+          "oklch(72.1% 0.0262 274.11)",
+          "oklch(83.6% 0.0262 274.11)",
+          "oklch(95% 0.0262 274.11)"
+        ]
+      },
+      "danger": {
+        "role": "semantic",
+        "displayName": "Error Red",
+        "tonalRamp": [
+          "oklch(15% 0.1949 26.61)",
+          "oklch(26.4% 0.1949 26.61)",
+          "oklch(37.9% 0.1949 26.61)",
+          "oklch(49.3% 0.1949 26.61)",
+          "oklch(60.7% 0.1949 26.61)",
+          "oklch(72.1% 0.1949 26.61)",
+          "oklch(83.6% 0.1949 26.61)",
+          "oklch(95% 0.1949 26.61)"
+        ]
+      },
+      "result-track": {
+        "role": "neutral",
+        "displayName": "Result Track",
+        "tonalRamp": [
+          "oklch(15% 0.0027 106.45)",
+          "oklch(26.4% 0.0027 106.45)",
+          "oklch(37.9% 0.0027 106.45)",
+          "oklch(49.3% 0.0027 106.45)",
+          "oklch(60.7% 0.0027 106.45)",
+          "oklch(72.1% 0.0027 106.45)",
+          "oklch(83.6% 0.0027 106.45)",
+          "oklch(95% 0.0027 106.45)"
+        ]
+      },
+      "cloud-teal": {
+        "role": "secondary",
+        "displayName": "Teal",
+        "tonalRamp": [
+          "oklch(15% 0.0973 213.40)",
+          "oklch(26.4% 0.0973 213.40)",
+          "oklch(37.9% 0.0973 213.40)",
+          "oklch(49.3% 0.0973 213.40)",
+          "oklch(60.7% 0.0973 213.40)",
+          "oklch(72.1% 0.0973 213.40)",
+          "oklch(83.6% 0.0973 213.40)",
+          "oklch(95% 0.0973 213.40)"
+        ]
+      },
+      "cloud-orange": {
+        "role": "secondary",
+        "displayName": "Orange",
+        "tonalRamp": [
+          "oklch(15% 0.1916 41.69)",
+          "oklch(26.4% 0.1916 41.69)",
+          "oklch(37.9% 0.1916 41.69)",
+          "oklch(49.3% 0.1916 41.69)",
+          "oklch(60.7% 0.1916 41.69)",
+          "oklch(72.1% 0.1916 41.69)",
+          "oklch(83.6% 0.1916 41.69)",
+          "oklch(95% 0.1916 41.69)"
+        ]
+      },
+      "cloud-purple": {
+        "role": "secondary",
+        "displayName": "Purple",
+        "tonalRamp": [
+          "oklch(15% 0.2031 319.00)",
+          "oklch(26.4% 0.2031 319.00)",
+          "oklch(37.9% 0.2031 319.00)",
+          "oklch(49.3% 0.2031 319.00)",
+          "oklch(60.7% 0.2031 319.00)",
+          "oklch(72.1% 0.2031 319.00)",
+          "oklch(83.6% 0.2031 319.00)",
+          "oklch(95% 0.2031 319.00)"
+        ]
+      },
+      "cloud-green": {
+        "role": "secondary",
+        "displayName": "Green",
+        "tonalRamp": [
+          "oklch(15% 0.1427 146.89)",
+          "oklch(26.4% 0.1427 146.89)",
+          "oklch(37.9% 0.1427 146.89)",
+          "oklch(49.3% 0.1427 146.89)",
+          "oklch(60.7% 0.1427 146.89)",
+          "oklch(72.1% 0.1427 146.89)",
+          "oklch(83.6% 0.1427 146.89)",
+          "oklch(95% 0.1427 146.89)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Presenter question",
+        "purpose": "The projected question; reduced to 28px at the 700px maximum-width breakpoint."
+      },
+      "headline": {
+        "displayName": "Join heading",
+        "purpose": "Fluid join-page title."
+      },
+      "title": {
+        "displayName": "Audience question",
+        "purpose": "Current question on the narrow audience screen."
+      },
+      "body": {
+        "displayName": "Interface body",
+        "purpose": "Standard browser-sized system sans-serif text and buttons."
+      },
+      "audience-answer": {
+        "displayName": "Audience answer",
+        "purpose": "Survey options and open-text input."
+      },
+      "result-label": {
+        "displayName": "Result label",
+        "purpose": "Survey option labels and numeric results."
+      },
+      "response-card": {
+        "displayName": "Response card",
+        "purpose": "Text response wall."
+      },
+      "label": {
+        "displayName": "Supporting label",
+        "purpose": "Room context and supporting copy."
+      },
+      "code-entry": {
+        "displayName": "Four-digit entry",
+        "purpose": "Centered numeric room-code field."
+      },
+      "editor": {
+        "displayName": "Question editor",
+        "purpose": "Monospace editable question syntax."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "result-width",
+        "value": "width .4s ease",
+        "purpose": "Survey bar width changes; disabled under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "presenter-narrow",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main form and progression action.",
+      "html": "<button class=\"ds-primary\">Join poll</button>",
+      "css": ".ds-primary{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:16px;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line,#e2e2e0);background:var(--card,#ffffff);color:var(--ink,#1d1d1f);padding:10px 16px;}.ds-primary:hover:not(:disabled){border-color:var(--accent,#3b5bdb);}.ds-primary:disabled{opacity:.45;cursor:default;}.ds-primary:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:4px;}.ds-primary{background:var(--accent,#3b5bdb);border-color:var(--accent,#3b5bdb);color:#fff;}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Presenter utility or secondary action.",
+      "html": "<button class=\"ds-secondary\">Questions</button>",
+      "css": ".ds-secondary{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:16px;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line,#e2e2e0);background:var(--card,#ffffff);color:var(--ink,#1d1d1f);padding:10px 16px;}.ds-secondary:hover:not(:disabled){border-color:var(--accent,#3b5bdb);}.ds-secondary:disabled{opacity:.45;cursor:default;}.ds-secondary:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:4px;}"
+    },
+    {
+      "name": "Audience choice",
+      "kind": "button",
+      "refersTo": "audience-choice",
+      "description": "A full-width survey option before selection.",
+      "html": "<button class=\"ds-choice\">Somewhat confident</button>",
+      "css": ".ds-choice{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:16px;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line,#e2e2e0);background:var(--card,#ffffff);color:var(--ink,#1d1d1f);padding:10px 16px;}.ds-choice:hover:not(:disabled){border-color:var(--accent,#3b5bdb);}.ds-choice:disabled{opacity:.45;cursor:default;}.ds-choice:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:4px;}.ds-choice{display:block;width:100%;text-align:left;margin:0 0 10px;padding:16px;font-size:18px;}"
+    },
+    {
+      "name": "Selected audience choice",
+      "kind": "button",
+      "refersTo": "audience-choice-picked",
+      "description": "Selected survey option with stronger outline and fill.",
+      "html": "<button class=\"ds-picked\" aria-pressed=\"true\">Very confident</button>",
+      "css": ".ds-picked{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:16px;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line,#e2e2e0);background:var(--card,#ffffff);color:var(--ink,#1d1d1f);padding:10px 16px;}.ds-picked:hover:not(:disabled){border-color:var(--accent,#3b5bdb);}.ds-picked:disabled{opacity:.45;cursor:default;}.ds-picked:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:4px;}.ds-picked{display:block;width:100%;text-align:left;margin:0 0 10px;padding:16px;font-size:18px;border:2px solid var(--accent,#3b5bdb);background:var(--accent-soft,#e7ecff);font-weight:600;}"
+    },
+    {
+      "name": "Open-text field",
+      "kind": "input",
+      "refersTo": "audience-text",
+      "description": "Audience response input with visible keyboard focus.",
+      "html": "<textarea class=\"ds-text\" aria-label=\"Your answer\" maxlength=\"200\" placeholder=\"Type your answer…\"></textarea>",
+      "css": ".ds-text{width:100%;min-height:110px;font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:18px;padding:12px;border-radius:10px;border:1px solid var(--line,#e2e2e0);caret-color:var(--accent,#3b5bdb);}.ds-text:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:4px;}"
+    },
+    {
+      "name": "Room-code field",
+      "kind": "input",
+      "refersTo": "code-entry",
+      "description": "Four-digit room entry on the join page.",
+      "html": "<input class=\"ds-code\" inputmode=\"numeric\" pattern=\"[0-9]{4}\" maxlength=\"4\" aria-label=\"Four-digit poll code\" value=\"4821\">",
+      "css": ".ds-code{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:32px;letter-spacing:8px;text-align:center;width:200px;padding:10px;border-radius:10px;border:1px solid var(--line,#e2e2e0);margin:16px 0;caret-color:var(--accent,#3b5bdb);}.ds-code:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:4px;}"
+    },
+    {
+      "name": "Response card",
+      "kind": "card",
+      "refersTo": "response-card",
+      "description": "White text-response surface with presenter removal control.",
+      "html": "<div class=\"ds-card\">A thoughtful response from the audience.<button class=\"ds-remove\" title=\"Remove this answer\" aria-label=\"Remove this answer\">×</button></div>",
+      "css": ".ds-card{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;color:var(--ink,#1d1d1f);background:var(--card,#ffffff);border:1px solid var(--line,#e2e2e0);border-radius:12px;padding:16px 40px 16px 16px;font-size:20px;position:relative;overflow-wrap:anywhere;word-wrap:break-word;}.ds-remove{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:16px;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line,#e2e2e0);background:var(--card,#ffffff);color:var(--ink,#1d1d1f);padding:10px 16px;}.ds-remove:hover:not(:disabled){border-color:var(--accent,#3b5bdb);}.ds-remove:disabled{opacity:.45;cursor:default;}.ds-remove:focus-visible{outline:3px solid var(--accent,#3b5bdb);outline-offset:4px;}.ds-remove{position:absolute;top:6px;right:6px;padding:2px 9px;border:none;color:var(--muted,#6b6b70);background:transparent;font-size:18px;}"
+    },
+    {
+      "name": "Notice",
+      "kind": "custom",
+      "refersTo": "notice",
+      "description": "In-context waiting, closed-question or confirmation message.",
+      "html": "<p class=\"ds-notice\">Waiting for the presenter…</p>",
+      "css": ".ds-notice{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:16px;color:var(--ink,#1d1d1f);background:var(--accent-soft,#e7ecff);border-radius:10px;padding:12px 14px;margin:12px 0;}"
+    },
+    {
+      "name": "Survey result",
+      "kind": "custom",
+      "description": "Projected label, animated bar and count; stacks on narrow screens.",
+      "html": "<div class=\"ds-result\"><span>Very confident</span><div class=\"ds-track\"><div class=\"ds-bar\" style=\"width:60%\"></div></div><span class=\"ds-num\">6 (60%)</span></div>",
+      "css": ".ds-result{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;color:var(--ink,#1d1d1f);display:grid;grid-template-columns:minmax(160px,30%) 1fr 120px;align-items:center;gap:16px;margin:14px 0;font-size:22px;overflow-wrap:anywhere;}.ds-track{background:#ececea;border-radius:8px;height:44px;overflow:hidden;}.ds-bar{height:100%;background:var(--accent,#3b5bdb);border-radius:8px;transition:width .4s ease;}.ds-num{font-variant-numeric:tabular-nums;}@media(max-width:700px){.ds-result{grid-template-columns:1fr;gap:6px;font-size:18px;}}@media(prefers-reduced-motion:reduce){.ds-bar{transition:none;}}"
+    },
+    {
+      "name": "Word cloud",
+      "kind": "custom",
+      "description": "Frequency-sized colored words with long-content wrapping.",
+      "html": "<div class=\"ds-cloud\"><span class=\"ds-cloud-large\" title=\"4×\">Community</span><span class=\"ds-cloud-medium\" title=\"2×\">Preparedness</span><span class=\"ds-cloud-small\" title=\"1×\">Response</span></div>",
+      "css": ".ds-cloud{font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;font-size:16px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 22px;padding:24px;line-height:1.1;}.ds-cloud span{font-weight:700;max-width:100%;min-width:0;overflow-wrap:anywhere;}.ds-cloud-large{font-size:4.50em;color:var(--c0,#3b5bdb);}.ds-cloud-medium{font-size:2.80em;color:var(--c1,#0c8599);}.ds-cloud-small{font-size:1.95em;color:var(--c2,#e8590c);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Clear Classroom Screen",
+    "overview": "This descriptive name records the supplied guide's incumbent visual direction: a pale canvas, white surfaces, blue actions and system sans-serif text. The label describes the implemented interface. Phone participation uses a narrow, direct reading path; the presenter view gives questions and results enough space to read across a room.\n\nThe system is restrained and functional. Borders define controls and response cards; generous type makes results prominent. It uses no decorative raster assets, display fonts or ornamental elevation. The source of truth for this scan is the embedded CSS and component construction in `index.html`.",
+    "keyCharacteristics": [
+      "Pale neutral canvas with white, lightly bordered controls and cards.",
+      "Blue actions, selection and visible keyboard focus.",
+      "Compact phone forms and spacious projected questions and results.",
+      "Wrapping text and controls that accommodate narrow screens and long answers."
+    ],
+    "rules": [
+      {
+        "name": "The Action Color Rule",
+        "body": "Use Classroom Blue for actions and selected state; retain the separate multicolor vocabulary within word-cloud results.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Preserve the implemented border-and-fill hierarchy when adding controls or result surfaces.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do retain the supplied guide's light canvas, system sans-serif type and blue action vocabulary.",
+      "Do keep projected questions and results larger than phone metadata and supporting copy.",
+      "Do preserve visible keyboard focus, reduced-motion support and the minimum button target height.",
+      "Do wrap long questions, answers, join instructions and toolbar controls within their containers.",
+      "Do use the existing response wall, result bars and word-cloud patterns when extending results."
+    ],
+    "donts": [
+      "Don't turn word-cloud colors into unrelated action or status colors.",
+      "Don't add shadows or decorative imagery to the established flat control and result surfaces.",
+      "Don't replace the incumbent typography or light palette as a side effect of adding a feature.",
+      "Don't clip long response text or force the cloud onto a single line."
+    ]
+  }
+}
