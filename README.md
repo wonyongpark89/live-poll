@@ -46,12 +46,14 @@ Start each question with `?`. A survey has 2–10 options, each beginning with `
 
 For decks hosted on **https://wonyongpark.com**:
 
-1. In the dashboard, choose **Review** for a session, select a question, then **Embed in slides**.
-2. Keep **Hosted HTML deck** and **https://wonyongpark.com**. Choose the display style and whether results start hidden, then **Save and copy embed**.
-3. Paste the copied iframe into a slide with a defined height. Include the copied `embed.js` helper once per deck; repeated copies are harmless. Repeat for each question, using the same session so students keep one room code.
+1. In the dashboard, choose **Review** for a session, then **Embed in slides**.
+2. Keep **Whole session — all questions**, **Hosted HTML deck** and **https://wonyongpark.com**, then **Save and copy embed**.
+3. Paste the copied block into a slide with a defined height. This one embed includes every question in the session. Include the copied `embed.js` helper once per deck; repeated copies are harmless.
 4. Open the deck before the lecture and sign in inside the first embedded poll if prompted. Use **Open lecturer controls** in a separate window to manage answering, reveal results and change chart styles.
 
-The embedded question has a clean presentation view with a join QR and results. When its slide becomes visible, the helper selects that question. Switching to a different question starts with answering closed; open it from lecturer controls when ready. Each iframe stays pinned to its own question. Leaving a poll slide does not close answering automatically. Navigation keys pressed inside the poll are passed back to your deck.
+The whole-session embed follows the active question in lecturer controls. You can also use its **Previous**, **Next** or question picker. Changing questions inside the embed closes answering; open it from lecturer controls when ready. Each question keeps its saved chart style and results visibility. Merely showing or returning to the embed leaves the current question and answering state unchanged. Leaving a poll slide does not close answering automatically. Navigation keys pressed inside the poll are passed back to your deck; arrow keys within the question picker operate that picker.
+
+For polls placed individually between lecture slides, choose **Selected question only** instead. Select the question in the dashboard before copying. This mode has a clean display with no question controls: its iframe stays pinned to that question and activates it when visible. You can choose its chart/text style and whether results start hidden when saving the snippet.
 
 The saved website is an exact origin: `https://www.wonyongpark.com` or another subdomain needs its own setup. Embed displays require the session owner's sign-in, so sharing a deck does not give other people access to presenter results. Before a new cohort, duplicate the session and generate embeds for the new room.
 
@@ -93,4 +95,4 @@ Verified local app interactions with a stand-in backend, compiled and deployed F
 
 The admin update adds tested owner-scoped listing, search, counts, archive/restore, duplication, renaming and creation, plus desktop and phone layout checks. Synthetic data used for design QA is kept outside the deployed repository.
 
-Embedding was checked with an isolated custom HTML deck and stand-in backend: slide activation, pinned questions, shared display settings, navigation keys, allowed origins, wrong-owner protection, generated snippets and local examples. Actual Google sign-in inside a hosted lecture iframe still needs your first pre-lecture check in the browser you will use.
+Embedding was checked with an isolated custom HTML deck and stand-in backend: whole-session navigation, following lecturer controls, response isolation between questions, archive/origin protection, preserved view settings, fixed question activation, navigation keys, wrong-owner protection, generated snippets and local examples. Actual Google sign-in inside a hosted lecture iframe still needs your first pre-lecture check in the browser you will use.

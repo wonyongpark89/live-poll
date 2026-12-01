@@ -303,10 +303,11 @@
     "rounded": "{rounded.control}"
     "padding": "14px 16px"
   "chart-picker":
+    "backgroundColor": "{colors.soft}"
     "textColor": "{colors.ink}"
     "typography": "{typography.control}"
-    "rounded": "{rounded.square}"
-    "padding": "0 0 0 8px"
+    "rounded": "{rounded.pill}"
+    "padding": "0 0 0 14px"
     "height": "44px"
   "survey-horizontal-bar":
     "backgroundColor": "{colors.chart-blue}"
@@ -413,7 +414,7 @@ The presenter occupies a full-height white canvas. Its top line uses a compact m
 
 On desktop viewports at least 801px wide and no more than 760px high, the join rail compacts to keep answering status clear of the bottom dock: stage padding becomes 28px above and 24px below, rail top padding becomes 8px, QR width is capped at 176px, joining and response panels use 16px padding, and their vertical gaps become 12px. The joining domain uses 16px and the room code 32px.
 
-The clean embedded display keeps the question, results and joining rail on the same white canvas, with only the right-aligned Live Poll wordmark above. Its header uses 16px by 24px padding; its stage uses 24px by 32px by 32px padding, a 32px rail gap and 32px below the question. At 700px its stage padding becomes 12px by 20px by 24px. It has no presenter menu or bottom dock.
+Both embedded display modes keep the question, results and joining rail on the same white canvas, with only the right-aligned Live Poll wordmark above. Their header uses 16px by 24px padding; their stage uses 24px by 32px by 32px padding, a 32px rail gap and 32px below the question. At 700px stage padding becomes 12px by 20px by 24px. Selected question only has no presenter menu or bottom dock. Whole session adds the existing sticky, wrapping control dock for question navigation and a Lecturer controls link.
 
 Survey columns share a baseline. The chart scrolls within its own focusable region when options need more space; its minimum width is option-count times 112px, then 100px at 800px and 92px at 560px. Columns are capped at 220px each. The value area is 320px high, then 280px at 800px and 240px at 560px; admin charts use 240px. A bar occupies 64% of its column width and its maximum data height is 76%, leaving space for counts above. The response wall uses three masonry columns with 20px gaps; the word cloud uses a centred wrapping flex layout with 10px row gaps, 24px column gaps and 24px padding.
 
@@ -473,17 +474,19 @@ Text responses use the masonry card wall or the centred word cloud. The word clo
 
 ### Chart type and alternate survey results
 
-The presenter dock offers Vertical bars, Horizontal bars and Pie chart in an accessible Chart type select, shown for multiple-choice questions. The picker is flat and transparent, with no pill, border or resting outline. An inline chart icon precedes the 44px-high select with 14px type; keyboard focus draws a two-pixel inset violet underline. At 560px type becomes 12px and the wrapper's left padding disappears. The selected style is shared with the question's embedded display.
+The presenter dock offers Vertical bars, Horizontal bars and Pie chart in an accessible Chart type select, shown for multiple-choice questions. The picker retains the soft-grey fill and pill corner, with 14px left padding and no bold purple outline. An inline chart icon precedes the transparent, borderless 44px-high select with 14px type; keyboard focus draws a two-pixel inset violet underline. At 560px type becomes 12px and the wrapper's left padding disappears. The selected style is shared with the question's embedded display.
 
 Horizontal results retain the option-order pastel colours. Wrapped labels sit left of 52px-high bars, with a separate value column led by a 24px percentage over a 12px vote count; widths scale against the largest count. Rows are spaced by 24px. The bars retain their component-specific 4px corner, with a 0.45-second width transition and the established result easing. At 560px the label column becomes at least 80px, the bar height becomes 42px, row-column gap becomes 12px and percentage/count type becomes 20px/12px. Reduced motion removes the width transition.
 
-Pie results place wrapped option labels, large percentages and secondary vote counts around both sides of the SVG circle, joined to their slices by fine muted leader lines. Left-side callouts align right and right-side callouts align left. The same option-order pastel palette fills the slices, separated by thin white strokes. Callouts retain room for long labels; their vertical positions and the graphic height adapt to the available width and content. Desktop percentages use the pie-percentage token; phone labels, percentages and counts use the responsive sizes in Typography. Zero-vote options form a centred wrapping list below the graphic, with explicit 0% and 0 votes. With no votes, show a soft-grey circle with a fine border, the text “No votes yet”, and all options as 0% / 0 votes callouts without leader lines.
+Pie results place wrapped option labels, large percentages and secondary vote counts beside both sides of the SVG circle, joined to their slices by fine muted leader lines. Callouts anchor to the circle with a 28px gap, reducing to 16px when the graphic is narrower than 600px, so wide canvases retain short leaders. Desktop label width is one quarter of the graphic, capped at 220px; narrow labels use 27% with an 88px minimum. Left-side callouts align right and right-side callouts align left; a single 100% slice uses the right side. The same option-order pastel palette fills the slices, separated by thin white strokes. Callout vertical positions and graphic height adapt to the available width and content. Desktop percentages use the pie-percentage token; phone labels, percentages and counts use the responsive sizes in Typography. Zero-vote options form a centred wrapping list below the graphic, with explicit 0% and 0 votes. With no votes, show a soft-grey circle with a fine border, the text “No votes yet”, and all options as 0% / 0 votes callouts without leader lines.
 
 ### Lecture embedding and controls
 
-The dashboard's Embed in slides action opens a flat, fine-bordered panel using the card corner and 24px padding. Its fields form two equal columns with 20px gaps and 24px vertical margins; labels use 14px semibold text. At 700px the fields stack and panel padding becomes 20px. The checkbox uses the action violet. Primary copy/save and secondary control-window/example actions wrap using the existing button primitives. An expandable View embed HTML row reveals a full-width, resizable monospace field at 13px with 1.6 leading and at least 150px height.
+The dashboard's Embed in slides action opens a flat, fine-bordered panel using the card corner and 24px padding. What to embed defaults to Whole session — all questions, with Selected question only as the alternate mode. Its fields form two equal columns with 20px gaps and 24px vertical margins; labels use 14px semibold text. At 700px the fields stack and panel padding becomes 20px. Whole session explains that each question keeps its saved display and results visibility; Selected question only exposes the display selector and action-violet Start with results hidden checkbox. Primary copy/save and secondary control-window/example actions wrap using the existing button primitives. An expandable View embed HTML row reveals a full-width, resizable monospace field at 13px with 1.6 leading and at least 150px height.
 
-The embedded display reuses the result and QR components without presenter controls; hidden results use the established centred icon and muted message. The separate lecturer window retains the presenter dock and its established control states. Its first group adds a question selector capped at 330px with 14px type, while the header identifies Lecturer controls and the room. Public sign-in states use the existing soft-grey login panel and Live Poll header.
+Both embed modes reuse the result and QR components; hidden results use the established centred icon and muted message. Whole session uses one copied snippet for all questions and follows the room's active question. Its dock reuses soft-grey Previous and Next buttons, a Session question select with 14px type and widths from 180px to 360px, a tabular question count and a Lecturer controls link. Groups wrap with the existing dock spacing. Selecting a question closes answering; showing this embed preserves the current question and answering state. Each question retains its saved chart style, text style and results visibility. Selected question only stays pinned to its question without a dock and activates it when its slide becomes visible. Both modes preserve owner sign-in, allowed deck origins and keyboard navigation forwarding to the deck.
+
+The separate lecturer window retains the presenter dock and its established control states. Its first group adds a question selector capped at 330px with 14px type, while the header identifies Lecturer controls and the room. Public sign-in states use the existing soft-grey login panel and Live Poll header.
 
 ### Session settings
 

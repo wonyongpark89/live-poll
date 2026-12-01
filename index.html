@@ -112,7 +112,7 @@ p + p { margin-top:12px; }
 .bar-percent { display:block; margin:0; font-size:28px; font-weight:650; color:var(--ink); }
 .vote-count { display:block; margin-top:5px; font-size:14px; font-weight:400; color:var(--muted); }
 .bar-label { border-top:2px solid var(--ink); padding:14px 8px 0; line-height:1.3; overflow-wrap:anywhere; }
-.chart-picker { display:flex; align-items:center; gap:8px; padding-left:8px; }
+.chart-picker { display:flex; align-items:center; gap:8px; padding-left:14px; border-radius:24px; background:var(--soft); }
 .chart-picker select { min-height:44px; border:0; border-radius:0; background-color:transparent; padding-left:0; font-size:14px; font-weight:550; cursor:pointer; outline:none; }
 .chart-picker select:focus-visible { outline:none; box-shadow:inset 0 -2px var(--accent); }
 .bar-chart.horizontal { flex-direction:column; align-items:stretch; gap:24px; min-width:0; padding:16px 0; }
@@ -156,6 +156,8 @@ p + p { margin-top:12px; }
 .embed-view .p-top { display:flex; justify-content:flex-end; padding:16px 24px; }
 .embed-view .presenter-body { padding:24px 32px 32px; gap:32px; }
 .embed-view .stage h1 { margin-bottom:32px; }
+.embed-controls select { max-width:360px; min-width:180px; font-size:14px; }
+.embed-controls .question-position { margin-left:0; }
 .embed-status { margin:0 0 20px; font-size:14px; color:var(--muted); }
 .embed-setup { margin:24px 0 32px; padding:24px; border:1px solid var(--line); border-radius:12px; }
 .embed-setup h3 { margin-bottom:8px; }
@@ -778,8 +780,8 @@ async function exportCsv(room=P.room,poll=P.poll) {
   } catch (e) { handleFsError(e); }
 }
 /* Admin workspace. All data access remains protected by Firestore rules. */
-/* ---------- Authenticated, read-only slide display ---------- */
-const E={user:null,room:params.get('room'),qi:Number(params.get('q'))-1,poll:null,responses:[],active:false,pending:false,parentOrigin:null,activation:null,helloSeen:false,unsubPoll:null,unsubResponses:null,responseQi:null,connectionError:false};
+/* ---------- Authenticated lecture display ---------- */
+const E={user:null,room:params.get('room'),session:params.has('session'),qi:params.has('session')?0:Number(params.get('q'))-1,poll:null,responses:[],active:false,pending:false,parentOrigin:null,activation:null,helloSeen:false,unsubPoll:null,unsubResponses:null,responseQi:null,connectionError:false};
 function deckOriginAllowed(poll,origin) {
   return Array.isArray(poll.deckOrigins)&&poll.deckOrigins.includes(origin);
 }
@@ -788,7 +790,7 @@ function sendToDeck(type,extra={}) {
   window.parent.postMessage({type,...extra},E.parentOrigin&&E.parentOrigin!=='null'?E.parentOrigin:'*');
 }
 function startEmbed() {
-  if(!/^\d{4}$/.test(E.room||'')||!Number.isInteger(E.qi)||E.qi<0||E.qi>=50)return show(el('main',{class:'center'},el('h1',{},'Invalid poll embed'),el('p',{},'Copy this question’s slide embed from the dashboard.')));
+  if(!/^\d{4}$/.test(E.room||'')||!Number.isInteger(E.qi)||E.qi<0||E.qi>=50)return show(el('main',{class:'center'},el('h1',{},'Invalid poll embed'),el('p',{},'Copy a session or question embed from the dashboard.')));
   window.addEventListener('message',event=>{
     if(event.source!==window.parent||window.parent===window||!event.data||typeof event.data!=='object')return;
     if(!['live-poll:hello','live-poll:visibility'].includes(event.data.type))return;
@@ -804,7 +806,7 @@ function startEmbed() {
     if(E.activation!==event.data.activation){E.activation=event.data.activation;E.pending=true;activateEmbeddedQuestion();}
   });
   document.addEventListener('keydown',event=>{
-    if(event.ctrlKey||event.metaKey||event.altKey||/INPUT|TEXTAREA|SELECT|BUTTON/.test(event.target.tagName)||event.target.isContentEditable)return;
+    if(event.ctrlKey||event.metaKey||event.altKey||/INPUT|TEXTAREA|SELECT/.test(event.target.tagName)||event.target.tagName==='BUTTON'&&event.key===' '||event.target.isContentEditable)return;
     if(!['ArrowLeft','ArrowRight','PageUp','PageDown',' '].includes(event.key)||window.parent===window)return;
     event.preventDefault();sendToDeck('live-poll:key',{key:event.key});
   });
@@ -818,10 +820,12 @@ function startEmbed() {
       if(!snapshot.exists())return show(el('main',{class:'center'},el('h1',{},'Session unavailable'),el('p',{},'This session may have been deleted.')));
       E.poll=snapshot.data();
       if(E.poll.owner!==E.user.uid)return show(el('main',{class:'center'},el('h1',{},'Presenter access required'),el('p',{},'Use the Google account that owns this session.')));
+      if(E.session)E.qi=E.poll.current??0;
       if(!E.poll.questions?.[E.qi])return show(el('main',{class:'center'},el('h1',{},'Question unavailable'),el('p',{},'Update the slide embed from your dashboard.')));
       if(E.responseQi!==E.qi) {
-        E.unsubResponses?.();E.responseQi=E.qi;
-        E.unsubResponses=onSnapshot(query(collection(db,'polls',E.room,'responses'),where('q','==',E.qi)),responses=>{
+        E.unsubResponses?.();E.responses=[];E.responseQi=E.qi;const responseQi=E.qi;
+        E.unsubResponses=onSnapshot(query(collection(db,'polls',E.room,'responses'),where('q','==',responseQi)),responses=>{
+          if(E.responseQi!==responseQi)return;
           E.responses=responses.docs.map(d=>({id:d.id,...d.data()})).filter(r=>!r.removed);renderEmbedStage();
         },()=>toast('Could not load live results. Check your connection.',true));
       }
@@ -834,20 +838,36 @@ async function activateEmbeddedQuestion() {
   if(!E.pending||!E.active||!E.poll||!E.user||E.user.isAnonymous||E.poll.owner!==E.user.uid)return;
   if(!deckOriginAllowed(E.poll,E.parentOrigin)){E.connectionError=true;renderEmbedded();return;}
   E.connectionError=false;E.pending=false;
+  if(E.session){renderEmbedded();return;}
   if(E.poll.archived||E.poll.current===E.qi)return;
   try{await updateDoc(doc(db,'polls',E.room),{current:E.qi,open:false});}
   catch(error){toast('Could not activate this question. Use the lecturer controls or try returning to this slide.',true);}
 }
+async function selectEmbeddedQuestion(qi) {
+  if(!E.session||!E.poll||E.poll.archived||!E.user||E.poll.owner!==E.user.uid||!Number.isInteger(qi)||!E.poll.questions?.[qi]||qi===E.qi)return;
+  if(window.parent!==window&&!deckOriginAllowed(E.poll,E.parentOrigin)){E.connectionError=true;renderEmbedded();return;}
+  try{await updateDoc(doc(db,'polls',E.room),{current:qi,open:false});}
+  catch(error){toast('Could not change the question. Check your connection or use lecturer controls.',true);}
+}
 function renderEmbedded() {
+  const focusedAction=root.contains(document.activeElement)?document.activeElement.getAttribute('data-embed-action'):null;
   const state=E.poll.archived?'Session archived':E.poll.current!==E.qi?'This question is not active':E.poll.open?'Answering is open':'Answering is closed';
   const qr=qrFor(E.room,216);qr.className='qr';
   const rail=el('aside',{class:'join-rail','aria-label':'Join this lecture'},
     el('div',{class:'join-panel'},qr,el('div',{class:'join-details'},el('p',{class:'join-domain'},shortUrl()),el('b',{class:'code'},E.room))),
     el('div',{class:'response-summary'},icon('people'),el('div',{},el('strong',{id:'embed-response-count'},E.responses.length),el('span',{},'responses'))),
     el('p',{class:'answering-state'},state));
+  const locked=E.poll.archived||(window.parent!==window&&!deckOriginAllowed(E.poll,E.parentOrigin));
+  const controls=E.session?el('nav',{class:'controls embed-controls','aria-label':'Session questions'},
+    el('div',{class:'control-group'},
+      el('button',{'aria-label':'Previous question','data-embed-action':'previous',disabled:locked||E.qi===0,onclick:()=>selectEmbeddedQuestion(E.qi-1)},icon('left'),'Previous'),
+      el('select',{'aria-label':'Session question','data-embed-action':'question',disabled:locked,onchange:event=>selectEmbeddedQuestion(Number(event.currentTarget.value))},E.poll.questions.map((q,i)=>el('option',{value:i,selected:i===E.qi},`${i+1}. ${q.title}`))),
+      el('button',{'aria-label':'Next question','data-embed-action':'next',disabled:locked||E.qi>=E.poll.questions.length-1,onclick:()=>selectEmbeddedQuestion(E.qi+1)},'Next',icon('right'))),
+    el('div',{class:'control-group'},el('span',{class:'question-position'},`Question ${E.qi+1} of ${E.poll.questions.length}`),el('a',{class:'button small',href:'/?present&control&room='+E.room,target:'_blank',rel:'noopener'},icon('present'),'Lecturer controls'))):null;
   show(el('div',{class:'p-wrap embed-view'},el('header',{class:'p-top'},el('span',{class:'brand'},icon('logo'),'Live Poll')),
-    el('div',{class:'presenter-body'},el('main',{class:'stage',id:'embed-stage'}),rail)));
+    el('div',{class:'presenter-body'},el('main',{class:'stage',id:'embed-stage'}),rail),controls));
   renderEmbedStage();
+  if(focusedAction)root.querySelector(`[data-embed-action="${focusedAction}"]`)?.focus({preventScroll:true});
 }
 function renderEmbedStage() {
   const stage=document.getElementById('embed-stage'),q=E.poll?.questions?.[E.qi];if(!stage||!q)return;
@@ -930,7 +950,7 @@ function renderPieCallouts(graphic,q,counts,total) {
   let start=-Math.PI/2;
   const entries=q.options.map((option,i)=>{
     const fraction=total?counts[i]/total:1/q.options.length,end=start+fraction*Math.PI*2;
-    const entry={option,i,count:counts[i],fraction,start,end,mid:(start+end)/2};start=end;return entry;
+    const entry={option,i,count:counts[i],fraction,start,end,mid:total&&counts[i]===total?0:(start+end)/2};start=end;return entry;
   }).filter(e=>!total||e.count>0);
   list.replaceChildren(...entries.map(e=>{
     e.node=el('li',{class:'pie-callout'},el('span',{class:'pie-option'},e.option),
@@ -938,15 +958,16 @@ function renderPieCallouts(graphic,q,counts,total) {
       el('span',{class:'vote-count'},`${e.count} vote${e.count===1?'':'s'}`));return e.node;
   }));
   function layout() {
-    const width=graphic.clientWidth||1000,narrow=width<600,labelWidth=narrow?Math.max(88,width*.27):Math.min(250,width*.26);
+    const width=graphic.clientWidth||1000,narrow=width<600,labelWidth=narrow?Math.max(88,width*.27):Math.min(220,width*.25);
     const radius=Math.max(55,Math.min(180,(width-2*labelWidth-64)/2)),groups=[[],[]];
+    const cx=width/2,labelGap=narrow?16:28,leftLabel=Math.max(8,cx-radius-labelGap-labelWidth),rightLabel=Math.min(width-labelWidth-8,cx+radius+labelGap);
     for(const e of entries) {
       e.side=Math.cos(e.mid)>=0?1:0;e.node.className='pie-callout '+(e.side?'right':'left');e.node.style.width=labelWidth+'px';
-      e.node.style.left=e.side?(width-labelWidth-8)+'px':'8px';
+      e.node.style.left=(e.side?rightLabel:leftLabel)+'px';
       e.height=e.node.offsetHeight||Math.ceil(e.option.length/(narrow?12:25))*(narrow?17:23)+(narrow?54:64);
       groups[e.side].push(e);
     }
-    const height=Math.max(narrow?340:390,...groups.map(g=>g.reduce((sum,e)=>sum+e.height+18,48))),cx=width/2,cy=height/2;
+    const height=Math.max(narrow?340:390,...groups.map(g=>g.reduce((sum,e)=>sum+e.height+18,48))),cy=height/2;
     graphic.style.height=height+'px';svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
     const shapes=[];
     if(!total)shapes.push(svgElement('circle',{cx,cy,r:radius,fill:'var(--soft)',stroke:'var(--line)'}));
@@ -964,7 +985,7 @@ function renderPieCallouts(graphic,q,counts,total) {
       for(const e of [...group].reverse()){e.y=Math.min(e.y,top-e.height/2);top=e.y-e.height/2-18;}
       for(const e of group) {
         e.node.style.top=e.y+'px';
-        const sign=e.side?1:-1,sx=cx+radius*Math.cos(e.mid),sy=cy+radius*Math.sin(e.mid),endX=e.side?width-labelWidth-16:labelWidth+16;
+        const sign=e.side?1:-1,sx=cx+radius*Math.cos(e.mid),sy=cy+radius*Math.sin(e.mid),endX=e.side?rightLabel-8:leftLabel+labelWidth+8;
         if(total)shapes.push(svgElement('path',{d:`M${sx} ${sy} L${cx+sign*(radius+15)} ${sy} L${endX} ${e.y}`,fill:'none',stroke:'var(--muted)','stroke-width':1.2}));
       }
     }
@@ -1185,9 +1206,9 @@ function renderAdminResults() {
   releasePieCharts(host);host.replaceChildren(el('h3',{},q.title),...resultNodes(q,visible.filter(r=>r.q===D.qi),room.id,D.textMode,undefined,questionView(room,D.qi).chartMode));
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
-function slideEmbedCode(room,qi) {
-  const url=location.origin+'/?embed&room='+room.id+'&q='+(qi+1);
-  return `<iframe data-live-poll title="${escapeHtml(room.questions[qi].title)}"
+function slideEmbedCode(room,qi,scope='question') {
+  const whole=scope==='session',url=location.origin+'/?embed&room='+room.id+(whole?'&session':'&q='+(qi+1));
+  return `<iframe data-live-poll title="${escapeHtml(whole?roomTitle(room):room.questions[qi].title)}"
   src="${escapeHtml(url)}" allow="fullscreen" loading="lazy"
   style="width:100%;height:100%;min-height:480px;border:0"></iframe>
 <script data-live-poll-adapter src="${location.origin}/embed.js" defer><\/script>`;
@@ -1198,22 +1219,24 @@ function renderEmbedPanel() {
   host.hidden=!D.embedOpen;document.getElementById('embed-toggle')?.setAttribute('aria-expanded',String(D.embedOpen));
   if(!D.embedOpen){host.replaceChildren();return;}
   const qi=D.qi,key=room.id+':'+qi,view=questionView(room,qi);
-  const draft=D.embedDrafts[key]||=( {location:store.get('lp:deckLocation','hosted'),address:store.get('lp:deckAddress','https://wonyongpark.com'),chartMode:view.chartMode,textMode:view.textMode,hide:room.questionViews?.[String(qi)]?!view.resultsVisible:true} );
+  const draft=D.embedDrafts[key]||=( {scope:store.get('lp:embedScope','session'),location:store.get('lp:deckLocation','hosted'),address:store.get('lp:deckAddress','https://wonyongpark.com'),chartMode:view.chartMode,textMode:view.textMode,hide:room.questionViews?.[String(qi)]?!view.resultsVisible:true} );
+  const whole=draft.scope==='session';
+  const scope=el('select',{id:'embed-scope',onchange:()=>{draft.scope=scope.value;renderEmbedPanel();}},el('option',{value:'session',selected:whole},'Whole session — all questions'),el('option',{value:'question',selected:!whole},'Selected question only'));
   const place=el('select',{id:'embed-location',onchange:()=>{draft.location=place.value;renderEmbedPanel();}},el('option',{value:'hosted',selected:draft.location==='hosted'},'Hosted HTML deck'),el('option',{value:'local',selected:draft.location==='local'},'Local HTML file'));
   const address=el('input',{id:'embed-address',type:'text',value:draft.address,placeholder:'https://wonyongpark.com',oninput:()=>draft.address=address.value});
   const mode=el('select',{id:'embed-display',onchange:()=>{if(q.type==='choice')draft.chartMode=mode.value;else draft.textMode=mode.value;}},
     (q.type==='choice'?['vertical','horizontal','pie']:['wall','cloud']).map((value,i)=>el('option',{value,selected:value===(q.type==='choice'?draft.chartMode:draft.textMode)},q.type==='choice'?['Vertical bars','Horizontal bars','Pie chart'][i]:['Card wall','Word cloud'][i])));
   const hide=el('input',{id:'embed-hide',type:'checkbox',checked:draft.hide,onchange:()=>draft.hide=hide.checked});
-  const code=el('textarea',{id:'slide-embed-code',class:'embed-code',readonly:true,'aria-label':'Slide embed HTML'});code.value=slideEmbedCode(room,qi);
-  host.replaceChildren(el('section',{class:'embed-setup'},el('h3',{},`Embed question ${qi+1}`),
-    el('p',{},'Paste this question into a full-size slide. Students keep the same room code, and the question becomes active when its slide is visible. Sign in inside the deck before your lecture.'),
-    el('div',{class:'embed-fields'},el('div',{},el('label',{for:'embed-location'},'Where will the deck run?'),place),
+  const code=el('textarea',{id:'slide-embed-code',class:'embed-code',readonly:true,'aria-label':'Slide embed HTML'});code.value=slideEmbedCode(room,qi,draft.scope);
+  host.replaceChildren(el('section',{class:'embed-setup'},el('h3',{},whole?'Embed this session':`Embed question ${qi+1}`),
+    el('p',{},whole?'Paste once to include every question. The poll follows your lecturer controls, and you can also choose questions inside the embed. Sign in inside the deck before your lecture.':'Paste this question into a full-size slide. Students keep the same room code, and the question becomes active when its slide is visible. Sign in inside the deck before your lecture.'),
+    el('div',{class:'embed-fields'},el('div',{},el('label',{for:'embed-scope'},'What to embed'),scope),el('div',{},el('label',{for:'embed-location'},'Where will the deck run?'),place),
       draft.location==='hosted'?el('div',{},el('label',{for:'embed-address'},'Deck website'),address):el('p',{class:'field-help'},'For a file opened directly in your browser. Your presenter sign-in is still required.'),
-      el('div',{},el('label',{for:'embed-display'},'Question display'),mode),el('label',{class:'check-label'},hide,'Start with results hidden')),
+      whole?el('p',{class:'field-help'},'Each question keeps its saved chart style and results visibility. Change these from lecturer controls.'):[el('div',{},el('label',{for:'embed-display'},'Question display'),mode),el('label',{class:'check-label'},hide,'Start with results hidden')]),
     el('div',{class:'btns'},el('button',{class:'primary',disabled:D.embedSaving,onclick:()=>saveAndCopyEmbed(room,qi,draft)},icon('copy'),D.embedSaving?'Saving…':'Save and copy embed'),
       el('a',{class:'button',href:'/?present&control&room='+room.id,target:'_blank',rel:'noopener'},icon('present'),'Open lecturer controls'),
       el('button',{disabled:D.embedSaving,onclick:()=>downloadLectureExample(room)},'Download local example')),
-    el('p',{class:'field-help'},'Changing slides selects the question. Use lecturer controls to open or close answering and reveal results. The helper script can be included once per deck; duplicate copies are harmless.'),
+    el('p',{class:'field-help'},whole?'Use Previous, Next or the question picker inside the poll, or choose a question in lecturer controls. Changing questions closes answering. Arrow keys stay with your lecture deck.':'Changing slides selects the question. Use lecturer controls to open or close answering and reveal results. The helper script can be included once per deck; duplicate copies are harmless.'),
     el('details',{'data-embed-code':true},el('summary',{},'View embed HTML'),code)));
 }
 async function saveAndCopyEmbed(room,qi,draft) {
@@ -1229,11 +1252,12 @@ async function saveAndCopyEmbed(room,qi,draft) {
   D.embedSaving=true;renderEmbedPanel();
   let manualCopy=false;
   try {
-    await updateDoc(doc(db,'polls',room.id),{deckOrigins:arrayUnion(origin),
-      [`questionViews.${qi}.resultsVisible`]:!draft.hide,
+    const updates={deckOrigins:arrayUnion(origin)};
+    if(draft.scope!=='session')Object.assign(updates,{[`questionViews.${qi}.resultsVisible`]:!draft.hide,
       [`questionViews.${qi}.${room.questions[qi].type==='choice'?'chartMode':'textMode'}`]:room.questions[qi].type==='choice'?draft.chartMode:draft.textMode});
-    store.set('lp:deckLocation',draft.location);store.set('lp:deckAddress',draft.address);
-    try{await navigator.clipboard.writeText(slideEmbedCode(room,qi));toast('Embed HTML copied. Paste it into your lecture slide.');}
+    await updateDoc(doc(db,'polls',room.id),updates);
+    store.set('lp:embedScope',draft.scope);store.set('lp:deckLocation',draft.location);store.set('lp:deckAddress',draft.address);
+    try{await navigator.clipboard.writeText(slideEmbedCode(room,qi,draft.scope));toast('Embed HTML copied. Paste it into your lecture slide.');}
     catch {
       manualCopy=true;
       toast('Embed settings saved. Copy the selected HTML.');
