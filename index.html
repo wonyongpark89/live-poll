@@ -13,7 +13,7 @@
   --soft:#f4f4f6; --accent:#5850d9; --accent-hover:#4840bc; --accent-soft:#eeedff; --danger:#bc3535;
   --c0:#5850d9; --c1:#16796d; --c2:#b94e48; --c3:#9a4375; --c4:#526ea8;
   --chart0:#a9c9fa; --chart1:#f6cadc; --chart2:#ff655d; --chart3:#9fd9cb; --chart4:#bcb2ec;
-  --outline0:#8daae0; --outline1:#dda2bc; --outline2:#e98a83; --outline3:#6cbaa8; --outline4:#a99bd6;
+  --response0:#eaf1fd; --response1:#fcecf3; --response2:#fff1e4; --response3:#e8f5ef; --response4:#f0ecfb;
   --radius:12px; --space:24px;
 }
 * { box-sizing:border-box; }
@@ -136,11 +136,11 @@ p + p { margin-top:12px; }
 .pie-zeros { list-style:none; display:flex; justify-content:center; flex-wrap:wrap; gap:12px 24px; margin:20px 0 0; padding:0; font-size:14px; color:var(--muted); }
 .pie-zeros strong { color:var(--ink); font-weight:600; margin-right:6px; }
 .wall { columns:3; column-gap:20px; }
-.card { position:relative; display:inline-block; width:100%; break-inside:avoid; margin:0 0 20px; background:var(--soft); border:1px solid var(--outline0); border-radius:12px; padding:24px 44px 24px 24px; font-size:22px; line-height:1.45; overflow-wrap:anywhere; }
-.card:nth-child(5n+2) { border-color:var(--outline1); }
-.card:nth-child(5n+3) { border-color:var(--outline2); }
-.card:nth-child(5n+4) { border-color:var(--outline3); }
-.card:nth-child(5n+5) { border-color:var(--outline4); }
+.card { position:relative; display:inline-block; width:100%; break-inside:avoid; margin:0 0 20px; background:var(--response0); border:0; border-radius:12px; padding:24px 44px 24px 24px; font-size:22px; line-height:1.45; overflow-wrap:anywhere; }
+.card:nth-child(5n+2) { background:var(--response1); }
+.card:nth-child(5n+3) { background:var(--response2); }
+.card:nth-child(5n+4) { background:var(--response3); }
+.card:nth-child(5n+5) { background:var(--response4); }
 .card .rm { position:absolute; top:4px; right:2px; width:36px; min-height:36px; padding:8px; border:0; background:transparent; color:var(--muted); }
 .cloud { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px 24px; padding:24px; line-height:1.15; }
 .cloud span { font-weight:700; max-width:100%; min-width:0; overflow-wrap:anywhere; }
@@ -462,9 +462,9 @@ function renderAudience(A) {
   const { room, user, poll } = A;
   const qi = poll.current ?? 0;
   const q = (poll.questions || [])[qi];
-  const sessionKey = `${room}:${poll.created?.toMillis?.() ?? "session"}:${qi}:${user.uid}`;
+  const sessionKey = `${room}:${poll.created?.toMillis?.() ?? "session"}:${qi}:${poll.responseResets?.[String(qi)]||'initial'}:${user.uid}`;
   if (A.syncKey !== sessionKey) {
-    A.syncKey = sessionKey; A.mine = null; A.sent = 0; A.pending = true;
+    A.syncKey = sessionKey; A.mine = null; A.sent = 0; A.draft = ""; A.pending = true;
     Promise.all([getDoc(doc(db, "polls", room, "responses", `${qi}_${user.uid}`)),
       ...Array.from({length:MAX_TEXTS_PER_QUESTION}, (_, slot) => getDoc(doc(db, "polls", room, "responses", `${qi}_${user.uid}_t${slot}`)))])
       .then(([choice, ...texts]) => {
@@ -479,9 +479,9 @@ function renderAudience(A) {
   if (poll.archived) return show(el("main", {class:"aud"},top,el("h1",{},"This session has ended"),el("p",{class:"muted"},"Thanks for taking part."),el("p",{},el("a",{href:"/"},"Join another poll"))));
   if (!q) return show(el("div", { class: "aud" }, top, el("p", { class: "notice" }, "Waiting for the presenter…")));
 
-  const closed = !poll.open;
+  const closed = !poll.open || isClearing(poll);
   const parts = [top, el("p", {class:"q-num"}, `Question ${qi+1} of ${poll.questions.length}`), el("h1", {}, q.title)];
-  if (closed) parts.push(el("p", { class: "notice" }, "Answering is closed for this question."));
+  if (closed) parts.push(el("p", { class: "notice" }, isClearing(poll)?"The presenter is clearing responses. Please wait.":"Answering is closed for this question."));
 
   if (q.type === "choice") {
     const mine = A.mine;
@@ -589,6 +589,7 @@ function subscribeResponses() {
 
 const pollRef = () => doc(db, "polls", P.room);
 function go(i) {
+  if(isClearing(P.poll)||clearingRooms.has(P.room))return;
   const n = (P.poll.questions || []).length;
   if (i < 0 || i >= n || i === P.poll.current) return;
   updateDoc(pollRef(), { current: i, open: !P.poll.archived }).catch(handleFsError);
@@ -622,6 +623,7 @@ function showBigQr() {
 
 function renderPresenter() {
   const poll=P.poll, qs=poll.questions||[], qi=poll.current??0, q=qs[qi];
+  const clearing=isClearing(poll)||clearingRooms.has(P.room);
   const focusedAction=root.contains(document.activeElement)?document.activeElement.getAttribute('data-action'):null;
   if(!P.qrNode) {
     P.qrNode=qrFor(P.room,216); P.qrNode.className='qr';
@@ -634,20 +636,21 @@ function renderPresenter() {
       el('button',{onclick:showEditor},icon('sessions'),'Questions'),
       el('a',{href:'/?admin&room='+P.room,class:'button'},icon('sessions'),'Dashboard'),
       el('button',{onclick:()=>exportCsv()},icon('export'),'Export CSV'),
+      el('button',{class:'danger',disabled:clearingRooms.has(P.room)||(isClearing(poll)&&poll.clearingQuestion!==qi),onclick:()=>clearQuestionResponses(P.room,poll,qi)},icon('trash'),clearingRooms.has(P.room)?'Clearing…':poll.clearingQuestion===qi?'Retry clearing responses':'Clear current responses'),
       el('button',{onclick:()=>signOut(auth)},icon('signout'),'Sign out')));
   const header=el('header',{class:'p-top'},menu,
     el('div',{class:'join'},params.has('control')?'Lecturer controls · ': 'Join at ',params.has('control')?roomTitle(poll):el('b',{},shortUrl()),params.has('control')?' · Room ':' with code ',el('b',{class:'code'},P.room)),brand());
   const rail=el('aside',{class:'join-rail','aria-label':'Join and response count'},
     el('div',{class:'join-panel'},P.qrNode,el('div',{class:'join-details'},el('p',{class:'join-domain'},shortUrl()),el('b',{class:'code'},P.room))),
     el('div',{class:'response-summary'},icon('people'),el('div',{},el('strong',{id:'presenter-response-count'},'0'),el('span',{id:'presenter-response-label'},'responses'))),
-    el('p',{class:'answering-state'},poll.archived?'Session archived':poll.open?'Answering is open':'Answering is closed'));
+    el('p',{class:'answering-state'},poll.archived?'Session archived':clearing?'Clearing responses…':poll.open?'Answering is open':'Answering is closed'));
   const controls=el('div',{class:'controls'},
     el('div',{class:'control-group'},
-      el('button',{class:'nav-button','data-action':'previous','aria-label':'Previous',title:'Previous question',disabled:qi<=0,onclick:()=>go(qi-1)},icon('left')),
-      el('button',{class:'nav-button','data-action':'next','aria-label':'Next',title:'Next question',disabled:qi>=qs.length-1,onclick:()=>go(qi+1)},icon('right')),
-      params.has('control')?el('select',{'aria-label':'Active lecture question','data-action':'question',onchange:e=>updateDoc(pollRef(),{current:Number(e.currentTarget.value),open:false}).catch(handleFsError)},qs.map((question,i)=>el('option',{value:i,selected:i===qi},`${i+1}. ${question.title}`))):el('span',{class:'question-position'},`Question ${qi+1} of ${qs.length}`)),
+      el('button',{class:'nav-button','data-action':'previous','aria-label':'Previous',title:'Previous question',disabled:clearing||qi<=0,onclick:()=>go(qi-1)},icon('left')),
+      el('button',{class:'nav-button','data-action':'next','aria-label':'Next',title:'Next question',disabled:clearing||qi>=qs.length-1,onclick:()=>go(qi+1)},icon('right')),
+      params.has('control')?el('select',{'aria-label':'Active lecture question','data-action':'question',disabled:clearing,onchange:e=>{if(!isClearing(P.poll))updateDoc(pollRef(),{current:Number(e.currentTarget.value),open:false}).catch(handleFsError);}},qs.map((question,i)=>el('option',{value:i,selected:i===qi},`${i+1}. ${question.title}`))):el('span',{class:'question-position'},`Question ${qi+1} of ${qs.length}`)),
     el('div',{class:'control-group'},
-      el('button',{'data-action':'answering',disabled:poll.archived,onclick:()=>updateDoc(pollRef(),{open:!poll.open}).catch(handleFsError)},icon(poll.open?'lock':'unlock'),poll.open?'Close answering':'Open answering'),
+      el('button',{'data-action':'answering',disabled:poll.archived||clearing,onclick:()=>{if(!isClearing(P.poll)&&!clearingRooms.has(P.room))updateDoc(pollRef(),{open:!poll.open}).catch(handleFsError);}},icon(poll.open?'lock':'unlock'),poll.open?'Close answering':'Open answering'),
       el('button',{'data-action':'results','aria-pressed':String(!P.showResults),onclick:()=>setPresenterView({resultsVisible:!P.showResults})},icon(P.showResults?'eyeoff':'eye'),P.showResults?'Hide results':'Show results'),
       q&&q.type==='text'?el('button',{'data-action':'text-mode',onclick:()=>setPresenterView({textMode:P.textMode==='wall'?'cloud':'wall'})},icon(P.textMode==='wall'?'cloud':'sessions'),P.textMode==='wall'?'Word cloud':'Card wall'):null,
       q&&q.type==='choice'?el('label',{class:'chart-picker'},icon('chart'),el('select',{'aria-label':'Chart type','data-action':'chart-type',onchange:e=>{const mode=e.currentTarget.value;store.set('lp:chartMode',mode);setPresenterView({chartMode:mode});}},
@@ -780,6 +783,39 @@ async function exportCsv(room=P.room,poll=P.poll) {
   } catch (e) { handleFsError(e); }
 }
 /* Admin workspace. All data access remains protected by Firestore rules. */
+const clearingRooms=new Set();
+function isClearing(poll){return Number.isInteger(poll?.clearingQuestion);}
+function refreshClearUi(room){
+  if(IS_ADMIN&&D.selected===room)renderAdminDetails();
+  if(IS_PRESENTER&&P.room===room&&!P.editing)renderPresenter();
+}
+async function clearQuestionResponses(room,poll,qi){
+  if(clearingRooms.has(room)||poll.owner!==auth.currentUser?.uid||!Number.isInteger(qi)||!poll.questions?.[qi])return;
+  if(isClearing(poll)&&poll.clearingQuestion!==qi)return toast(`Finish clearing question ${poll.clearingQuestion+1} first. Select it in the dashboard and retry.`,true);
+  if(!confirm(`Permanently clear all responses to question ${qi+1}, “${poll.questions[qi].title}”, in room ${room}? Other questions are kept. Answering will close. This cannot be undone.`))return;
+  clearingRooms.add(room);if(IS_ADMIN)D.busy=true;refreshClearUi(room);
+  let closed=false;
+  try{
+    const ref=doc(db,'polls',room);
+    await runTransaction(db,async tx=>{
+      const snapshot=await tx.get(ref),current=snapshot.exists()?snapshot.data():null;
+      if(!current||current.owner!==auth.currentUser?.uid||!current.questions?.[qi])throw Error('This question is no longer available.');
+      if(isClearing(current)&&current.clearingQuestion!==qi)throw Error(`Question ${current.clearingQuestion+1} is already being cleared. Retry that question in the dashboard.`);
+      tx.update(ref,{open:false,clearingQuestion:qi});
+    });
+    closed=true;
+    while(true){
+      const page=await getDocs(query(collection(db,'polls',room,'responses'),where('q','==',qi),limit(400)));
+      if(!page.docs.length)break;
+      const batch=writeBatch(db);
+      for(const response of page.docs)batch.delete(doc(db,'polls',room,'responses',response.id));
+      await batch.commit();
+    }
+    await updateDoc(ref,{open:false,clearingQuestion:null,[`responseResets.${qi}`]:crypto.randomUUID()});
+    toast(`Question ${qi+1} is ready for a fresh round. Answering is closed.`);
+  }catch(error){toast(closed?`Could not finish clearing question ${qi+1}. Answering stays closed. Retry Clear responses for this question.`:error.message,true);}
+  finally{clearingRooms.delete(room);if(IS_ADMIN)D.busy=false;refreshClearUi(room);}
+}
 /* ---------- Authenticated lecture display ---------- */
 const E={user:null,room:params.get('room'),session:params.has('session'),qi:params.has('session')?0:Number(params.get('q'))-1,poll:null,responses:[],active:false,pending:false,parentOrigin:null,activation:null,helloSeen:false,unsubPoll:null,unsubResponses:null,responseQi:null,connectionError:false};
 function deckOriginAllowed(poll,origin) {
@@ -836,6 +872,7 @@ function startEmbed() {
 }
 async function activateEmbeddedQuestion() {
   if(!E.pending||!E.active||!E.poll||!E.user||E.user.isAnonymous||E.poll.owner!==E.user.uid)return;
+  if(isClearing(E.poll))return;
   if(!deckOriginAllowed(E.poll,E.parentOrigin)){E.connectionError=true;renderEmbedded();return;}
   E.connectionError=false;E.pending=false;
   if(E.session){renderEmbedded();return;}
@@ -844,20 +881,20 @@ async function activateEmbeddedQuestion() {
   catch(error){toast('Could not activate this question. Use the lecturer controls or try returning to this slide.',true);}
 }
 async function selectEmbeddedQuestion(qi) {
-  if(!E.session||!E.poll||E.poll.archived||!E.user||E.poll.owner!==E.user.uid||!Number.isInteger(qi)||!E.poll.questions?.[qi]||qi===E.qi)return;
+  if(!E.session||!E.poll||E.poll.archived||isClearing(E.poll)||!E.user||E.poll.owner!==E.user.uid||!Number.isInteger(qi)||!E.poll.questions?.[qi]||qi===E.qi)return;
   if(window.parent!==window&&!deckOriginAllowed(E.poll,E.parentOrigin)){E.connectionError=true;renderEmbedded();return;}
   try{await updateDoc(doc(db,'polls',E.room),{current:qi,open:false});}
   catch(error){toast('Could not change the question. Check your connection or use lecturer controls.',true);}
 }
 function renderEmbedded() {
   const focusedAction=root.contains(document.activeElement)?document.activeElement.getAttribute('data-embed-action'):null;
-  const state=E.poll.archived?'Session archived':E.poll.current!==E.qi?'This question is not active':E.poll.open?'Answering is open':'Answering is closed';
+  const state=E.poll.archived?'Session archived':isClearing(E.poll)?'Clearing responses…':E.poll.current!==E.qi?'This question is not active':E.poll.open?'Answering is open':'Answering is closed';
   const qr=qrFor(E.room,216);qr.className='qr';
   const rail=el('aside',{class:'join-rail','aria-label':'Join this lecture'},
     el('div',{class:'join-panel'},qr,el('div',{class:'join-details'},el('p',{class:'join-domain'},shortUrl()),el('b',{class:'code'},E.room))),
     el('div',{class:'response-summary'},icon('people'),el('div',{},el('strong',{id:'embed-response-count'},E.responses.length),el('span',{},'responses'))),
     el('p',{class:'answering-state'},state));
-  const locked=E.poll.archived||(window.parent!==window&&!deckOriginAllowed(E.poll,E.parentOrigin));
+  const locked=E.poll.archived||isClearing(E.poll)||(window.parent!==window&&!deckOriginAllowed(E.poll,E.parentOrigin));
   const controls=E.session?el('nav',{class:'controls embed-controls','aria-label':'Session questions'},
     el('div',{class:'control-group'},
       el('button',{'aria-label':'Previous question','data-embed-action':'previous',disabled:locked||E.qi===0,onclick:()=>selectEmbeddedQuestion(E.qi-1)},icon('left'),'Previous'),
@@ -1168,7 +1205,7 @@ function renderAdminDetails() {
       el('button',{type:'button',onclick:()=>{D.renaming=false;renderAdminDetails();}},'Cancel')):document.createDocumentFragment(),
     el('div',{class:'detail-stats',id:'detail-stats'}),
     el('div',{class:'result-toolbar'},el('div',{class:'question-picker'},el('label',{for:'review-question'},'Review a question'),picker),
-      el('div',{class:'btns'},el('div',{class:'btns',id:'result-view-controls'}),el('button',{class:'small',id:'embed-toggle','aria-expanded':String(D.embedOpen),onclick:()=>{D.embedOpen=!D.embedOpen;delete D.embedDrafts[room.id+':'+D.qi];renderEmbedPanel();}},'Embed in slides'))),
+      el('div',{class:'btns'},el('div',{class:'btns',id:'result-view-controls'}),el('button',{class:'small danger',id:'clear-question-responses',onclick:()=>clearQuestionResponses(room.id,room,D.qi)},icon('trash'),'Clear responses'),el('button',{class:'small',id:'embed-toggle','aria-expanded':String(D.embedOpen),onclick:()=>{D.embedOpen=!D.embedOpen;delete D.embedDrafts[room.id+':'+D.qi];renderEmbedPanel();}},'Embed in slides'))),
     el('div',{id:'slide-embed-panel',hidden:!D.embedOpen}),el('div',{class:'result-panel',id:'admin-results'})
   );
   renderAdminResults();renderEmbedPanel();
@@ -1192,6 +1229,8 @@ function renderAdminResults() {
   const visible=D.responses.filter(r=>!r.removed), stats=document.getElementById('detail-stats');
   stats?.replaceChildren(el('span',{},el('strong',{},D.responsesLoaded&&!D.responseError?visible.length:'—'),'Responses'),el('span',{},el('strong',{},D.responsesLoaded&&!D.responseError?new Set(D.responses.map(r=>r.uid)).size:'—'),'Devices'),el('span',{},el('strong',{},room.questions?.length||0),'Questions'));
   const controls=document.getElementById('result-view-controls'),q=room.questions?.[D.qi];
+  const clearButton=document.getElementById('clear-question-responses'),retry=room.clearingQuestion===D.qi;
+  if(clearButton){clearButton.disabled=D.busy||!D.responsesLoaded||(!retry&&!D.responses.some(r=>r.q===D.qi))||(isClearing(room)&&!retry);clearButton.replaceChildren(icon('trash'),clearingRooms.has(room.id)?'Clearing…':retry?'Retry clearing responses':'Clear responses');}
   if(controls) {
     const kind=q?.type==='text'?'text':'choice';
     if(controls.dataset.kind!==kind) {
@@ -1339,6 +1378,7 @@ async function archiveAdminRoom(room) {
 
 async function deleteAdminRoom(room) {
   if(D.busy||room.owner!==D.user?.uid)return;
+  if(isClearing(room))return toast('Finish clearing responses before deleting this session.',true);
   if(!confirm(`Permanently delete “${roomTitle(room)}” (room ${room.id}) and all its responses? This cannot be undone.`)) {
     document.querySelector('.session-settings summary')?.focus();return;
   }

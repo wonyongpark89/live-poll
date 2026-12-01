@@ -39,6 +39,8 @@ Start each question with `?`. A survey has 2–10 options, each beginning with `
 - Use **Close answering** when finished. **Hide results** hides the question's results in presenter and embedded displays; students can still answer while answering is open.
 - For multiple-choice questions, choose **Vertical bars**, **Horizontal bars**, or **Pie chart** from **Chart type**. Percentages are prominent, with smaller vote counts; pie labels have callout lines around the chart. Display style and results visibility are saved per question and shared with embedded displays. Changing charts does not change votes.
 - Open-text results can be shown as a **Card wall** or **Word cloud**. Remove inappropriate answers with the card’s remove button.
+- Open-text cards use varied light pastel backgrounds without borders.
+- To start a fresh round, select a question in the dashboard and choose **Clear responses**, or use **Session menu → Clear current responses** in presenter/lecturer controls. Confirm the question and room before clearing. This permanently removes only that question’s responses, closes answering, and resets participants’ previous votes and text-answer limits. Open answering when ready. Other questions and display settings are kept. If interrupted, retry **Clear responses** for that question; the room stays closed until clearing finishes.
 - Open the top-left **Session menu** for **Questions**, **Dashboard**, **Export CSV**, and **Sign out**. CSV downloads all room answers, replacing device IDs with R1, R2, etc.
 - Start a new room for a new session. To preserve the meaning of existing results, question edits are blocked after a room has answers.
 

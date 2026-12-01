@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T22:15:27.755864Z",
+  "generatedAt": "2026-12-01T22:38:37.635920Z",
   "title": "Design System: Live Poll",
   "extensions": {
     "colorMeta": {
@@ -270,74 +270,74 @@
           "oklch(95.0% 0.0820 292.33)"
         ]
       },
-      "outline-blue": {
+      "response-blue": {
         "role": "secondary",
-        "displayName": "Fine Blue",
+        "displayName": "Light Blue",
         "tonalRamp": [
-          "oklch(15.0% 0.0851 262.56)",
-          "oklch(26.4% 0.0851 262.56)",
-          "oklch(37.9% 0.0851 262.56)",
-          "oklch(49.3% 0.0851 262.56)",
-          "oklch(60.7% 0.0851 262.56)",
-          "oklch(72.1% 0.0851 262.56)",
-          "oklch(83.6% 0.0851 262.56)",
-          "oklch(95.0% 0.0851 262.56)"
+          "oklch(15.0% 0.0178 261.34)",
+          "oklch(26.4% 0.0178 261.34)",
+          "oklch(37.9% 0.0178 261.34)",
+          "oklch(49.3% 0.0178 261.34)",
+          "oklch(60.7% 0.0178 261.34)",
+          "oklch(72.1% 0.0178 261.34)",
+          "oklch(83.6% 0.0178 261.34)",
+          "oklch(95.0% 0.0178 261.34)"
         ]
       },
-      "outline-pink": {
+      "response-pink": {
         "role": "secondary",
-        "displayName": "Fine Pink",
+        "displayName": "Light Pink",
         "tonalRamp": [
-          "oklch(15.0% 0.0772 350.91)",
-          "oklch(26.4% 0.0772 350.91)",
-          "oklch(37.9% 0.0772 350.91)",
-          "oklch(49.3% 0.0772 350.91)",
-          "oklch(60.7% 0.0772 350.91)",
-          "oklch(72.1% 0.0772 350.91)",
-          "oklch(83.6% 0.0772 350.91)",
-          "oklch(95.0% 0.0772 350.91)"
+          "oklch(15.0% 0.0195 349.06)",
+          "oklch(26.4% 0.0195 349.06)",
+          "oklch(37.9% 0.0195 349.06)",
+          "oklch(49.3% 0.0195 349.06)",
+          "oklch(60.7% 0.0195 349.06)",
+          "oklch(72.1% 0.0195 349.06)",
+          "oklch(83.6% 0.0195 349.06)",
+          "oklch(95.0% 0.0195 349.06)"
         ]
       },
-      "outline-coral": {
+      "response-peach": {
         "role": "secondary",
-        "displayName": "Fine Coral",
+        "displayName": "Light Peach",
         "tonalRamp": [
-          "oklch(15.0% 0.1172 24.81)",
-          "oklch(26.4% 0.1172 24.81)",
-          "oklch(37.9% 0.1172 24.81)",
-          "oklch(49.3% 0.1172 24.81)",
-          "oklch(60.7% 0.1172 24.81)",
-          "oklch(72.1% 0.1172 24.81)",
-          "oklch(83.6% 0.1172 24.81)",
-          "oklch(95.0% 0.1172 24.81)"
+          "oklch(15.0% 0.0230 65.47)",
+          "oklch(26.4% 0.0230 65.47)",
+          "oklch(37.9% 0.0230 65.47)",
+          "oklch(49.3% 0.0230 65.47)",
+          "oklch(60.7% 0.0230 65.47)",
+          "oklch(72.1% 0.0230 65.47)",
+          "oklch(83.6% 0.0230 65.47)",
+          "oklch(95.0% 0.0230 65.47)"
         ]
       },
-      "outline-mint": {
+      "response-mint": {
         "role": "secondary",
-        "displayName": "Fine Mint",
+        "displayName": "Light Mint",
         "tonalRamp": [
-          "oklch(15.0% 0.0822 177.35)",
-          "oklch(26.4% 0.0822 177.35)",
-          "oklch(37.9% 0.0822 177.35)",
-          "oklch(49.3% 0.0822 177.35)",
-          "oklch(60.7% 0.0822 177.35)",
-          "oklch(72.1% 0.0822 177.35)",
-          "oklch(83.6% 0.0822 177.35)",
-          "oklch(95.0% 0.0822 177.35)"
+          "oklch(15.0% 0.0158 166.73)",
+          "oklch(26.4% 0.0158 166.73)",
+          "oklch(37.9% 0.0158 166.73)",
+          "oklch(49.3% 0.0158 166.73)",
+          "oklch(60.7% 0.0158 166.73)",
+          "oklch(72.1% 0.0158 166.73)",
+          "oklch(83.6% 0.0158 166.73)",
+          "oklch(95.0% 0.0158 166.73)"
         ]
       },
-      "outline-lilac": {
+      "response-lilac": {
         "role": "secondary",
-        "displayName": "Fine Lilac",
+        "displayName": "Light Lilac",
         "tonalRamp": [
-          "oklch(15.0% 0.0857 295.06)",
-          "oklch(26.4% 0.0857 295.06)",
-          "oklch(37.9% 0.0857 295.06)",
-          "oklch(49.3% 0.0857 295.06)",
-          "oklch(60.7% 0.0857 295.06)",
-          "oklch(72.1% 0.0857 295.06)",
-          "oklch(83.6% 0.0857 295.06)",
-          "oklch(95.0% 0.0857 295.06)"
+          "oklch(15.0% 0.0204 298.19)",
+          "oklch(26.4% 0.0204 298.19)",
+          "oklch(37.9% 0.0204 298.19)",
+          "oklch(49.3% 0.0204 298.19)",
+          "oklch(60.7% 0.0204 298.19)",
+          "oklch(72.1% 0.0204 298.19)",
+          "oklch(83.6% 0.0204 298.19)",
+          "oklch(95.0% 0.0204 298.19)"
         ]
       }
     },
@@ -551,9 +551,9 @@
     {
       "name": "Response card",
       "kind": "card",
-      "description": "Spacious soft-grey response with a fine repeating colour outline and quiet removal action.",
+      "description": "Spacious borderless response card cycling through five light pastel fills, with the existing quiet removal action; shared by presenter, admin and clean embedded results.",
       "html": "<div class=\"ds-card\">A thoughtful response from the audience.<button class=\"ds-remove\" aria-label=\"Remove this answer\"><svg class=\"ds-remove-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"m6 6 12 12M18 6 6 18\"/></svg></button></div>",
-      "css": ".ds-remove{font-family:\"DM Sans\",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid var(--line,#e7e7eb);border-radius:10px;background:var(--card,#fff);color:var(--ink,#202124);font-size:16px;font-weight:550;line-height:1.35;cursor:pointer;text-decoration:none;transition:background .16s ease,border-color .16s ease;}.ds-remove:hover:not(:disabled){background:var(--accent-soft,#eeedff);border-color:var(--accent,#5850d9);}.ds-remove:focus-visible{outline:3px solid var(--accent,#5850d9);outline-offset:3px;}.ds-remove:active:not(:disabled){transform:translateY(1px);}.ds-remove:disabled{opacity:.45;cursor:default;}@media(prefers-reduced-motion:reduce){.ds-remove{transition:none;}.ds-remove:active{transform:none;}}.ds-card{font-family:\"DM Sans\",sans-serif;color:var(--ink,#202124);background:var(--soft,#f4f4f6);border:1px solid var(--outline0,#8daae0);border-radius:12px;padding:24px 44px 24px 24px;font-size:22px;line-height:1.45;position:relative;overflow-wrap:anywhere;word-break:break-word;}.ds-remove{position:absolute;top:4px;right:2px;width:36px;min-height:36px;padding:8px;border:0;background:transparent;color:var(--muted,#64656b);}.ds-remove-icon{width:20px;height:20px;flex:none;}.ds-card:nth-child(5n+2){border-color:var(--outline1,#dda2bc);}.ds-card:nth-child(5n+3){border-color:var(--outline2,#e98a83);}.ds-card:nth-child(5n+4){border-color:var(--outline3,#6cbaa8);}.ds-card:nth-child(5n+5){border-color:var(--outline4,#a99bd6);}@media(max-width:560px){.ds-card{font-size:20px;padding:20px 44px 20px 20px;}}",
+      "css": ".ds-remove{font-family:\"DM Sans\",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid var(--line,#e7e7eb);border-radius:10px;background:var(--card,#fff);color:var(--ink,#202124);font-size:16px;font-weight:550;line-height:1.35;cursor:pointer;text-decoration:none;transition:background .16s ease,border-color .16s ease;}.ds-remove:hover:not(:disabled){background:var(--accent-soft,#eeedff);border-color:var(--accent,#5850d9);}.ds-remove:focus-visible{outline:3px solid var(--accent,#5850d9);outline-offset:3px;}.ds-remove:active:not(:disabled){transform:translateY(1px);}.ds-remove:disabled{opacity:.45;cursor:default;}@media(prefers-reduced-motion:reduce){.ds-remove{transition:none;}.ds-remove:active{transform:none;}}.ds-card{font-family:\"DM Sans\",sans-serif;color:var(--ink,#202124);background:var(--response0,#eaf1fd);border:0;border-radius:12px;padding:24px 44px 24px 24px;font-size:22px;line-height:1.45;position:relative;overflow-wrap:anywhere;word-break:break-word;}.ds-remove{position:absolute;top:4px;right:2px;width:36px;min-height:36px;padding:8px;border:0;background:transparent;color:var(--muted,#64656b);}.ds-remove-icon{width:20px;height:20px;flex:none;}.ds-card:nth-child(5n+2){background:var(--response1,#fcecf3);}.ds-card:nth-child(5n+3){background:var(--response2,#fff1e4);}.ds-card:nth-child(5n+4){background:var(--response3,#e8f5ef);}.ds-card:nth-child(5n+5){background:var(--response4,#f0ecfb);}@media(max-width:560px){.ds-card{font-size:20px;padding:20px 44px 20px 20px;}}",
       "refersTo": "response-card"
     },
     {
@@ -654,19 +654,19 @@
   ],
   "narrative": {
     "northStar": "A Clear Classroom Screen",
-    "overview": "A Clear Classroom Screen now follows the user's supplied presentation references: a white canvas, geometric DM Sans, violet actions and spacious results. Large dark questions lead; pastel survey columns and softly grey response cards carry the audience's contribution. Live Poll keeps its own name and simple bar-mark identity.\n\nThe same visual language serves narrow audience forms, the presenter stage and the established session agenda. White space and tonal panels separate information, with thin outlines and restrained floating-menu elevation. The embedded styles and rendered component construction in index.html are the source of truth for these records.",
+    "overview": "A Clear Classroom Screen now follows the user's supplied presentation references: a white canvas, geometric DM Sans, violet actions and spacious results. Large dark questions lead; pastel survey columns and light pastel response cards carry the audience's contribution. Live Poll keeps its own name and simple bar-mark identity.\n\nThe same visual language serves narrow audience forms, the presenter stage and the established session agenda. White space and tonal panels separate information, with thin outlines and restrained floating-menu elevation. The embedded styles and rendered component construction in index.html are the source of truth for these records.",
     "keyCharacteristics": [
       "White canvas with soft grey supporting panels and near-black text.",
       "Self-hosted geometric DM Sans across headings, forms and controls.",
       "Violet actions, selected states and visible keyboard focus.",
-      "Pastel vertical survey columns and spacious text cards with fine coloured outlines.",
+      "Pastel vertical survey columns and spacious, borderless text cards with five alternating light pastel fills.",
       "Large questions, a QR join rail and quiet rounded presenter controls.",
       "Readable session rows and long-content wrapping that adapt to phones."
     ],
     "rules": [
       {
         "name": "The Action Color Rule",
-        "body": "Use violet for actions and selection; use the separate pastel palette for survey options and fine card outlines.",
+        "body": "Use violet for actions and selection; use the separate pastel palettes for survey options and response-card fills.",
         "section": "colors"
       },
       {
@@ -684,12 +684,12 @@
       "Do retain the white canvas, DM Sans and violet action vocabulary.",
       "Do keep projected questions and audience answers prominent, with quiet supporting controls.",
       "Do use vertical pastel survey columns with counts, percentages and a shared baseline.",
-      "Do use soft grey response cards with fine colour outlines and wrapping text.",
+      "Do use five alternating light pastel response-card fills, no borders and wrapping text.",
       "Do preserve visible keyboard focus, reduced-motion support and usable control targets.",
       "Do preserve readable session names, textual status and tabular counts as agenda rows adapt to phones."
     ],
     "donts": [
-      "Don't use chart or card-outline colours as arbitrary action or status colours.",
+      "Don't use chart or response-card fill colours as arbitrary action or status colours.",
       "Don't replace the flat chart columns with rounded horizontal tracks.",
       "Don't add decorative shadows to the normal page, agenda or response cards.",
       "Don't clip long responses, crowd the question with controls or force the word cloud onto one line.",

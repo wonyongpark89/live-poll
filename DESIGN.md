@@ -21,11 +21,11 @@
   "chart-coral": "#ff655d"
   "chart-mint": "#9fd9cb"
   "chart-lilac": "#bcb2ec"
-  "outline-blue": "#8daae0"
-  "outline-pink": "#dda2bc"
-  "outline-coral": "#e98a83"
-  "outline-mint": "#6cbaa8"
-  "outline-lilac": "#a99bd6"
+  "response-blue": "#eaf1fd"
+  "response-pink": "#fcecf3"
+  "response-peach": "#fff1e4"
+  "response-mint": "#e8f5ef"
+  "response-lilac": "#f0ecfb"
 "typography":
   "display":
     "fontFamily": "\"DM Sans\", sans-serif"
@@ -272,7 +272,7 @@
     "width": "100%"
     "height": "64px"
   "response-card":
-    "backgroundColor": "{colors.soft}"
+    "backgroundColor": "{colors.response-blue}"
     "textColor": "{colors.ink}"
     "typography": "{typography.response-card}"
     "rounded": "{rounded.card}"
@@ -335,7 +335,7 @@
 
 **Creative North Star: "A Clear Classroom Screen"**
 
-A Clear Classroom Screen now follows the user's supplied presentation references: a white canvas, geometric DM Sans, violet actions and spacious results. Large dark questions lead; pastel survey columns and softly grey response cards carry the audience's contribution. Live Poll keeps its own name and simple bar-mark identity.
+A Clear Classroom Screen now follows the user's supplied presentation references: a white canvas, geometric DM Sans, violet actions and spacious results. Large dark questions lead; pastel survey columns and light pastel response cards carry the audience's contribution. Live Poll keeps its own name and simple bar-mark identity.
 
 The same visual language serves narrow audience forms, the presenter stage and the established session agenda. White space and tonal panels separate information, with thin outlines and restrained floating-menu elevation. The embedded styles and rendered component construction in index.html are the source of truth for these records.
 
@@ -344,7 +344,7 @@ The same visual language serves narrow audience forms, the presenter stage and t
 - White canvas with soft grey supporting panels and near-black text.
 - Self-hosted geometric DM Sans across headings, forms and controls.
 - Violet actions, selected states and visible keyboard focus.
-- Pastel vertical survey columns and spacious text cards with fine coloured outlines.
+- Pastel vertical survey columns and spacious, borderless text cards with five alternating light pastel fills.
 - Large questions, a QR join rail and quiet rounded presenter controls.
 - Readable session rows and long-content wrapping that adapt to phones.
 
@@ -361,13 +361,13 @@ The white and cool-grey foundation leaves the question and results clear. The fr
 ### Secondary
 
 - **Pastel Blue, Pink, Coral, Mint and Lilac** (chart-blue through chart-lilac): survey-option columns, cycled in option order. Visible counts and percentages preserve meaning alongside colour.
-- **Fine Blue, Pink, Coral, Mint and Lilac** (outline-blue through outline-lilac): the corresponding repeating outline sequence around text responses.
+- **Light Blue, Pink, Peach, Mint and Lilac** (response-blue through response-lilac): five alternating fills for borderless text response cards, repeated in card order.
 - **Cloud Teal, Coral, Berry and Blue** (cloud-teal, cloud-coral, cloud-berry, cloud-blue): word-cloud terms, cycled with Live Violet. Frequency determines size, not hue.
 
 ### Neutral
 
 - **White Canvas / Surface** (canvas, surface): the main page, presenter stage, fields and standard buttons. Both roles intentionally share white.
-- **Soft Grey** (soft): joining and sign-in panels, QR rail, response summary, response cards, navigation rail, option keys, closed-status tags and presenter controls.
+- **Soft Grey** (soft): joining and sign-in panels, QR rail, response summary, navigation rail, option keys, closed-status tags and presenter controls.
 - **Near Black** (ink): questions, body text, chart baselines and standard toast fill.
 - **Muted Grey** (muted): instructions, metadata, vote counts and quiet supporting icons.
 - **Fine Grey Border** (border): fields, controls, agenda dividers and structural separators.
@@ -376,7 +376,7 @@ The white and cool-grey foundation leaves the question and results clear. The fr
 
 - **Error Red** (danger): error toast fill and destructive-action text where used.
 
-**The Action Color Rule.** Use violet for actions and selection; use the separate pastel palette for survey options and fine card outlines.
+**The Action Color Rule.** Use violet for actions and selection; use the separate pastel palettes for survey options and response-card fills.
 
 ## Typography
 
@@ -432,7 +432,7 @@ Normal surfaces are flat. White space, soft-grey fills, thin borders and the bla
 
 Shared buttons, fields, notices and navigation use the control radius; response cards, previews and the floating menu use the card radius. Entry panels, QR joining and response summaries use the panel radius. Status tags use the inline radius and inset choice keys use the key radius. Presenter control pills use the pill radius, with circular navigation and menu buttons. Survey columns have square corners and a straight common baseline.
 
-Most buttons have a minimum height of 44px. The response-removal affordance is a compact 36px control within its card. Presenter navigation buttons are 48px circles, reducing to 44px on phones. Thin coloured outlines repeat around response cards; they distinguish the wall without adding depth.
+Most buttons have a minimum height of 44px. The response-removal affordance is a compact 36px control within its card. Presenter navigation buttons are 48px circles, reducing to 44px on phones. Response cards have no borders; their alternating light pastel fills distinguish the wall without adding depth.
 
 ## Components
 
@@ -442,6 +442,8 @@ Primary actions use violet and white; hover deepens the fill. Standard secondary
 
 The presenter dock uses soft-grey pill buttons and circular question arrows. Pressed controls use pale violet and violet text. Its labels become 12px on phones; they retain usable heights. Active buttons move down 1px. Disabled buttons use 0.45 opacity. Keyboard focus uses a three-pixel violet outline with a three-pixel offset. Background and border transitions last 0.16 seconds; reduced-motion preference removes transitions and active movement.
 
+Each dashboard question's toolbar includes Clear responses, reusing the small secondary button with Error Red text and a trash icon. Presenter and lecturer Session menus offer Clear current responses with the same destructive text treatment. Native confirmation names the question and room, states permanence, and explains that answering closes while other questions are kept. Clearing shows Clearing… and disables repeated clearing, reopening and question movement. An interrupted clear keeps answering closed and offers Retry clearing responses. Completion leaves answering closed and resets participants' saved vote or text state for a fresh round.
+
 ### Audience choices and fields
 
 Choices are full-width, left-aligned answer buttons with a 32px inset letter key and 12px space below. A picked choice gains a pale-violet fill, violet border and weight 600; its key becomes white with violet text. Choice padding reduces from 16px to 14px on phones. Open-text fields fill the available width with a minimum height of 144px.
@@ -450,7 +452,7 @@ Text fields, search and question selectors use white, a fine border, muted place
 
 ### Response cards and notices
 
-Response cards have soft-grey fill and a fine outline cycling through five colours. Their roomy padding reserves right-hand space for the quiet removal control. Cards flow without internal breaks and preserve long response text. Admin cards reuse the same surface at smaller type. Notices use pale violet with the control radius and no raised effect.
+Response cards cycle through five light pastel fills in card order: blue, pink, peach, mint and lilac. They have no borders and retain the card radius (12px). Their roomy padding reserves right-hand space for the quiet removal control. Cards flow without internal breaks and preserve long response text. Presenter, admin and clean embedded results share this treatment; admin cards use smaller type. Notices use pale violet with the control radius and no raised effect.
 
 ### Navigation and status tags
 
@@ -488,6 +490,8 @@ Both embed modes reuse the result and QR components; hidden results use the esta
 
 The separate lecturer window retains the presenter dock and its established control states. Its first group adds a question selector capped at 330px with 14px type, while the header identifies Lecturer controls and the room. Public sign-in states use the existing soft-grey login panel and Live Poll header.
 
+Whole-session embedded result controls remain read-only for destructive actions; use the Lecturer controls link to clear the current question's responses.
+
 ### Session settings
 
 A 44px outlined gear trigger groups Edit questions, Rename, Duplicate session, Archive session / Restore session and Export CSV. Its native disclosure opens a white, fine-bordered dropdown below and right-aligned to the trigger, using the card corner, 8px internal padding and 236px width. The dropdown stays flat; open and hover states use pale violet and violet text. Actions have left-aligned 14px labels and 44px minimum targets. On phones (560px), the menu is 200px wide and remains capped to the viewport minus 32px.
@@ -505,13 +509,13 @@ Toasts sit at the lower centre with white text and a near-black fill; errors use
 - Do retain the white canvas, DM Sans and violet action vocabulary.
 - Do keep projected questions and audience answers prominent, with quiet supporting controls.
 - Do use vertical pastel survey columns with counts, percentages and a shared baseline.
-- Do use soft grey response cards with fine colour outlines and wrapping text.
+- Do use five alternating light pastel response-card fills, no borders and wrapping text.
 - Do preserve visible keyboard focus, reduced-motion support and usable control targets.
 - Do preserve readable session names, textual status and tabular counts as agenda rows adapt to phones.
 
 ### Don't:
 
-- Don't use chart or card-outline colours as arbitrary action or status colours.
+- Don't use chart or response-card fill colours as arbitrary action or status colours.
 - Don't replace the flat chart columns with rounded horizontal tracks.
 - Don't add decorative shadows to the normal page, agenda or response cards.
 - Don't clip long responses, crowd the question with controls or force the word cloud onto one line.
