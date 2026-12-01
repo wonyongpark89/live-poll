@@ -1,0 +1,18 @@
+{
+  "firestore": { "rules": "firestore.rules" },
+  "auth": {
+    "providers": {
+      "anonymous": true,
+      "emailPassword": false,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Wonyong Park Live Poll",
+        "supportEmail": "wypark5121@gmail.com",
+        "authorizedRedirectUris": [
+          "https://live-poll-25ad0.firebaseapp.com/__/auth/handler",
+          "https://live.wonyongpark.com",
+          "https://wonyongpark89.github.io"
+        ]
+      }
+    }
+  }
+}

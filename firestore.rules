@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isPresenter() {
+      return request.auth != null
+        && request.auth.token.email == 'wypark5121@gmail.com'
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    match /polls/{room} {
+      function ownsRoom() {
+        return isPresenter() && resource.data.owner == request.auth.uid;
+      }
+      allow get: if true;
+      allow list: if false;
+      allow create: if isPresenter()
+        && room.matches('^[0-9]{4}$')
+        && request.resource.data.owner == request.auth.uid;
+      allow update: if ownsRoom()
+        && request.resource.data.owner == resource.data.owner
+        && request.resource.data.created == resource.data.created;
+      allow delete: if ownsRoom();
+      match /responses/{rid} {
+        function poll() {
+          return get(/databases/$(database)/documents/polls/$(room)).data;
+        }
+        function owner() {
+          return isPresenter() && poll().owner == request.auth.uid;
+        }
+        function incoming() { return request.resource.data; }
+        function validBase() {
+          return request.auth != null
+            && incoming().uid == request.auth.uid
+            && incoming().q is int
+            && incoming().q >= 0
+            && incoming().q < poll().questions.size()
+            && incoming().q == poll().current
+            && poll().open == true
+            && incoming().t == request.time;
+        }
+        function validChoice() {
+          return incoming().keys().hasOnly(['q', 'uid', 'choice', 't'])
+            && poll().questions[incoming().q].type == 'choice'
+            && incoming().choice is int
+            && incoming().choice >= 0
+            && incoming().choice < poll().questions[incoming().q].options.size()
+            && rid == string(incoming().q) + '_' + request.auth.uid;
+        }
+        function validText() {
+          return incoming().keys().hasOnly(['q', 'uid', 'text', 't'])
+            && poll().questions[incoming().q].type == 'text'
+            && incoming().text is string
+            && incoming().text.size() > 0
+            && incoming().text.size() <= 200
+            && rid in [string(incoming().q) + '_' + request.auth.uid + '_t0',
+                       string(incoming().q) + '_' + request.auth.uid + '_t1',
+                       string(incoming().q) + '_' + request.auth.uid + '_t2'];
+        }
+        // Participants can restore only their own known response IDs; they cannot list results.
+        allow get: if owner() || (request.auth != null &&
+          (rid == string(poll().current) + '_' + request.auth.uid ||
+           rid in [string(poll().current) + '_' + request.auth.uid + '_t0',
+                   string(poll().current) + '_' + request.auth.uid + '_t1',
+                   string(poll().current) + '_' + request.auth.uid + '_t2']));
+        allow list, delete: if owner();
+        allow create: if validBase() && (validChoice() || validText());
+        allow update: if validBase() && validChoice()
+          && resource.data.uid == request.auth.uid;
+      }
+    }
+  }
+}

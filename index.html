@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Join a live classroom poll with a room code. Survey votes, open-text answers and live results.">
+<title>Live Poll · Wonyong Park</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --card: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e2e2e0;
+    --accent: #3b5bdb; --accent-soft: #e7ecff; --danger: #c92a2a;
+    --c0: #3b5bdb; --c1: #0c8599; --c2: #e8590c; --c3: #9c36b5; --c4: #2b8a3e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink); padding: 10px 16px; }
+  a { color: var(--accent); text-underline-offset: 4px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  ::selection { background: var(--accent-soft); color: var(--ink); }
+  input, textarea { caret-color: var(--accent); }
+  h1, .join, .card, .bar-row { overflow-wrap: anywhere; }
+  button { min-height: 44px; }
+  .site-name { font-weight: 650; margin-bottom: 36px; }
+  .join-form h1 { font-size: clamp(2rem, 7vw, 3rem); margin-bottom: 12px; }
+  .join-form .primary { min-width: 200px; }
+  .join-form .foot { margin-top: 36px; font-size: 14px; line-height: 1.6; }
+  .editor label { display:block; font-weight:600; margin:24px 0 8px; }
+  .overlay { overflow:auto; padding:24px; text-align:center; }
+  .overlay button { flex-shrink:0; }
+  @media (prefers-reduced-motion: reduce) { .bar { transition:none; } }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .muted { color: var(--muted); }
+  .center { max-width: 560px; margin: 0 auto; padding: 48px 16px; text-align: center; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink);
+    color: #fff; padding: 12px 18px; border-radius: 10px; max-width: 90vw; z-index: 99; }
+  .toast.error { background: var(--danger); }
+  code.id { background: var(--accent-soft); padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+
+  /* ---------- audience (phones) ---------- */
+  .aud { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  .aud-top { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .aud h1 { font-size: 24px; line-height: 1.3; margin: 0 0 20px; }
+  .opt { display: block; width: 100%; text-align: left; margin: 0 0 10px; padding: 16px; font-size: 18px; }
+  .opt.picked { border: 2px solid var(--accent); background: var(--accent-soft); font-weight: 600; }
+  .aud textarea { width: 100%; min-height: 110px; font: inherit; font-size: 18px; padding: 12px;
+    border-radius: 10px; border: 1px solid var(--line); }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
+  .notice { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+  .join-form input { font-size: 32px; letter-spacing: 8px; text-align: center; width: 200px; padding: 10px;
+    border-radius: 10px; border: 1px solid var(--line); margin: 16px 0; }
+
+  /* ---------- presenter (projector) ---------- */
+  .p-wrap { min-height: 100vh; display: flex; flex-direction: column; }
+  .p-top { display: flex; align-items: center; gap: 20px; padding: 14px 24px; background: var(--card);
+    border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .p-top .join { font-size: 22px; flex: 1; min-width: 260px; }
+  .p-top .code { font-size: 30px; letter-spacing: 3px; color: var(--accent); }
+  .qr { cursor: zoom-in; background: #fff; padding: 4px; border-radius: 6px; line-height: 0; }
+  .qr img, .qr canvas { width: 84px !important; height: 84px !important; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  .stage { flex: 1; padding: 28px 48px; max-width: 1300px; width: 100%; margin: 0 auto; }
+  .q-num { color: var(--muted); font-size: 18px; }
+  .stage h1 { font-size: 40px; line-height: 1.2; margin: 8px 0 28px; }
+  .bar-row { display: grid; grid-template-columns: minmax(160px, 30%) 1fr 120px; align-items: center;
+    gap: 16px; margin: 14px 0; font-size: 22px; }
+  .bar-track { background: #ececea; border-radius: 8px; height: 44px; overflow: hidden; }
+  .bar { height: 100%; background: var(--accent); border-radius: 8px; transition: width .4s ease; }
+  .bar-num { font-variant-numeric: tabular-nums; }
+  .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 40px 16px 16px;
+    font-size: 20px; position: relative; word-wrap: break-word; }
+  .card .rm { position: absolute; top: 6px; right: 6px; padding: 2px 9px; border: none; color: var(--muted);
+    background: transparent; font-size: 18px; }
+  .cloud { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 22px;
+    padding: 24px; line-height: 1.1; }
+  .cloud span { font-weight: 700; }
+  .count { color: var(--muted); font-size: 18px; margin-top: 20px; }
+  .controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; padding: 14px 24px;
+    background: var(--card); border-top: 1px solid var(--line); position: sticky; bottom: 0; }
+  .overlay { position: fixed; inset: 0; background: rgba(255,255,255,.97); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 16px; z-index: 50; cursor: zoom-out; font-size: 28px; }
+  .overlay .qr-big img, .overlay .qr-big canvas { width: min(60vh, 80vw) !important; height: min(60vh, 80vw) !important; }
+  .editor { max-width: 860px; margin: 0 auto; padding: 32px 16px; }
+  .editor textarea { width: 100%; min-height: 360px; font: 15px/1.5 ui-monospace, Consolas, monospace;
+    padding: 14px; border-radius: 10px; border: 1px solid var(--line); }
+  .editor pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .editor .btns { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+
+  @media (max-width: 700px) {
+    .stage { padding: 20px 16px; } .stage h1 { font-size: 28px; }
+    .bar-row { grid-template-columns: 1fr; gap: 6px; font-size: 18px; }
+  }
+</style>
+<!-- QR code generator (only used on the presenter screen) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div id="app"><div class="center" role="status">Loading Live Poll…</div></div>
+<noscript><div class="center">Enable JavaScript to join or present a live poll.</div></noscript>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInAnonymously, signInWithPopup, GoogleAuthProvider, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, collection, query, where,
+  onSnapshot, getDocs, serverTimestamp, runTransaction }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* =====================================================================
+   STEP 3: PASTE YOUR FIREBASE CONFIG BELOW (replace this whole block)
+   ===================================================================== */
+const firebaseConfig = {
+  "projectId": "live-poll-25ad0",
+  "appId": "1:135319342276:web:2580da4d8adead99824d91",
+  "storageBucket": "live-poll-25ad0.firebasestorage.app",
+  "apiKey": "AIzaSyBdtNqVJVALcziXyiNAc5irMg88_Wl3Ll8",
+  "authDomain": "live-poll-25ad0.firebaseapp.com",
+  "messagingSenderId": "135319342276",
+  "projectNumber": "135319342276",
+  "version": "2"
+};
+
+/* Optional settings */
+const MAX_TEXT = 200;              // characters per open-text answer (must match the rules)
+const MAX_TEXTS_PER_QUESTION = 3;  // answers one phone may send to an open-text question
+const MAX_OPTIONS = 10;            // options per survey question (must match the rules)
+
+const SAMPLE_QUESTIONS = `? How confident do you feel about today's topic?
+- Very confident
+- Somewhat confident
+- Not sure yet
+- Lost
+
+? In one or two words, what comes to mind when you hear "disaster"?`;
+
+/* ===================================================================== */
+
+const root = document.getElementById("app");
+const params = new URLSearchParams(location.search);
+const IS_PRESENTER = params.has("present");
+
+/* ---------- small helpers ---------- */
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    n.append(kid instanceof Node ? kid : String(kid));   // text is never parsed as HTML
+  }
+  return n;
+}
+function show(...nodes) { root.replaceChildren(...nodes); }
+const store = {
+  get(k, d = null) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+let toastTimer;
+function toast(msg, isError) {
+  document.querySelector(".toast")?.remove();
+  const t = el("div", { class: "toast" + (isError ? " error" : ""), role: isError ? "alert" : "status" }, msg);
+  document.body.append(t);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.remove(), isError ? 7000 : 2500);
+}
+function joinUrl(room) { return location.origin + location.pathname + "?room=" + room; }
+function shortUrl() { return location.host + location.pathname.replace(/index\.html$/, ""); }
+
+function parseQuestions(text) {
+  const qs = []; let cur = null;
+  for (const raw of String(text).split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (line.startsWith("?")) { cur = { title: line.slice(1).trim(), options: [] }; qs.push(cur); }
+    else if (cur && /^[-*]/.test(line)) { const o = line.replace(/^[-*]\s*/, ""); if (o) cur.options.push(o); }
+  }
+  if (qs.length > 50) throw new Error("Use at most 50 questions per room.");
+  if (qs.some(q => !q.title || q.title.length > 300 || q.options.length === 1 || q.options.length > MAX_OPTIONS || q.options.some(o => o.length > 120)))
+    throw new Error("Give every question a title (up to 300 characters), and either no options or 2–10 options (up to 120 characters each).");
+  return qs.filter(q => q.title).map(q => q.options.length >= 2
+    ? { type: "choice", title: q.title.slice(0, 300), options: q.options.slice(0, MAX_OPTIONS).map(o => o.slice(0, 120)) }
+    : { type: "text", title: q.title.slice(0, 300), options: [] });
+}
+
+/* ---------- start ---------- */
+if (String(firebaseConfig.apiKey).startsWith("PASTE")) {
+  show(el("div", { class: "center" },
+    el("h1", {}, "Almost there"),
+    el("p", {}, "Open poll.html in a text editor and paste your Firebase config where it says STEP 3.")));
+  throw new Error("Firebase config missing");
+}
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+if (IS_PRESENTER) startPresenter(); else startAudience();
+
+/* =====================================================================
+   AUDIENCE VIEW (students' phones)
+   ===================================================================== */
+function showJoin(message) {
+  const input = el("input", { inputmode: "numeric", pattern: "[0-9]{4}", required: true, maxlength: "4", autocomplete: "off", "aria-label": "Four-digit poll code" });
+  show(el("form", { class: "center join-form", onsubmit: e => {
+      e.preventDefault();
+      const c = input.value.trim();
+      if (/^\d{4}$/.test(c)) location.search = "?room=" + c; else toast("Codes are 4 digits.", true);
+    } },
+    el("div", { class: "site-name" }, "Wonyong Park · Live Poll"),
+    el("h1", {}, "Join a poll"),
+    message ? el("p", { class: "notice" }, message) : null,
+    el("p", { class: "muted" }, "Enter the code shown on the screen"),
+    input, el("br"),
+    el("button", { class: "primary", type: "submit" }, "Join poll"),
+    el("p", { class: "foot muted" }, "No account needed. Your answers are saved for the presenter. Please leave out names and personal details."),
+    el("p", {}, el("a", { href: "?present" }, "Present a poll"))));
+  input.focus();
+}
+
+function startAudience() {
+  const room = (params.get("room") || "").trim();
+  if (!/^\d{4}$/.test(room)) return showJoin(room ? "That code doesn't look right." : null);
+  show(el("div", { class: "center muted" }, "Connecting…"));
+  let subscribed = false;
+  onAuthStateChanged(auth, user => {
+    if (!user) { signInAnonymously(auth).catch(e => toast("Could not connect: " + e.message, true)); return; }
+    if (subscribed) return;
+    subscribed = true;
+    const A = { room, user, poll: null, draft: "", pending: false, mine: null, sent: 0, syncKey: null };
+    onSnapshot(doc(db, "polls", room),
+      snap => { if (!snap.exists()) return showJoin("No poll with code " + room + "."); A.poll = snap.data(); renderAudience(A); },
+      err => toast("Connection problem: " + err.message, true));
+  });
+}
+
+function renderAudience(A) {
+  const { room, user, poll } = A;
+  const qi = poll.current ?? 0;
+  const q = (poll.questions || [])[qi];
+  const sessionKey = `${room}:${poll.created?.toMillis?.() ?? "session"}:${qi}:${user.uid}`;
+  if (A.syncKey !== sessionKey) {
+    A.syncKey = sessionKey; A.mine = null; A.sent = 0; A.pending = true;
+    Promise.all([getDoc(doc(db, "polls", room, "responses", `${qi}_${user.uid}`)),
+      ...Array.from({length:MAX_TEXTS_PER_QUESTION}, (_, slot) => getDoc(doc(db, "polls", room, "responses", `${qi}_${user.uid}_t${slot}`)))])
+      .then(([choice, ...texts]) => {
+        if (A.syncKey !== sessionKey) return;
+        A.mine = choice.exists() ? choice.data().choice : null;
+        A.sent = texts.filter(t => t.exists()).length;
+        A.pending = false; renderAudience(A);
+      }).catch(e => { if (A.syncKey !== sessionKey) return; A.pending=false; toast("Could not restore your answers. Refresh to retry. " + e.message, true); renderAudience(A); });
+  }
+  if (A.lastQi !== qi) { A.lastQi = qi; A.draft = ""; }   // new question: clear the typing box
+  const top = el("div", { class: "aud-top" }, "Poll " + room);
+  if (!q) return show(el("div", { class: "aud" }, top, el("p", { class: "notice" }, "Waiting for the presenter…")));
+
+  const closed = !poll.open;
+  const parts = [top, el("h1", {}, q.title)];
+  if (closed) parts.push(el("p", { class: "notice" }, "Answering is closed for this question."));
+
+  if (q.type === "choice") {
+    const mine = A.mine;
+    q.options.forEach((o, i) => parts.push(el("button", {
+      class: "opt" + (mine === i ? " picked" : ""), disabled: closed || A.pending,
+      "aria-pressed": mine === i ? "true" : "false",
+      onclick: () => {
+        A.pending = true; renderAudience(A);
+        setDoc(doc(db, "polls", room, "responses", `${qi}_${user.uid}`),
+          { q: qi, uid: user.uid, choice: i, t: serverTimestamp() })
+          .then(() => { if (A.syncKey === sessionKey) { A.mine = i; A.pending=false; renderAudience(A); } toast("Vote received"); })
+          .catch(e => { if (A.syncKey === sessionKey) { A.pending=false; renderAudience(A); } toast(e.code === "permission-denied" ? "Answering is closed or the question has changed." : e.message, true); });
+      } }, o)));
+    if (mine != null) parts.push(el("p", { class: "muted" }, "You can change your vote while answering is open."));
+  } else {
+    const sent = A.sent;
+    if (sent >= MAX_TEXTS_PER_QUESTION) {
+      parts.push(el("p", { class: "notice" }, "Thanks! Your answers have been sent."));
+    } else {
+      const counter = el("span", { class: "muted" });
+      const box = el("textarea", { maxlength: String(MAX_TEXT), placeholder: "Type your answer…", "aria-label": "Your answer", disabled: closed || A.pending });
+      box.value = A.draft;
+      const upd = () => { A.draft = box.value; counter.textContent = `${MAX_TEXT - box.value.length} characters left`; };
+      box.addEventListener("input", upd); upd();
+      const send = el("button", { class: "primary", disabled: closed || A.pending, onclick: () => {
+        const text = box.value.trim();
+        if (!text) return toast("Type something first.", true);
+        A.pending = true; send.disabled = true;
+        setDoc(doc(db, "polls", room, "responses", `${qi}_${user.uid}_t${sent}`), { q: qi, uid: user.uid, text, t: serverTimestamp() })
+          .then(() => { if (A.syncKey === sessionKey) { A.sent = sent + 1; A.pending=false; A.draft = ""; renderAudience(A); } toast("Answer sent"); })
+          .catch(e => { if (A.syncKey === sessionKey) { A.pending=false; renderAudience(A); } toast(e.code === "permission-denied" ? "Answering is closed, your answer limit is reached, or the question has changed." : e.message, true); });
+      } }, "Send");
+      parts.push(box, el("div", { class: "row" }, counter, send));
+      if (sent > 0) parts.push(el("p", { class: "muted" },
+        `Sent ${sent} of ${MAX_TEXTS_PER_QUESTION}. You can send another.`));
+    }
+  }
+  show(el("div", { class: "aud" }, parts));
+}
+
+/* =====================================================================
+   PRESENTER VIEW (your laptop / projector)
+   ===================================================================== */
+const P = { user: null, room: null, poll: null, responses: [], respQ: null,
+  unsubPoll: null, unsubResp: null, showResults: true, textMode: "wall", editing: false, qrNode: null };
+
+function startPresenter() {
+  onAuthStateChanged(auth, user => {
+    P.unsubPoll?.(); P.unsubResp?.(); P.unsubPoll = P.unsubResp = null; P.respQ = null; P.poll = null; P.editing = false; P.user = null;
+    if (!user || user.isAnonymous) return showSignIn();
+    P.user = user;
+    const room = store.get("lp:presenterRoom");
+    if (room) openRoom(room); else showEditor();
+  });
+  document.addEventListener("keydown", e => {
+    if (P.editing || !P.poll || /TEXTAREA|INPUT/.test(e.target.tagName)) return;
+    if (["ArrowRight", "PageDown"].includes(e.key)) go((P.poll.current ?? 0) + 1);
+    if (["ArrowLeft", "PageUp"].includes(e.key)) go((P.poll.current ?? 0) - 1);
+  });
+}
+
+function showSignIn() {
+  show(el("div", { class: "center" },
+    el("h1", {}, "Live Poll: presenter"),
+    el("p", {}, "Sign in with the Google account you will run polls from."),
+    el("button", { class: "primary", onclick: () =>
+      signInWithPopup(auth, new GoogleAuthProvider()).catch(e => toast(e.message, true)) }, "Sign in with Google"),
+    el("p", { class: "muted" }, "Students never sign in. They join with a code.")));
+}
+
+function handleFsError(err) {
+  if (err.code === "permission-denied") {
+    show(el("div", { class: "center" },
+      el("h1", {}, "Firebase said no"),
+      el("p", {}, "Your Google account is not yet allowed to run polls. Put this presenter ID into the security rules (guide, Step 5) and press Publish:"),
+      el("p", {}, el("code", { class: "id" }, P.user.uid)),
+      el("button", { onclick: () => navigator.clipboard.writeText(P.user.uid).then(() => toast("Copied")) }, "Copy ID"),
+      " ",
+      el("button", { onclick: () => location.reload() }, "Try again")));
+  } else toast(err.message, true);
+}
+
+function openRoom(room) {
+  P.unsubPoll?.(); P.unsubResp?.(); P.respQ = null; P.responses = [];
+  P.room = room; P.qrNode = null;
+  store.set("lp:presenterRoom", room);
+  P.unsubPoll = onSnapshot(doc(db, "polls", room), snap => {
+    if (!snap.exists()) { store.del("lp:presenterRoom"); P.room = null; P.poll = null; return showEditor(); }
+    P.poll = snap.data();
+    if (P.poll.owner !== P.user.uid) { store.del("lp:presenterRoom"); P.room=null; P.poll=null; return showEditor(); }
+    subscribeResponses();
+    if (!P.editing) renderPresenter();
+  }, handleFsError);
+}
+
+function subscribeResponses() {
+  const qi = P.poll.current ?? 0;
+  if (P.respQ === qi) return;
+  P.unsubResp?.(); P.responses = []; P.respQ = qi;
+  P.unsubResp = onSnapshot(
+    query(collection(db, "polls", P.room, "responses"), where("q", "==", qi)),
+    snap => { P.responses = snap.docs.map(d => ({ id: d.id, ...d.data() })); if (!P.editing) renderStage(); },
+    handleFsError);
+}
+
+const pollRef = () => doc(db, "polls", P.room);
+function go(i) {
+  const n = (P.poll.questions || []).length;
+  if (i < 0 || i >= n || i === P.poll.current) return;
+  updateDoc(pollRef(), { current: i, open: true }).catch(handleFsError);
+}
+
+function qrFor(room, size) {
+  const box = el("div", { class: size > 200 ? "qr-big" : "qr" });
+  if (window.QRCode) new QRCode(box, { text: joinUrl(room), width: size, height: size });
+  else box.append(el("span", { class: "muted" }, "(QR unavailable)"));
+  return box;
+}
+function showBigQr() {
+  const ov = el("div", { class: "overlay", role: "dialog", "aria-modal": "true", "aria-label": "Join this poll" },
+    qrFor(P.room, 512),
+    el("div", {}, "Go to ", el("b", {}, shortUrl()), " and enter ", el("b", { class: "code" }, P.room)),
+    el("button", { onclick: () => { ov.remove(); P.qrNode?.focus(); } }, "Close QR code"));
+  ov.addEventListener("keydown", e => { if (e.key === "Escape") { ov.remove(); P.qrNode?.focus(); } if (e.key === "Tab") { e.preventDefault(); ov.querySelector("button").focus(); } });
+  document.body.append(ov); ov.querySelector("button").focus();
+}
+
+function renderPresenter() {
+  const poll = P.poll, qs = poll.questions || [], qi = poll.current ?? 0, q = qs[qi];
+  if (!P.qrNode) { P.qrNode = qrFor(P.room, 168); P.qrNode.setAttribute("role", "button"); P.qrNode.tabIndex=0; P.qrNode.setAttribute("aria-label", "Enlarge join QR code"); P.qrNode.addEventListener("click", showBigQr); P.qrNode.addEventListener("keydown", e => { if (["Enter", " "].includes(e.key)) { e.preventDefault(); showBigQr(); } }); }
+  const header = el("header", { class: "p-top" },
+    P.qrNode,
+    el("div", { class: "join" }, "Go to ", el("b", {}, shortUrl()), " and enter ",
+      el("b", { class: "code" }, P.room)),
+    el("div", { class: "tools" },
+      el("button", { onclick: showEditor }, "Questions"),
+      el("button", { onclick: exportCsv }, "Export CSV"),
+      el("button", { onclick: () => signOut(auth) }, "Sign out")));
+  const controls = el("div", { class: "controls" },
+    el("button", { disabled: qi <= 0, onclick: () => go(qi - 1) }, "Previous"),
+    el("button", { onclick: () => updateDoc(pollRef(), { open: !poll.open }).catch(handleFsError) },
+      poll.open ? "Close answering" : "Open answering"),
+    el("button", { onclick: () => { P.showResults = !P.showResults; renderPresenter(); } },
+      P.showResults ? "Hide results" : "Show results"),
+    q && q.type === "text" ? el("button", { onclick: () => { P.textMode = P.textMode === "wall" ? "cloud" : "wall"; renderPresenter(); } },
+      P.textMode === "wall" ? "Word cloud" : "Card wall") : null,
+    el("button", { onclick: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.() }, "Fullscreen"),
+    el("button", { class: "primary", disabled: qi >= qs.length - 1, onclick: () => go(qi + 1) }, "Next"));
+  show(el("div", { class: "p-wrap" }, header, el("main", { class: "stage", id: "stage" }), controls));
+  renderStage();
+}
+
+function renderStage() {
+  const stage = document.getElementById("stage");
+  if (!stage || !P.poll) return;
+  const qs = P.poll.questions || [], qi = P.poll.current ?? 0, q = qs[qi];
+  if (!q) return stage.replaceChildren(el("p", { class: "muted" }, "No questions yet. Click Questions to add some."));
+  const rs = P.responses;
+  const parts = [
+    el("div", { class: "q-num" }, `Question ${qi + 1} of ${qs.length}` + (P.poll.open ? "" : " · answering closed")),
+    el("h1", {}, q.title)];
+
+  if (!P.showResults) {
+    parts.push(el("p", { class: "count" }, `Results hidden · ${rs.length} response${rs.length === 1 ? "" : "s"} so far`));
+  } else if (q.type === "choice") {
+    const counts = q.options.map((_, i) => rs.filter(r => r.choice === i).length);
+    const total = rs.length, max = Math.max(1, ...counts);
+    q.options.forEach((o, i) => parts.push(el("div", { class: "bar-row" },
+      el("div", {}, o),
+      el("div", { class: "bar-track" }, el("div", { class: "bar", style: `width:${(counts[i] / max) * 100}%` })),
+      el("div", { class: "bar-num" }, `${counts[i]} (${total ? Math.round(counts[i] / total * 100) : 0}%)`))));
+    parts.push(el("p", { class: "count" }, `${total} vote${total === 1 ? "" : "s"}`));
+  } else {
+    const ms = r => r.t?.toMillis?.() ?? Date.now();
+    const sorted = [...rs].sort((a, b) => ms(b) - ms(a));
+    if (P.textMode === "cloud") parts.push(wordCloud(sorted.map(r => r.text || "")));
+    else parts.push(sorted.length ? el("div", { class: "wall" }, sorted.map(r => el("div", { class: "card" }, r.text,
+      el("button", { class: "rm", title: "Remove this answer", "aria-label": "Remove this answer", onclick: () => {
+        if (confirm("Remove this answer for good?")) deleteDoc(doc(db, "polls", P.room, "responses", r.id)).catch(handleFsError);
+      } }, "×")))) : el("p", { class: "muted" }, "Answers will appear here."));
+    parts.push(el("p", { class: "count" }, `${rs.length} answer${rs.length === 1 ? "" : "s"}`));
+  }
+  stage.replaceChildren(...parts);
+}
+
+const STOP = new Set(("a an the and or but of to in on at for with is are was were be been being it its this that these those " +
+  "i you we they he she my our your their me us them as by from not no so do does did have has had will would can could " +
+  "should just very really about into than then there here what which who how why when also more most some any all").split(" "));
+function wordCloud(texts) {
+  const counts = new Map();
+  for (const t of texts) {
+    for (const raw of t.toLowerCase().replace(/[^\p{L}\p{N}'\s-]/gu, " ").split(/\s+/)) {
+      const w = raw.replace(/^['-]+|['-]+$/g, "");
+      if (w.length < 2 || STOP.has(w)) continue;
+      counts.set(w, (counts.get(w) || 0) + 1);
+    }
+  }
+  const top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 60);
+  if (!top.length) return el("p", { class: "muted" }, "Words will appear here.");
+  const max = top[0][1];
+  const ranked = top.map(([w, c], rank) => ({ w, c, rank }));
+  const arranged = [];
+  ranked.forEach((x, i) => (i % 2 ? arranged.push(x) : arranged.unshift(x)));  // biggest words drift to the middle
+  return el("div", { class: "cloud" }, arranged.map(x => el("span", {
+    title: `${x.c}×`, style: `font-size:${(1.1 + 3.4 * (x.c / max)).toFixed(2)}em;color:var(--c${x.rank % 5})` }, x.w)));
+}
+
+function showEditor() {
+  P.editing = true;
+  const hasRoom = !!(P.room && P.poll);
+  const ta = el("textarea", { id: "questions", spellcheck: "true", maxlength: "30000", "aria-describedby": "question-summary" });
+  ta.value = (hasRoom && P.poll.source) || store.get("lp:draft") || SAMPLE_QUESTIONS;
+  const summary = el("p", { class: "muted", id: "question-summary", role: "status" });
+  const upd = () => {
+    store.set("lp:draft", ta.value);
+    try {
+      const qs = parseQuestions(ta.value);
+      const c = qs.filter(q => q.type === "choice").length;
+      summary.textContent = `${qs.length} question${qs.length === 1 ? "" : "s"}: ${c} survey, ${qs.length - c} open text.`;
+    } catch(e) { summary.textContent=e.message; }
+  };
+  ta.addEventListener("input", upd); upd();
+
+  const close = () => { P.editing = false; renderPresenter(); };
+  const saveHere = async () => {
+    try {
+      const qs = parseQuestions(ta.value);
+      if (!qs.length) return toast("Add at least one question (a line starting with ?).", true);
+      const existing = await getDocs(collection(db, "polls", P.room, "responses"));
+      if (!existing.empty && JSON.stringify(qs) !== JSON.stringify(P.poll.questions))
+        return toast("This room already has answers. Start a new room to change its questions.", true);
+      await updateDoc(pollRef(), { questions: qs, source: ta.value, current: Math.min(P.poll.current ?? 0, qs.length - 1) });
+      toast("Saved"); close();
+    } catch(e) { handleFsError(e); }
+  };
+  let creating = false;
+  const newRoom = async () => {
+    if (creating) return;
+    creating=true;
+    try {
+      const qs = parseQuestions(ta.value);
+      if (!qs.length) return toast("Add at least one question (a line starting with ?).", true);
+      for (let tries = 0; tries < 20; tries++) {
+        const code = String(1000 + Math.floor(Math.random() * 9000));
+        const ref = doc(db, "polls", code);
+        const created = await runTransaction(db, async tx => {
+          if ((await tx.get(ref)).exists()) return false;
+          tx.set(ref, { owner: P.user.uid, questions: qs, source: ta.value, current: 0, open: true, created: serverTimestamp() });
+          return true;
+        });
+        if (created) { P.editing=false; openRoom(code); return; }
+      }
+      throw new Error("Could not find an unused room code. Try again.");
+    } catch (e) { handleFsError(e); } finally { creating=false; }
+  };
+
+  show(el("div", { class: "editor" },
+    el("h1", {}, "Your questions"),
+    el("p", {}, "Start each question with ", el("b", {}, "?"), ". Put survey options underneath, one per line, starting with ",
+      el("b", {}, "-"), ". A question with no options is an open-text question."),
+    el("pre", {}, "? Which hazard worries you most?\n- Flooding\n- Heatwaves\n- Wildfire\n\n? One word: how do you feel about this topic?"),
+    el("label", { for: "questions" }, "Questions and answer options"), ta, summary,
+    el("div", { class: "btns" },
+      hasRoom ? el("button", { class: "primary", onclick: saveHere }, `Save to room ${P.room}`) : null,
+      el("button", { class: hasRoom ? "" : "primary", onclick: newRoom }, hasRoom ? "Start a new room" : "Create room"),
+      hasRoom ? el("button", { onclick: close }, "Cancel") : null),
+    hasRoom ? el("p", { class: "muted" }, "Tip: answers are matched to questions by position. Change questions before the session, or start a new room.") : null,
+    el("p", { class: "muted" }, "Your presenter ID (for the security rules): ", el("code", { class: "id" }, P.user.uid), " ",
+      el("button", { onclick: () => navigator.clipboard.writeText(P.user.uid).then(() => toast("Copied")) }, "Copy"))));
+}
+
+async function exportCsv() {
+  try {
+    const snap = await getDocs(collection(db, "polls", P.room, "responses"));
+    const qs = P.poll.questions || [];
+    const ids = new Map();   // replaces device IDs with R1, R2, ...
+    const ms = r => r.t?.toMillis?.() ?? 0;
+    const docs = snap.docs.map(d => d.data()).sort((a, b) => (a.q - b.q) || (ms(a) - ms(b)));
+    const rows = [["room", "question_no", "question", "type", "answer", "respondent", "time"]];
+    for (const r of docs) {
+      const q = qs[r.q];
+      if (!ids.has(r.uid)) ids.set(r.uid, "R" + (ids.size + 1));
+      const answer = r.choice != null ? (q?.options?.[r.choice] ?? `option ${r.choice + 1}`) : r.text;
+      rows.push([P.room, r.q + 1, q?.title ?? "", r.choice != null ? "survey" : "open text", answer, ids.get(r.uid),
+        r.t ? r.t.toDate().toISOString() : ""]);
+    }
+    const cell = v => { let s = String(v ?? ""); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    const csv = String.fromCharCode(0xFEFF) + rows.map(r => r.map(cell).join(",")).join("\r\n");
+    const a = el("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })),
+      download: `poll-${P.room}-${new Date().toISOString().slice(0, 10)}.csv` });
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  } catch (e) { handleFsError(e); }
+}
+</script>
+</body>
+</html>
+
