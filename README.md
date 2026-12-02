@@ -8,7 +8,7 @@ Admin dashboard: https://live.wonyongpark.com/admin/
 
 ## Admin dashboard
 
-Sign in with the same presenter Google account. The dashboard shows only your sessions. Search by name or room code, filter by answering status or archive state, and select **Review** to see question results. The selected session’s responses update live; use **Refresh** to reload totals in the session list.
+Sign in with the same presenter Google account. The dashboard shows only your sessions. Search by name or room code, filter by answering status or archive state, and click a **session title** to see its details and question results. The selected session’s responses update live; use **Refresh** to reload totals in the session list.
 
 - **New session** gives the poll a name and previews the questions before creating its room.
 - **Open presenter** opens that room’s projector screen. The gear button opens **Session settings**, containing **Edit questions**, **Rename**, **Duplicate session**, **Archive session** / **Restore session**, and **Export CSV**.
@@ -40,15 +40,15 @@ Start each question with `?`. A survey has 2–10 options, each beginning with `
 - For multiple-choice questions, choose **Vertical bars**, **Horizontal bars**, or **Pie chart** from **Chart type**. Percentages are prominent, with smaller vote counts; pie labels have callout lines around the chart. Display style and results visibility are saved per question and shared with embedded displays. Changing charts does not change votes.
 - Open-text results can be shown as a **Card wall** or **Word cloud**. Remove inappropriate answers with the card’s remove button.
 - Open-text cards use varied light pastel backgrounds without borders.
-- To start a fresh round, select a question in the dashboard and choose **Clear responses**, or use **Session menu → Clear current responses** in presenter/lecturer controls. Confirm the question and room before clearing. This permanently removes only that question’s responses, closes answering, and resets participants’ previous votes and text-answer limits. Open answering when ready. Other questions and display settings are kept. If interrupted, retry **Clear responses** for that question; the room stays closed until clearing finishes.
-- Open the top-left **Session menu** for **Questions**, **Dashboard**, **Export CSV**, and **Sign out**. CSV downloads all room answers, replacing device IDs with R1, R2, etc.
+- To start a fresh round, select a question in the dashboard and choose **Clear responses**. Confirm the question and room before clearing. This permanently removes only that question’s responses, closes answering, and resets participants’ previous votes and text-answer limits. Open answering when ready. Other questions and display settings are kept. If interrupted, retry **Clear responses** for that question; the room stays closed until clearing finishes.
+- The presenter’s top-left **Back to dashboard** arrow returns to the same session. Manage questions, export CSV and sign out from the dashboard. CSV downloads all room answers, replacing device IDs with R1, R2, etc.
 - Start a new room for a new session. To preserve the meaning of existing results, question edits are blocked after a room has answers.
 
 ## Embedding in your HTML lecture decks
 
 For decks hosted on **https://wonyongpark.com**:
 
-1. In the dashboard, choose **Review** for a session, then **Embed in slides**.
+1. In the dashboard, click a **session title**, then **Embed in slides**.
 2. Keep **Whole session — all questions**, **Hosted HTML deck** and **https://wonyongpark.com**, then **Save and copy embed**.
 3. Paste the copied block into a slide with a defined height. This one embed includes every question in the session. Include the copied `embed.js` helper once per deck; repeated copies are harmless.
 4. Open the deck before the lecture and sign in inside the first embedded poll if prompted. Use **Open lecturer controls** in a separate window to manage answering, reveal results and change chart styles.
