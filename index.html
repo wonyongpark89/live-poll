@@ -92,9 +92,9 @@ p + p { margin-top:12px; }
 .join-details { min-width:0; }
 .join-panel .join-domain { margin-top:20px; font-size:18px; overflow-wrap:anywhere; }
 .join-panel .code { display:block; margin-top:4px; font-size:36px; letter-spacing:2px; font-weight:650; line-height:1.25; font-variant-numeric:tabular-nums; }
-.response-summary { margin-top:16px; padding:24px 20px; border-radius:16px; background:var(--soft); display:flex; align-items:center; gap:12px; }
-.response-summary .icon { width:26px; height:26px; color:var(--muted); }
-.response-summary strong { font-size:20px; font-weight:500; font-variant-numeric:tabular-nums; line-height:1.2; }
+.response-summary { margin-top:16px; padding:24px 20px; border-radius:16px; background:var(--soft); display:flex; align-items:center; justify-content:center; gap:18px; text-align:center; }
+.response-summary .icon { width:39px; height:39px; color:var(--muted); }
+.response-summary strong { font-size:30px; font-weight:500; font-variant-numeric:tabular-nums; line-height:1.2; }
 .response-summary span { display:block; font-size:14px; color:var(--muted); }
 .join-rail .answering-state { margin-top:20px; font-size:14px; color:var(--muted); text-align:center; }
 .btns,.detail-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
@@ -110,8 +110,8 @@ p + p { margin-top:12px; }
 .bar-percent { display:block; margin:0; font-size:28px; font-weight:650; color:var(--ink); }
 .vote-count { display:block; margin-top:5px; font-size:14px; font-weight:400; color:var(--muted); }
 .bar-label { border-top:2px solid var(--ink); padding:14px 8px 0; line-height:1.3; overflow-wrap:anywhere; }
-.chart-picker { display:flex; align-items:center; gap:8px; padding-left:14px; border-radius:24px; background:var(--soft); }
-.chart-picker select { min-height:44px; border:0; border-radius:0; background-color:transparent; padding-left:0; font-size:14px; font-weight:550; cursor:pointer; outline:none; }
+.chart-picker { display:flex; align-items:center; gap:8px; height:44px; padding:0 12px; border-radius:24px; background:var(--soft); }
+.chart-picker select { height:44px; min-height:44px; min-width:0; border:0; border-radius:0; background-color:transparent; background-position:right center; padding:0 24px 0 0; font-size:14px; font-weight:550; line-height:1.35; cursor:pointer; outline:none; }
 .chart-picker select:focus-visible { outline:none; box-shadow:inset 0 -2px var(--accent); }
 .bar-chart.horizontal { flex-direction:column; align-items:stretch; gap:24px; min-width:0; padding:16px 0; }
 .horizontal .bar-row { display:grid; grid-template-columns:minmax(100px,28%) minmax(0,1fr); align-items:center; gap:20px; max-width:none; text-align:left; }
@@ -131,6 +131,16 @@ p + p { margin-top:12px; }
 .pie-option { display:block; overflow-wrap:anywhere; font-size:18px; font-weight:500; margin-bottom:6px; }
 .pie-value { display:block; font-size:30px; font-weight:650; font-variant-numeric:tabular-nums; }
 .pie-callout .vote-count { font-size:14px; }
+.pie-swatch { display:none; }
+.pie-graphic.compact svg { height:var(--pie-plot-height); }
+.pie-graphic.compact .pie-empty { bottom:auto; height:var(--pie-plot-height); }
+.pie-graphic.compact .pie-callouts { position:static; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; max-width:440px; margin:20px auto 0; }
+.pie-graphic.compact .pie-callout { position:static; transform:none; display:grid; grid-template-columns:12px minmax(0,1fr); column-gap:8px; align-content:start; text-align:left; }
+.pie-graphic.compact .pie-swatch { display:block; width:12px; height:12px; margin-top:3px; border-radius:3px; background:var(--slice-color); }
+.pie-graphic.compact .pie-option { grid-column:2; font-size:14px; margin-bottom:6px; }
+.pie-graphic.compact .pie-value { grid-column:2; font-size:24px; }
+.pie-graphic.compact .vote-count { grid-column:2; font-size:12px; }
+.pie-graphic.compact + .pie-zeros { display:none; }
 .pie-zeros { list-style:none; display:flex; justify-content:center; flex-wrap:wrap; gap:12px 24px; margin:20px 0 0; padding:0; font-size:14px; color:var(--muted); }
 .pie-zeros strong { color:var(--ink); font-weight:600; margin-right:6px; }
 .wall { columns:3; column-gap:20px; }
@@ -287,21 +297,21 @@ p + p { margin-top:12px; }
   .join-rail { order:-1; padding:0; display:flex; justify-content:space-between; align-items:center; gap:16px; margin:0 0 32px; }
   .join-panel { display:flex; align-items:center; gap:16px; padding:12px 16px; text-align:left; flex:1; }
   .join-panel .qr { width:64px; flex:none; padding:2px; } .join-panel .join-domain { margin:0; font-size:14px; } .join-panel .code { font-size:24px; }
-  .response-summary { flex:none; margin:0; padding:0; background:transparent; gap:8px; } .response-summary strong { font-size:20px; } .response-summary .icon { display:block; width:22px; height:22px; }
+  .response-summary { flex:none; margin:0; padding:0; background:transparent; gap:12px; } .response-summary .icon { display:block; width:33px; height:33px; }
   .join-rail .answering-state { display:none; } .stage h1 { font-size:36px; margin-bottom:36px; }
   .bar-track { height:280px; } .bar-row { font-size:18px; } .bar-chart { min-width:calc(var(--options) * 100px); padding:0 8px; }
-  .controls { padding:12px 24px; gap:12px; border-top:1px solid var(--line); } .control-group button { padding:10px 12px; }
+  .controls { position:static; padding:12px 24px; gap:12px; border-top:1px solid var(--line); } .control-group button { padding:10px 12px; }
 }
 @media(max-width:560px) {
   .p-top { padding:16px 20px; } .presenter-body { padding:8px 20px 28px; }
   .join-rail { gap:12px; margin-bottom:28px; } .join-panel { padding:10px 12px; gap:10px; } .join-panel .qr { width:44px; }
   .join-panel .join-domain { max-width:160px; font-size:12px; } .join-panel .code { font-size:24px; letter-spacing:1px; }
-  .response-summary strong { font-size:20px; } .response-summary span { font-size:12px; }
+  .response-summary span { font-size:12px; }
   .stage h1 { font-size:32px; line-height:1.2; margin-bottom:32px; } .wall { columns:1; } .card { font-size:20px; padding:20px 44px 20px 20px; }
   .bar-chart { min-width:calc(var(--options) * 92px); padding:0; } .bar-track { height:240px; } .bar-label { font-size:14px; padding:12px 6px 0; } .bar-num { font-size:20px; }
   .controls { padding:12px 16px; } .controls>.control-group:last-child { width:100%; } .control-group button { font-size:12px; padding:10px 12px; } .control-group button .icon { width:16px; height:16px; }
   .control-group .nav-button { width:44px; height:44px; } .question-position { margin-left:8px; }
-  .chart-picker { padding-left:0; } .chart-picker select { font-size:12px; }
+  .chart-picker .icon { width:16px; height:16px; } .chart-picker select { font-size:12px; }
   .horizontal .bar-row { grid-template-columns:minmax(80px,30%) minmax(0,1fr); gap:12px; }
   .bar-percent { font-size:22px; } .vote-count { font-size:12px; }
   .horizontal .bar-track { height:42px; margin-right:76px; } .horizontal .bar-num { left:calc(100% + 8px); width:68px; } .horizontal .bar-percent { font-size:20px; }
@@ -985,28 +995,31 @@ function renderPieCallouts(graphic,q,counts,total) {
   const entries=q.options.map((option,i)=>{
     const fraction=total?counts[i]/total:1/q.options.length,end=start+fraction*Math.PI*2;
     const entry={option,i,count:counts[i],fraction,start,end,mid:total&&counts[i]===total?0:(start+end)/2};start=end;return entry;
-  }).filter(e=>!total||e.count>0);
-  list.replaceChildren(...entries.map(e=>{
-    e.node=el('li',{class:'pie-callout'},el('span',{class:'pie-option'},e.option),
+  });
+  for(const e of entries){
+    e.node=el('li',{class:'pie-callout',style:`--slice-color:var(--chart${e.i%5})`},el('span',{class:'pie-swatch','aria-hidden':'true'}),el('span',{class:'pie-option'},e.option),
       el('strong',{class:'pie-value'},`${total?Math.round(e.count/total*100):0}%`),
-      el('span',{class:'vote-count'},`${e.count} vote${e.count===1?'':'s'}`));return e.node;
-  }));
+      el('span',{class:'vote-count'},`${e.count} vote${e.count===1?'':'s'}`));
+  }
   function layout() {
-    const width=graphic.clientWidth||1000,narrow=width<600,labelWidth=narrow?Math.max(88,width*.27):Math.min(220,width*.25);
-    const radius=Math.max(55,Math.min(180,(width-2*labelWidth-64)/2)),groups=[[],[]];
-    const cx=width/2,labelGap=narrow?16:28,leftLabel=Math.max(8,cx-radius-labelGap-labelWidth),rightLabel=Math.min(width-labelWidth-8,cx+radius+labelGap);
-    for(const e of entries) {
+    const width=graphic.clientWidth||1000,compact=width<600,labelWidth=Math.min(220,width*.25);
+    const visible=entries.filter(e=>compact||!total||e.count>0),groups=[[],[]];
+    graphic.classList.toggle('compact',compact);list.replaceChildren(...visible.map(e=>e.node));
+    const radius=compact?Math.max(40,Math.min(160,(width-24)/2)):Math.max(55,Math.min(180,(width-2*labelWidth-64)/2));
+    const cx=width/2,labelGap=28,leftLabel=Math.max(8,cx-radius-labelGap-labelWidth),rightLabel=Math.min(width-labelWidth-8,cx+radius+labelGap);
+    for(const e of visible) {
+      if(compact){e.node.className='pie-callout';for(const property of ['width','left','top'])e.node.style.removeProperty(property);continue;}
       e.side=Math.cos(e.mid)>=0?1:0;e.node.className='pie-callout '+(e.side?'right':'left');e.node.style.width=labelWidth+'px';
       e.node.style.left=(e.side?rightLabel:leftLabel)+'px';
-      e.height=e.node.offsetHeight||Math.ceil(e.option.length/(narrow?12:25))*(narrow?17:23)+(narrow?54:64);
+      e.height=e.node.offsetHeight||Math.ceil(e.option.length/25)*23+64;
       groups[e.side].push(e);
     }
-    const height=Math.max(narrow?340:390,...groups.map(g=>g.reduce((sum,e)=>sum+e.height+18,48))),cy=height/2;
-    graphic.style.height=height+'px';svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+    const height=compact?radius*2+24:Math.max(390,...groups.map(g=>g.reduce((sum,e)=>sum+e.height+18,48))),cy=height/2;
+    graphic.style.height=compact?'auto':height+'px';graphic.style.setProperty('--pie-plot-height',height+'px');svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
     const shapes=[];
     if(!total)shapes.push(svgElement('circle',{cx,cy,r:radius,fill:'var(--soft)',stroke:'var(--line)'}));
     for(const e of entries) {
-      if(!total)continue;
+      if(!total||!e.count)continue;
       const fill=`var(--chart${e.i%5})`;
       if(e.count===total)shapes.push(svgElement('circle',{cx,cy,r:radius,fill}));
       else shapes.push(svgElement('path',{d:`M${cx} ${cy} L${cx+radius*Math.cos(e.start)} ${cy+radius*Math.sin(e.start)} A${radius} ${radius} 0 ${e.end-e.start>Math.PI?1:0} 1 ${cx+radius*Math.cos(e.end)} ${cy+radius*Math.sin(e.end)} Z`,fill,stroke:'var(--card)','stroke-width':2}));
