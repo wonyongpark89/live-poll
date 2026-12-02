@@ -126,18 +126,25 @@ p + p { margin-top:12px; }
 .pie-graphic svg { display:block; width:100%; height:100%; }
 .pie-empty { position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-size:18px; }
 .pie-callouts { position:absolute; inset:0; list-style:none; margin:0; padding:0; }
-.pie-callout { position:absolute; transform:translateY(-50%); line-height:1.25; }
+.pie-callout { position:absolute; line-height:1.25; }
 .pie-callout.left { text-align:right; }
 .pie-option { display:block; overflow-wrap:anywhere; font-size:18px; font-weight:500; margin-bottom:6px; }
 .pie-value { display:block; font-size:30px; font-weight:650; font-variant-numeric:tabular-nums; }
 .pie-callout .vote-count { font-size:14px; }
 .pie-swatch { display:none; }
+.pie-graphic:not(.compact) .pie-stats { display:flex; align-items:baseline; gap:10px; }
+.pie-graphic:not(.compact) .pie-callout.left .pie-stats { flex-direction:row-reverse; }
+.pie-graphic:not(.compact) .pie-callout .vote-count { margin-top:0; }
+.pie-graphic:not(.compact) .pie-swatch { position:absolute; display:block; top:calc(var(--label-anchor) - 4px); width:8px; height:8px; border-radius:50%; background:var(--slice-color); }
+.pie-graphic:not(.compact) .pie-callout.left .pie-swatch { right:-12px; }
+.pie-graphic:not(.compact) .pie-callout.right .pie-swatch { left:-12px; }
 .pie-graphic.compact svg { height:var(--pie-plot-height); }
 .pie-graphic.compact .pie-empty { bottom:auto; height:var(--pie-plot-height); }
 .pie-graphic.compact .pie-callouts { position:static; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; max-width:440px; margin:20px auto 0; }
 .pie-graphic.compact .pie-callout { position:static; transform:none; display:grid; grid-template-columns:12px minmax(0,1fr); column-gap:8px; align-content:start; text-align:left; }
 .pie-graphic.compact .pie-swatch { display:block; width:12px; height:12px; margin-top:3px; border-radius:3px; background:var(--slice-color); }
 .pie-graphic.compact .pie-option { grid-column:2; font-size:14px; margin-bottom:6px; }
+.pie-graphic.compact .pie-stats { grid-column:2; }
 .pie-graphic.compact .pie-value { grid-column:2; font-size:24px; }
 .pie-graphic.compact .vote-count { grid-column:2; font-size:12px; }
 .pie-graphic.compact + .pie-zeros { display:none; }
@@ -998,8 +1005,8 @@ function renderPieCallouts(graphic,q,counts,total) {
   });
   for(const e of entries){
     e.node=el('li',{class:'pie-callout',style:`--slice-color:var(--chart${e.i%5})`},el('span',{class:'pie-swatch','aria-hidden':'true'}),el('span',{class:'pie-option'},e.option),
-      el('strong',{class:'pie-value'},`${total?Math.round(e.count/total*100):0}%`),
-      el('span',{class:'vote-count'},`${e.count} vote${e.count===1?'':'s'}`));
+      el('div',{class:'pie-stats'},el('strong',{class:'pie-value'},`${total?Math.round(e.count/total*100):0}%`),
+        el('span',{class:'vote-count'},`${e.count} vote${e.count===1?'':'s'}`)));
   }
   function layout() {
     const width=graphic.clientWidth||1000,compact=width<600,labelWidth=Math.min(220,width*.25);
@@ -1011,7 +1018,9 @@ function renderPieCallouts(graphic,q,counts,total) {
       if(compact){e.node.className='pie-callout';for(const property of ['width','left','top'])e.node.style.removeProperty(property);continue;}
       e.side=Math.cos(e.mid)>=0?1:0;e.node.className='pie-callout '+(e.side?'right':'left');e.node.style.width=labelWidth+'px';
       e.node.style.left=(e.side?rightLabel:leftLabel)+'px';
-      e.height=e.node.offsetHeight||Math.ceil(e.option.length/25)*23+64;
+      e.height=e.node.offsetHeight||Math.ceil(e.option.length/25)*23+44;
+      e.anchorOffset=(e.node.querySelector('.pie-option').offsetHeight||23)/2;
+      e.node.style.setProperty('--label-anchor',e.anchorOffset+'px');
       groups[e.side].push(e);
     }
     const height=compact?radius*2+24:Math.max(390,...groups.map(g=>g.reduce((sum,e)=>sum+e.height+18,48))),cy=height/2;
@@ -1026,14 +1035,15 @@ function renderPieCallouts(graphic,q,counts,total) {
     }
     for(const group of groups) {
       group.sort((a,b)=>Math.sin(a.mid)-Math.sin(b.mid));
-      let bottom=20;
-      for(const e of group){e.y=Math.max(cy+(radius+18)*Math.sin(e.mid),bottom+e.height/2);bottom=e.y+e.height/2+18;}
-      let top=height-20;
-      for(const e of [...group].reverse()){e.y=Math.min(e.y,top-e.height/2);top=e.y-e.height/2-18;}
+      let bottom=16;
+      for(const e of group){e.y=Math.max(cy+(radius+18)*Math.sin(e.mid),bottom+e.anchorOffset);bottom=e.y+e.height-e.anchorOffset+18;}
+      let top=height-16;
+      for(const e of [...group].reverse()){e.y=Math.min(e.y,top-e.height+e.anchorOffset);top=e.y-e.anchorOffset-18;}
       for(const e of group) {
-        e.node.style.top=e.y+'px';
-        const sign=e.side?1:-1,sx=cx+radius*Math.cos(e.mid),sy=cy+radius*Math.sin(e.mid),endX=e.side?rightLabel-8:leftLabel+labelWidth+8;
-        if(total)shapes.push(svgElement('path',{d:`M${sx} ${sy} L${cx+sign*(radius+15)} ${sy} L${endX} ${e.y}`,fill:'none',stroke:'var(--muted)','stroke-width':1.2}));
+        e.node.style.top=(e.y-e.anchorOffset)+'px';
+        const sx=cx+radius*Math.cos(e.mid),sy=cy+radius*Math.sin(e.mid),endX=e.side?rightLabel-8:leftLabel+labelWidth+8;
+        const elbowX=cx+(radius+16)*Math.cos(e.mid),elbowY=cy+(radius+16)*Math.sin(e.mid);
+        if(total)shapes.push(svgElement('path',{d:`M${sx} ${sy} L${elbowX} ${elbowY} L${endX} ${e.y}`,fill:'none',stroke:'var(--muted)','stroke-width':1.2}));
       }
     }
     svg.replaceChildren(...shapes);graphic.querySelector('.pie-empty').textContent=total?'':'No votes yet';
