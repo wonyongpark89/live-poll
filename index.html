@@ -835,13 +835,22 @@ async function clearQuestionResponses(room,poll,qi){
   finally{clearingRooms.delete(room);if(IS_ADMIN)D.busy=false;refreshClearUi(room);}
 }
 /* ---------- Authenticated lecture display ---------- */
-const E={user:null,room:params.get('room'),session:params.has('session'),qi:params.has('session')?0:Number(params.get('q'))-1,poll:null,responses:[],active:false,pending:false,parentOrigin:null,activation:null,helloSeen:false,unsubPoll:null,unsubResponses:null,responseQi:null,connectionError:false};
+const E={user:null,room:params.get('room'),session:params.has('session'),qi:params.has('session')?0:Number(params.get('q'))-1,poll:null,responses:[],active:false,pending:false,parentOrigin:null,activation:null,helloSeen:false,unsubPoll:null,unsubResponses:null,responseQi:null,connectionError:false,questionVisible:false};
 function deckOriginAllowed(poll,origin) {
   return Array.isArray(poll.deckOrigins)&&poll.deckOrigins.includes(origin);
 }
 function sendToDeck(type,extra={}) {
   if(window.parent===window)return;
   window.parent.postMessage({type,...extra},E.parentOrigin&&E.parentOrigin!=='null'?E.parentOrigin:'*');
+}
+function setEmbeddedQuestionVisible(visible=E.questionVisible) {
+  E.questionVisible=visible;
+  if(!E.parentOrigin||E.parentOrigin==='null')return;
+  sendToDeck('live-poll:question-view',{visible:visible&&deckOriginAllowed(E.poll,E.parentOrigin)});
+}
+function showEmbedMessage(title,detail) {
+  show(el('main',{class:'center'},el('h1',{},title),el('p',{},detail)));
+  setEmbeddedQuestionVisible(false);
 }
 function startEmbed() {
   if(!/^\d{4}$/.test(E.room||'')||!Number.isInteger(E.qi)||E.qi<0||E.qi>=50)return show(el('main',{class:'center'},el('h1',{},'Invalid poll embed'),el('p',{},'Copy a session or question embed from the dashboard.')));
@@ -852,6 +861,7 @@ function startEmbed() {
     E.parentOrigin=event.origin;
     if(event.data.type==='live-poll:hello') {
       if(!E.helloSeen){E.helloSeen=true;sendToDeck('live-poll:ready');}
+      setEmbeddedQuestionVisible();
       return;
     }
     if(typeof event.data.active!=='boolean'||!Number.isSafeInteger(event.data.activation)||event.data.activation<1)return;
@@ -866,16 +876,17 @@ function startEmbed() {
   });
   onAuthStateChanged(auth,user=>{
     E.unsubPoll?.();E.unsubResponses?.();E.unsubPoll=E.unsubResponses=null;E.responseQi=null;E.user=user;E.poll=null;E.responses=[];
+    setEmbeddedQuestionVisible(false);
     if(!user||user.isAnonymous)return show(publicHeader(),el('main',{class:'login-panel'},el('h1',{},'Sign in for your lecture'),
       el('p',{},'Use your presenter Google account before the lecture. This keeps your session results private.'),
       el('button',{class:'primary',onclick:()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(error=>toast(error.message,true))},'Sign in with Google'),
       el('a',{href:'/?present&control&room='+E.room,target:'_blank',rel:'noopener'},'Open lecturer controls')));
     E.unsubPoll=onSnapshot(doc(db,'polls',E.room),snapshot=>{
-      if(!snapshot.exists())return show(el('main',{class:'center'},el('h1',{},'Session unavailable'),el('p',{},'This session may have been deleted.')));
+      if(!snapshot.exists())return showEmbedMessage('Session unavailable','This session may have been deleted.');
       E.poll=snapshot.data();
-      if(E.poll.owner!==E.user.uid)return show(el('main',{class:'center'},el('h1',{},'Presenter access required'),el('p',{},'Use the Google account that owns this session.')));
+      if(E.poll.owner!==E.user.uid)return showEmbedMessage('Presenter access required','Use the Google account that owns this session.');
       if(E.session)E.qi=E.poll.current??0;
-      if(!E.poll.questions?.[E.qi])return show(el('main',{class:'center'},el('h1',{},'Question unavailable'),el('p',{},'Update the slide embed from your dashboard.')));
+      if(!E.poll.questions?.[E.qi])return showEmbedMessage('Question unavailable','Update the slide embed from your dashboard.');
       if(E.responseQi!==E.qi) {
         E.unsubResponses?.();E.responses=[];E.responseQi=E.qi;const responseQi=E.qi;
         E.unsubResponses=onSnapshot(query(collection(db,'polls',E.room,'responses'),where('q','==',responseQi)),responses=>{
@@ -884,7 +895,10 @@ function startEmbed() {
         },()=>toast('Could not load live results. Check your connection.',true));
       }
       renderEmbedded();activateEmbeddedQuestion();
-    },handleFsError);
+    },error=>{
+      if(error.code==='permission-denied')setEmbeddedQuestionVisible(false);
+      handleFsError(error);
+    });
   });
   sendToDeck('live-poll:ready');
 }
@@ -922,6 +936,7 @@ function renderEmbedded() {
   show(el('div',{class:'p-wrap embed-view'},el('header',{class:'p-top'},el('span',{class:'brand'},icon('logo'),'Live Poll')),
     el('div',{class:'presenter-body'},el('main',{class:'stage',id:'embed-stage'}),rail),controls));
   renderEmbedStage();
+  setEmbeddedQuestionVisible(true);
   if(focusedAction)root.querySelector(`[data-embed-action="${focusedAction}"]`)?.focus({preventScroll:true});
 }
 function renderEmbedStage() {
