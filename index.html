@@ -171,9 +171,10 @@ p + p { margin-top:12px; }
 .embed-view .p-top { display:flex; justify-content:flex-end; padding:16px 24px; }
 .embed-view .presenter-body { padding:24px 32px 32px; gap:32px; }
 .embed-view .stage h1 { margin-bottom:32px; }
-.embed-prompt { margin-bottom:24px; }
-.embed-view .stage .embed-prompt h1 { margin-bottom:14px; }
-.embed-extract { max-width:64ch; margin:0; padding:12px 18px; border-radius:12px; background:var(--accent-soft); color:var(--ink); font-size:clamp(18px,2vw,28px); line-height:1.4; overflow-wrap:anywhere; }
+.question-prompt { margin-bottom:24px; }
+.stage .question-prompt h1,.aud .question-prompt h1 { margin-bottom:14px; }
+.question-extract { max-width:64ch; margin:0; padding:12px 18px; border-radius:12px; background:var(--accent-soft); color:var(--ink); font-size:clamp(18px,2vw,28px); line-height:1.4; overflow-wrap:anywhere; }
+.aud .question-extract { font-size:clamp(17px,4.8vw,21px); padding:12px 16px; }
 .embed-controls select { max-width:360px; min-width:180px; font-size:14px; }
 .embed-controls .question-position { margin-left:0; }
 .embed-status { margin:0 0 20px; font-size:14px; color:var(--muted); }
@@ -504,7 +505,7 @@ function renderAudience(A) {
   if (!q) return show(el("div", { class: "aud" }, top, el("p", { class: "notice" }, "Waiting for the presenter…")));
 
   const closed = !poll.open || isClearing(poll);
-  const parts = [top, el("p", {class:"q-num"}, `Question ${qi+1} of ${poll.questions.length}`), el("h1", {}, q.title)];
+  const parts = [top, el("p", {class:"q-num"}, `Question ${qi+1} of ${poll.questions.length}`), questionPrompt(q.title)];
   if (closed) parts.push(el("p", { class: "notice" }, isClearing(poll)?"The presenter is clearing responses. Please wait.":"Answering is closed for this question."));
 
   if (q.type === "choice") {
@@ -666,7 +667,7 @@ function renderPresenter() {
     el('div',{class:'control-group'},
       el('button',{class:'nav-button','data-action':'previous','aria-label':'Previous',title:'Previous question',disabled:clearing||qi<=0,onclick:()=>go(qi-1)},icon('left')),
       el('button',{class:'nav-button','data-action':'next','aria-label':'Next',title:'Next question',disabled:clearing||qi>=qs.length-1,onclick:()=>go(qi+1)},icon('right')),
-      params.has('control')?el('select',{'aria-label':'Active lecture question','data-action':'question',disabled:clearing,onchange:e=>{if(!isClearing(P.poll))updateDoc(pollRef(),{current:Number(e.currentTarget.value),open:false}).catch(handleFsError);}},qs.map((question,i)=>el('option',{value:i,selected:i===qi},`${i+1}. ${question.title}`))):el('span',{class:'question-position'},`Question ${qi+1} of ${qs.length}`)),
+      params.has('control')?el('select',{'aria-label':'Active lecture question','data-action':'question',disabled:clearing,onchange:e=>{if(!isClearing(P.poll))updateDoc(pollRef(),{current:Number(e.currentTarget.value),open:false}).catch(handleFsError);}},qs.map((question,i)=>el('option',{value:i,selected:i===qi},`${i+1}. ${questionExtract(question.title)?.[1]??question.title}`))):el('span',{class:'question-position'},`Question ${qi+1} of ${qs.length}`)),
     el('div',{class:'control-group'},
       el('button',{'data-action':'answering',disabled:poll.archived||clearing,onclick:()=>{if(!isClearing(P.poll)&&!clearingRooms.has(P.room))updateDoc(pollRef(),{open:!poll.open}).catch(handleFsError);}},icon(poll.open?'lock':'unlock'),poll.open?'Close answering':'Open answering'),
       el('button',{'data-action':'results','aria-pressed':String(!P.showResults),onclick:()=>setPresenterView({resultsVisible:!P.showResults})},icon(P.showResults?'eyeoff':'eye'),P.showResults?'Hide results':'Show results'),
@@ -691,7 +692,7 @@ function renderStage() {
   if(P.showResults&&q.type==='choice'&&stage.dataset.question===String(qi)&&choiceResults?.dataset.chartMode===P.chartMode) {
     updateChoiceResults(choiceResults,q,rs); return;
   }
-  const parts=[el('h1',{},q.title)];
+  const parts=[questionPrompt(q.title)];
   if(!P.showResults) parts.push(el('div',{class:'results-hidden'},icon('eyeoff'),el('p',{},'Results hidden'),el('p',{},'Responses will appear when you choose Show results.')));
   else parts.push(...resultNodes(q,rs,P.room,P.textMode,undefined,P.chartMode));
   releasePieCharts(stage);stage.replaceChildren(...parts); stage.dataset.question=String(qi);
@@ -951,15 +952,18 @@ function renderEmbedStage() {
     : hiddenEmbedResults(q);
   stage.replaceChildren(
     E.connectionError?el('p',{class:'embed-status',role:'alert'},'Connect this deck’s address in the dashboard’s Embed in slides settings.'):document.createDocumentFragment(),
-    embedQuestionTitle(q.title),...display);
+    questionPrompt(q.title,params.has('separateQuote')),...display);
 }
-function embedQuestionTitle(title) {
-  const parts = params.has('separateQuote') ? title.match(/^(.+?)\s+(“.+”)$/s) : null;
-  if (!parts) return el('h1',{},title);
-  const [, instruction, quote] = parts;
-  return el('div',{class:'embed-prompt'},
+function questionExtract(title) {
+  return title.match(/^(.+?[.!?])\s+(“.+”)$/s);
+}
+function questionPrompt(title,separateQuote=true) {
+  const parts=separateQuote?questionExtract(title):null;
+  if(!parts)return el('h1',{},title);
+  const [,instruction,quote]=parts;
+  return el('div',{class:'question-prompt'},
     el('h1',{},instruction),
-    el('blockquote',{class:'embed-extract'},quote));
+    el('blockquote',{class:'question-extract'},quote));
 }
 function hiddenEmbedResults(question) {
   if(question.type==='choice'&&params.has('showOptions')) {
