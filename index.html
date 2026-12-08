@@ -171,6 +171,9 @@ p + p { margin-top:12px; }
 .embed-view .p-top { display:flex; justify-content:flex-end; padding:16px 24px; }
 .embed-view .presenter-body { padding:24px 32px 32px; gap:32px; }
 .embed-view .stage h1 { margin-bottom:32px; }
+.embed-prompt { margin-bottom:24px; }
+.embed-view .stage .embed-prompt h1 { margin-bottom:14px; }
+.embed-extract { max-width:64ch; margin:0; padding:12px 18px; border-radius:12px; background:var(--accent-soft); color:var(--ink); font-size:clamp(18px,2vw,28px); line-height:1.4; overflow-wrap:anywhere; }
 .embed-controls select { max-width:360px; min-width:180px; font-size:14px; }
 .embed-controls .question-position { margin-left:0; }
 .embed-status { margin:0 0 20px; font-size:14px; color:var(--muted); }
@@ -933,7 +936,15 @@ function renderEmbedStage() {
     : hiddenEmbedResults(q);
   stage.replaceChildren(
     E.connectionError?el('p',{class:'embed-status',role:'alert'},'Connect this deck’s address in the dashboard’s Embed in slides settings.'):document.createDocumentFragment(),
-    el('h1',{},q.title),...display);
+    embedQuestionTitle(q.title),...display);
+}
+function embedQuestionTitle(title) {
+  const parts = params.has('separateQuote') ? title.match(/^(.+?)\s+(“.+”)$/s) : null;
+  if (!parts) return el('h1',{},title);
+  const [, instruction, quote] = parts;
+  return el('div',{class:'embed-prompt'},
+    el('h1',{},instruction),
+    el('blockquote',{class:'embed-extract'},quote));
 }
 function hiddenEmbedResults(question) {
   if(question.type==='choice'&&params.has('showOptions')) {
