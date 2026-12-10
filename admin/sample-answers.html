@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample answers · Live Poll</title>
+<style>
+body{margin:0;background:#f7f7f5;color:#1d1d1f;font:16px/1.5 system-ui,sans-serif}
+main{max-width:760px;margin:40px auto;padding:0 24px}
+h1{font-size:26px;margin:0 0 6px}
+.muted{color:#5f6368}
+.box{background:#fff;border:1px solid #e3e3df;border-radius:8px;padding:18px 20px;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{text-align:left;padding:6px 8px;border-bottom:1px solid #eee;vertical-align:top}
+#log{font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:300px;overflow:auto;background:#1d1d1f;color:#e8e8e3;border-radius:8px;padding:14px}
+.ok{color:#2b8a3e}.warn{color:#c92a2a}
+</style></head>
+<body><main>
+<h1>Sample answers</h1>
+<p class="muted">Simulated devices answer each question once, when you move to it in lecturer controls with answering open. Keep this tab open. Use <b>Clear responses</b> on each question before teaching.</p>
+<div class="box" id="status">Loading…</div>
+<div class="box"><table id="plan"></table></div>
+<div id="log"></div>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  projectId: "live-poll-25ad0", appId: "1:135319342276:web:2580da4d8adead99824d91",
+  storageBucket: "live-poll-25ad0.firebasestorage.app", apiKey: "AIzaSyBdtNqVJVALcziXyiNAc5irMg88_Wl3Ll8",
+  authDomain: "live-poll-25ad0.firebaseapp.com", messagingSenderId: "135319342276"
+};
+const $ = id => document.getElementById(id);
+const log = (m, cls) => { const s = document.createElement("span"); if (cls) s.className = cls; s.textContent = new Date().toLocaleTimeString() + "  " + m + "\n"; $("log").prepend(s); };
+const room = new URLSearchParams(location.search).get("room") || "";
+if (!/^\d{4}$/.test(room)) { $("status").textContent = "Add ?room=1234 to the address."; throw new Error("no room"); }
+
+const set = await fetch(`samples/${room}.json`, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(`No sample file samples/${room}.json`); return r.json(); })
+  .catch(e => { $("status").textContent = e.message; throw e; });
+
+// Expand each question into one answer per device, in a fixed shuffled order.
+function shuffled(a, seed) { a = a.slice(); let x = seed; for (let i = a.length - 1; i > 0; i--) { x = (x * 1103515245 + 12345) % 2147483648; const j = x % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const plan = {};
+for (const [q, spec] of Object.entries(set.questions)) {
+  const list = spec.votes ? spec.votes.flatMap((n, i) => Array(n).fill(i)) : spec.answers;
+  plan[q] = { kind: spec.votes ? "choice" : "text", list: shuffled(list, 7 + +q) };
+}
+const N = Math.max(set.devices || 0, ...Object.values(plan).map(p => p.list.length));
+
+// One anonymous sign-in per simulated device, each in its own app instance (kept between reloads).
+$("status").textContent = `Signing in ${N} simulated devices…`;
+const devices = [];
+for (let i = 0; i < N; i++) {
+  const app = initializeApp(firebaseConfig, `sample-${room}-${i}`);
+  const auth = getAuth(app);
+  const user = auth.currentUser || (await auth.authStateReady(), auth.currentUser) || (await signInAnonymously(auth)).user;
+  devices.push({ uid: user.uid, db: getFirestore(app) });
+}
+log(`${N} simulated devices ready.`, "ok");
+
+const done = new Set(JSON.parse(sessionStorage.getItem("sample-done-" + room) || "[]"));
+const save = () => sessionStorage.setItem("sample-done-" + room, JSON.stringify([...done]));
+let busy = false, poll = null;
+
+function render() {
+  const qs = poll?.questions || [];
+  $("plan").innerHTML = "<tr><th>#</th><th>Question</th><th>Sample</th><th>Status</th></tr>";
+  qs.forEach((q, i) => {
+    const p = plan[i], key = i + ":" + (poll.responseResets?.[String(i)] || "initial");
+    const tr = document.createElement("tr");
+    const desc = !p ? "none" : p.kind === "choice" ? set.questions[i].votes.join(" / ") + " votes" : p.list.length + " answers";
+    [String(i + 1), q.title.slice(0, 80) + (q.title.length > 80 ? "…" : ""), desc, done.has(key) ? "sent" : (poll.current === i ? (poll.open ? "sending…" : "open answering to send") : "waiting")]
+      .forEach(t => { const td = document.createElement("td"); td.textContent = t; tr.append(td); });
+    $("plan").append(tr);
+  });
+  $("status").textContent = `Room ${room}: question ${(poll?.current ?? 0) + 1} of ${qs.length}, answering ${poll?.open ? "open" : "closed"}.`;
+}
+
+async function send(qi) {
+  const p = plan[qi], key = qi + ":" + (poll.responseResets?.[String(qi)] || "initial");
+  if (!p || done.has(key) || busy) return;
+  const q = poll.questions[qi];
+  if (q.type !== p.kind) { log(`Question ${qi + 1} is ${q.type}, but the sample is ${p.kind}. Skipped.`, "warn"); done.add(key); save(); return; }
+  busy = true; let ok = 0;
+  log(`Question ${qi + 1}: sending ${p.list.length} answers…`);
+  for (let i = 0; i < p.list.length; i++) {
+    if (!poll.open || poll.current !== qi) { log(`Answering closed or question changed after ${ok}. Reopen to send the rest.`, "warn"); busy = false; return; }
+    const d = devices[i], a = p.list[i];
+    const id = p.kind === "choice" ? `${qi}_${d.uid}` : `${qi}_${d.uid}_t0`;
+    const data = p.kind === "choice" ? { q: qi, uid: d.uid, choice: a, t: serverTimestamp() } : { q: qi, uid: d.uid, text: a, t: serverTimestamp() };
+    try { await setDoc(doc(d.db, "polls", room, "responses", id), data); ok++; }
+    catch (e) { log(`Device ${i + 1}: ${e.code || e.message}`, "warn"); }
+    await new Promise(r => setTimeout(r, 120 + Math.random() * 180));
+  }
+  done.add(key); save(); busy = false;
+  log(`Question ${qi + 1}: ${ok} of ${p.list.length} answers sent.`, ok ? "ok" : "warn");
+  render();
+}
+
+onSnapshot(doc(devices[0].db, "polls", room), s => {
+  if (!s.exists()) { $("status").textContent = `Room ${room} not found.`; return; }
+  poll = s.data(); render();
+  if (poll.open && !poll.clearingQuestion && poll.current != null) send(poll.current).then(render);
+}, e => log(e.message, "warn"));
+</script>
+</body></html>
