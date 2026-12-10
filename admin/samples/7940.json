@@ -1,0 +1,22 @@
+{
+  "note": "EDUC6530 Week 1 rehearsal: 27 students, deliberately uneven results.",
+  "devices": 27,
+  "questions": {
+    "0": { "votes": [4, 6, 13, 4] },
+    "1": { "votes": [9, 11, 5, 2] },
+    "2": { "answers": [
+      "relief", "relief", "relief", "relief", "relief", "relief",
+      "the gap never came", "the gap never came", "the gap never came", "the gap never came",
+      "jumping in", "jumping in", "jumping in",
+      "growing confidence", "growing confidence", "growing confidence",
+      "waiting for a gap", "waiting for a gap",
+      "getting braver", "getting braver",
+      "just start talking", "just start talking",
+      "being asked directly", "being asked directly",
+      "imperfect is fine",
+      "change over time",
+      "confidence"
+    ] },
+    "3": { "votes": [2, 16, 5, 4] }
+  }
+}

@@ -73,6 +73,10 @@ window.addEventListener('livepoll:navigate', event => {
 
 Your host page's Content Security Policy, if present, must allow frames and scripts from `https://live.wonyongpark.com`.
 
+## Sample answers for rehearsal
+
+`admin/sample-answers.html?room=1234` fills a room with practice answers from simulated devices, so you can rehearse a session or show what results will look like. Sample sets live in `admin/samples/<room>.json` (one entry per question: vote counts for multiple choice, a list of answers for open text). Open the page and keep it open, then in lecturer controls go to each question with answering open: the page sends that question's answers once and logs what it did. Each simulated device is an anonymous sign-in, exactly like a phone. Before teaching, use **Clear responses** on each question to remove the samples.
+
 ## Hosting and maintenance
 
 `index.html` contains the application; `embed.js` is the HTML-deck adapter. Keep `assets/fonts/` alongside them: the interface self-hosts DM Sans under its included open font license. GitHub Pages serves the `main` branch of `wonyongpark89/live-poll`. The Cloudflare `live` CNAME points to `wonyongpark89.github.io` using DNS only. The existing main website has its own repository and DNS records.
