@@ -54,7 +54,10 @@ service cloud.firestore {
             && incoming().text.size() <= 200
             && rid in [string(incoming().q) + '_' + request.auth.uid + '_t0',
                        string(incoming().q) + '_' + request.auth.uid + '_t1',
-                       string(incoming().q) + '_' + request.auth.uid + '_t2'];
+                       string(incoming().q) + '_' + request.auth.uid + '_t2']
+            // Keep the original slot numbering, but allow only slot zero for EDUC6530 W1 Q3.
+            && (!(room in ['7940', '1612'] && incoming().q == 2)
+                || rid == string(incoming().q) + '_' + request.auth.uid + '_t0');
         }
         function validRemoval() {
           return owner()

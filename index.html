@@ -522,12 +522,15 @@ function renderAudience(A) {
       } }, el("span",{class:"opt-key","aria-hidden":"true"},String.fromCharCode(65+i)), el("span",{},o))));
     if (mine != null) parts.push(el("p", { class: "muted" }, "You can change your vote while answering is open."));
   } else {
+    // EDUC6530 Week 1, question 3: one code per audience identity.
+    const maxTexts = (room === "7940" || room === "1612") && qi === 2 ? 1 : MAX_TEXTS_PER_QUESTION;
     const sent = A.sent;
-    if (sent >= MAX_TEXTS_PER_QUESTION) {
-      parts.push(el("p", { class: "notice" }, "Thanks! Your answers have been sent."));
+    if (sent >= maxTexts) {
+      parts.push(el("p", { class: "notice" }, maxTexts === 1 ? "Thanks! Your code has been sent." : "Thanks! Your answers have been sent."));
     } else {
       const counter = el("span", { class: "muted" });
-      const box = el("textarea", { maxlength: String(MAX_TEXT), placeholder: "Type your answer…", "aria-label": "Your answer", disabled: closed || A.pending });
+      if (maxTexts === 1) parts.push(el("p", { class: "muted" }, "Submit one code."));
+      const box = el("textarea", { maxlength: String(MAX_TEXT), placeholder: maxTexts === 1 ? "Type your code…" : "Type your answer…", "aria-label": maxTexts === 1 ? "Your code" : "Your answer", disabled: closed || A.pending });
       box.value = A.draft;
       const upd = () => { A.draft = box.value; counter.textContent = `${MAX_TEXT - box.value.length} characters left`; };
       box.addEventListener("input", upd); upd();
@@ -541,7 +544,7 @@ function renderAudience(A) {
       } }, "Send");
       parts.push(box, el("div", { class: "row" }, counter, send));
       if (sent > 0) parts.push(el("p", { class: "muted" },
-        `Sent ${sent} of ${MAX_TEXTS_PER_QUESTION}. You can send another.`));
+        `Sent ${sent} of ${maxTexts}. You can send another.`));
     }
   }
   show(el("div", { class: "aud" }, parts));
